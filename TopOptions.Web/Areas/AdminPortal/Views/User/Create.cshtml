@@ -1,0 +1,47 @@
+﻿@model TopOptions.Models.DTOs.User.CreateUserDto
+@{
+    Layout = null;
+}
+
+
+<form asp-action="Create" method="post" class="ajaxForm" tname="#kt_datatable" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>  الاسم كامل</label>
+                <input asp-for="FullName" placeholder="الاسم كامل" class="form-control form-control-solid" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+        </div>
+       
+
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>  الإيميل</label>
+                <input asp-for="Email" placeholder="الإيميل" class="form-control form-control-solid" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>كلمة السر</label>
+                <input type="password" asp-for="Password" placeholder="الرجاء إدخال كلمة المرور" class="form-control form-control-solid" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">  حفظ</button>
+        <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold">  إلغاء</button>
+    </div>
+</form>
+
+<script>
+    PageLoadActions();
+</script>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+

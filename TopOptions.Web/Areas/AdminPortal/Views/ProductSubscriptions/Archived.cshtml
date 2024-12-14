@@ -1,0 +1,163 @@
+﻿@{ ViewData["Title"] = " سجل المشتركين ";
+    var permissions = Context.Request.Cookies["Permissions"]?.Split(",").Where(x => !string.IsNullOrEmpty(x)).ToList();
+    var Create = permissions.Contains(AppPermission.Create_Role) || ViewBag.IsAdmin;
+    var Edit = permissions.Contains(AppPermission.Update_Role) || ViewBag.IsAdmin;
+    var Delete = permissions.Contains(AppPermission.Delete_Role) || ViewBag.IsAdmin;
+    var Active = permissions.Contains(AppPermission.Active_Role) || ViewBag.IsAdmin;
+    var IsDefult = permissions.Contains(AppPermission.IsDefult_Role) || ViewBag.IsAdmin; }
+
+<!--begin::Card-->
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                سجل الإشتراكات السابقة في خطة التوصيات والتحليلات
+            </h3>
+        </div>
+
+        <div class="card-toolbar">
+
+        </div>
+
+    </div>
+    <div class="card-body">
+        <!--begin::Search Form-->
+        <div class="mb-7">
+            <div class="row align-items-center">
+                <div class="col-lg-4 col-xl-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-12 my-2 my-md-0">
+                            <div class="input-icon">
+                                <input type="text" class="form-control" placeholder="" id="kt_datatable_search_query" />
+                                <span>
+                                    <i class="flaticon2-search-1 text-muted"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-xl-4 mt-5 mt-lg-0">
+                </div>
+            </div>
+        </div>
+        <!--end: Search Form-->
+        <!--begin: Datatable-->
+        <div class="datatable datatable-bordered datatable-head-custom" id="kt_datatable"></div>
+        <!--end: Datatable-->
+    </div>
+</div>
+<!--end::Card-->
+@section Scripts{
+    <script>
+        "use strict";
+        // Class definition
+
+        var KTDatatableAutoColumnHideDemo = function () {
+            // Private functions
+
+            // basic demo
+            var demo = function () {
+
+                var datatable = $('#kt_datatable').KTDatatable({
+                    // datasource definition
+                    data: {
+                        type: 'remote',
+                        source: {
+                            read: {
+                                url: 'AdminPortal/ProductSubscriptions/Archived',
+                            },
+                        },
+                        pageSize: 10,
+                        saveState: false,
+                        serverPaging: true,
+                        serverFiltering: true,
+                        serverSorting: true,
+                    },
+                    layout: {
+                        scroll: false
+                    },
+                    // column sorting
+                    sortable: true,
+                    pagination: true,
+                    search: {
+                        input: $('#kt_datatable_search_query'),
+                        key: 'generalSearch'
+                    },
+                    // columns definition
+                    columns: [
+
+                        {
+                            field: 'userName',
+                            title: 'اسم المشترك   ',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto'
+
+                        },
+                        {
+                            field: 'planName',
+                            title: 'اسم الخطة ',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'startDate',
+                            title: ' بداية الإشتراك ',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'endDate',
+                            title: ' نهاية الإشتراك     ',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto'
+                        },
+                        
+                        {
+                            field: 'amount',
+                            title: ' المبلغ المدفوع  ',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto',
+                            template: function (row) {
+                                var amount = row.amount || 0; // default to 0 if amount is undefined or null
+                                var display = amount === 0 ? 'free' : amount; // check if amount is 0, if true set to 'free', otherwise set to amount
+                                return '<span class="label font-weight-bold label-lg label-light-success label-inline">' + display + '</span>';
+                            },
+
+
+                        }
+
+                    ],
+                });
+
+                $('#kt_datatable_search_status').on('change', function () {
+                    datatable.search($(this).val().toLowerCase(), 'Status');
+                });
+
+                $('#kt_datatable_search_type').on('change', function () {
+                    datatable.search($(this).val().toLowerCase(), 'Type');
+                });
+
+                $('#kt_datatable_search_status, #kt_datatable_search_type').selectpicker();
+            };
+
+            return {
+                // public functions
+                init: function () {
+                    demo();
+                },
+            };
+        }();
+
+        jQuery(document).ready(function () {
+            KTDatatableAutoColumnHideDemo.init();
+        });
+
+    </script>
+}
+
+

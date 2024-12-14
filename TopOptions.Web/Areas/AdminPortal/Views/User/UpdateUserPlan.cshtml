@@ -1,0 +1,90 @@
+﻿@model TopOptions.Models.DTOs.User.UpgradeProductDto
+@{ ViewData["Title"] = "  تعديل    خطة التوصيات   "; }
+
+
+<form asp-action="UpdateUserPlan" method="post" id="submit-form" tname="#kt_datatable" enctype="multipart/form-data">
+    <input asp-for="Id" type="hidden" />
+    <div class="row">
+
+        <br />
+        <br />
+
+        <h4> خطة  التوصيات والتحليلات  </h4>
+
+        <br />
+        <br /><br />
+
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>  الرجاء إختيار الخطة  </label>
+                <select required asp-for="ProductPlanId" id="ProductPlanSelect" class="form-control form-control-solid">
+                    <option> -- إختيار الخطة   -- </option>
+                </select>
+                <span asp-validation-for="ProductPlanId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>  تحديد المدة للمستخدم        </label>
+                <input required asp-for="Duration" id="ProductPlanDurationSelect" class="form-control form-control-solid" />
+                <span asp-validation-for="Duration" class="text-danger"></span>
+            </div>
+        </div>
+
+
+
+
+
+
+
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">  حفظ</button>
+        <a class="btn btn-light-primary font-weight-bold" asp-action="Index">  إلغاء</a>
+    </div>
+</form>
+
+
+
+@section scripts{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+
+    <script>
+        $.ajax({
+            url: '/AdminPortal/ProductPlan/List',
+            dataType: "json",
+            success: function (Data) {
+                $(Data).each(function (index, value) {
+                  if (@Model.ProductPlanId == value.id) {
+                        $("#ProductPlanSelect").append($("<option selected></option>").val(value.id).html(value.name));
+                    } else {
+                        $("#ProductPlanSelect").append($("<option></option>").val(value.id).html(value.name));
+
+                    }
+                })
+            }
+        });
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#ProductPlanSelect').on('change', function () {
+                $('#CoursePlanIdSelect').prop('required', true);
+            });
+
+            // Listen to the change event of the CoursePlanId select input
+            $('#CoursePlanIdSelect').on('change', function () {
+                // If an option is selected, set the ProductPlanId input as required
+                $('#ProductPlanSelect').prop('required', true);
+            });
+        });
+    </script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+
+

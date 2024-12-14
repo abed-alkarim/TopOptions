@@ -1,0 +1,120 @@
+﻿.Tickets-container {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 12px;
+    margin-bottom: 35px;
+}
+
+.nav-pills {
+    justify-content: flex-end;
+}
+
+.tab-content-col12{
+    padding:0px;
+}
+
+.unactive-tab {
+    color: #8E8E8E !important;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* start Active tab has THAT CODE    */
+.active-nav-item {
+    border-bottom: 2px solid #C30202;
+    margin-bottom: -12px;
+}
+
+.active-tab {
+    font-size: 18px;
+    color: #000000 !important;
+    font-weight: 600;
+}
+
+.nav-pills {
+    padding-bottom: 10px;
+}
+
+/* end */
+
+.new-ticket {
+    background-color: #C30202 !important;
+    color: #fff !important;
+    font-weight: 500 !important;
+}
+.new-ticket:hover {
+    background-color: #C30202 !important;
+    color: #fff !important;
+    font-weight: 500 !important;
+}
+.teable-header {
+    text-align: right
+}
+
+.teable-header-last {
+    text-align: center
+}
+
+.table-data-last {
+    text-align: center;
+}
+
+.table-data {
+    text-align: right;
+}
+
+.table-data-subjectitem {
+    text-align: right;
+}
+
+.teable-header-subjectitem {
+    text-align: right
+}
+
+tbody, td, tfoot, th, thead, tr {
+    border-color: inherit;
+    border-style: solid;
+    border-width: 0;
+    height: 60px;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-accent-bg: #F9F9F9 !important;
+    vertical-align: middle;
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+    padding: 0.5rem 1.5rem;
+}
+
+#myTabContent {
+    height: 500px;
+}
+ 
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    background-color: #fff !important;
+}
+
+.Ticket-header {
+    border-bottom: 2px solid #CCCCCC;
+}
+
+a:hover {
+   color:#000 !important;
+}
+ 
+
+/*.nav-link.active {
+
+}*/
+.a-link{
+    color:#000 !important;
+}
+.a-link:hover {
+    color: #000 !important;
+}
+    .a-link.active {
+        color: #000 !important;
+    }

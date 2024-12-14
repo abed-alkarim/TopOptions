@@ -1,0 +1,107 @@
+﻿
+
+
+ 
+@font-face {
+    font-family: 'Cairo-VariableFont_slnt,wght';
+    src: url('file:///E:\TopOptions_OrginalProject\TopOptions_OrginalProject\TOOP.ClientPortal\wwwroot\Fonts\Cairo-VariableFont_slnt,wght.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Cairo-Medium';
+    src: url('file:///E:\TopOptions_OrginalProject\TopOptions_OrginalProject\TOOP.ClientPortal\wwwroot\Fonts\static\Cairo-Medium.ttf') format('truetype');
+}
+
+body {
+   
+}
+
+
+.Contact > span {
+    font-weight: 500;
+    color: #000000;
+    padding-right: 10px;
+}
+
+.contact-navlink {
+    padding-left: 23px !important;
+    padding-right: 23px;
+    background-color: #F2F2F2;
+    border-radius: 15px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+#main-nav {
+    padding: 15px;
+}
+
+#sec-nav {
+    background: #C30202;
+}
+
+.secnav-link {
+    color: #fff;
+}
+
+    .secnav-link:hover {
+        color: #C30202 !important;
+    }
+
+
+.secnav-active {
+    color: #fff;
+    font-weight: 500;
+}
+
+.social-links {
+    padding: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.footer-social-links {
+    padding: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: #000000;
+    text-decoration: none;
+}
+
+footer {
+    background: #E2E2E2;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+    a :hover {
+        text-decoration: none;
+    }
+
+.pages {
+    color: #000000;
+}
+
+.footer-row {
+    align-items: center;
+    padding: 15px;
+}
+.social-nav-navbar {
+    padding-left: 0.6cm;
+}
+
+#contentpage {
+    padding: 25px;
+    background: #F2F2F2;
+}
+.Main-c-Container {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 12px;
+    margin-bottom: 35px;
+    height: 500px;
+}

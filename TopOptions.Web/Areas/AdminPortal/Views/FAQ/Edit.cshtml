@@ -1,0 +1,41 @@
+﻿@model TopOptions.Models.DTOs.TopOptionSetting.UpdateFAQDto
+@{
+    ViewData["Title"] = "تعديل";
+    Layout = null;
+}
+
+
+<form asp-action="Edit" method="post" class="ajaxForm" tname="#kt_datatable">
+    <input asp-for="Id" type="hidden" />
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>السؤال </label>
+                <input asp-for="Name" placeholder="الرجاء إدخال السؤال" class="form-control form-control-solid" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>الإجابة </label>
+                <textarea asp-for="Answer" class="form-control form-control-solid"></textarea>
+                <span asp-validation-for="Answer" class="text-danger"></span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">حفظ التغيرات </button>
+        <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold">إلغاء</button>
+    </div>
+</form>
+
+<script>
+    PageLoadActions();
+</script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+

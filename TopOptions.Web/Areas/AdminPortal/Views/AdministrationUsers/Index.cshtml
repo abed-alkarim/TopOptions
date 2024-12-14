@@ -1,0 +1,289 @@
+﻿@{ ViewData["Title"] = "المستخدمين ";
+    var permissions = Context.Request.Cookies["Permissions"]?.Split(",").Where(x => !string.IsNullOrEmpty(x)).ToList();
+    var Create = permissions.Contains(AppPermission.Create_Users) || ViewBag.IsAdmin;
+    var Edit = permissions.Contains(AppPermission.Update_Users) || ViewBag.IsAdmin;
+    var Delete = permissions.Contains(AppPermission.Delete_Users) || ViewBag.IsAdmin;
+    var Active = permissions.Contains(AppPermission.Active_Users) || ViewBag.IsAdmin;
+}
+
+<!--begin::Card-->
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                حسابات الإدارة والموظفين
+                <span class="d-block text-muted pt-2 font-size-sm"></span>
+            </h3>
+        </div>
+        <div class="card-toolbar">
+            <!--begin::Button-->
+            @if (Create)
+            {
+                <a href="~/AdminPortal/AdministrationUsers/Create" title="إنشاء مستخدم " class="PopUp btn btn-primary font-weight-bolder">
+                    <span class="svg-icon svg-icon-md">
+                        <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <rect x="0" y="0" width="24" height="24" />
+                                <circle fill="#000000" cx="9" cy="15" r="6" />
+                                <path d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z" fill="#000000" opacity="0.3" />
+                            </g>
+                        </svg>
+                        <!--end::Svg Icon-->
+                    </span> إنشاء جديد
+                </a>
+            }
+            <!--end::Button-->
+        </div>
+    </div>
+    <div class="card-body">
+        <!--begin::Search Form-->
+        <div class="mb-7">
+            <div class="row align-items-center">
+                <div class="col-lg-4 col-xl-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-12 my-2 my-md-0">
+                            <div class="input-icon">
+                                <input type="text" class="form-control" placeholder="Search" id="kt_datatable_search_query" />
+                                <span>
+                                    <i class="flaticon2-search-1 text-muted"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-xl-4 mt-5 mt-lg-0">
+                </div>
+            </div>
+        </div>
+        <!--end: Search Form-->
+        <!--begin: Datatable-->
+        <div class="datatable datatable-bordered datatable-head-custom" id="kt_datatable"></div>
+        <!--end: Datatable-->
+    </div>
+</div>
+<!--end::Card-->
+@section Scripts{
+    <script>
+    "use strict";
+    // Class definition
+
+    var KTDatatableAutoColumnHideDemo = function () {
+        // Private functions
+
+        // basic demo
+        var demo = function () {
+
+            var datatable = $('#kt_datatable').KTDatatable({
+                // datasource definition
+                data: {
+                    type: 'remote',
+                    source: {
+                        read: {
+                            url: 'AdminPortal/AdministrationUsers/GetAll',
+                        },
+                    },
+                    pageSize: 10,
+                    saveState: false,
+                    serverPaging: true,
+                    serverFiltering: true,
+                    serverSorting: true,
+                },
+
+                layout: {
+                    scroll: false
+                },
+
+                // column sorting
+                sortable: true,
+
+                pagination: true,
+
+                search: {
+                    input: $('#kt_datatable_search_query'),
+                    key: 'generalSearch'
+                },
+                // columns definition
+                columns: [
+
+                    {
+                        field: 'email',
+                        title: 'الإيميل',
+                        sortable: false,
+                        autoHide: false,
+                        width: 'auto'
+                    },
+                    {
+                        field: 'fullName',
+                        title: ' الإسم  ',
+                        sortable: false,
+                        autoHide: false,
+                        width: 'auto'
+                    },
+
+
+                    {
+                        field: 'purchaseProductVm.isSubscribe',
+                        title: ' حالة خطة التوصيات   ',
+                        sortable: false,
+                        autoHide: false,
+                        width: 'auto',
+                        template: function (data) {
+                            if (data.purchaseProductVm != null) {
+                                return '<span class="btn btn-lg btn-clean btn-icon" style="   color: #23cf87;font-weight: 500; background: none;">مشترك</span>';
+                            } else {
+                                return '<span class="btn btn-lg btn-clean btn-icon" style="   color: #f64e60 ;font-weight: 500;background: none;"> غير مشترك </span>';
+                            }
+                        }
+
+                    },
+                    {
+                        field: 'purchaseCourseVm.isSubscribe',
+                        title: '  حالة خطة الكورس  ',
+                        sortable: false,
+                        autoHide: false,
+                        width: 'auto',
+                        template: function (data) {
+                            if (data.purchaseCourseVm != null) {
+                                return '<span class="btn btn-lg btn-clean btn-icon" style="color: #23cf87;font-weight: 500; background: none;">مشترك</span>';
+                            } else {
+                                return '<span class="btn btn-lg btn-clean btn-icon" style="color: #f64e60 ;font-weight: 500;background: none;"> غير مشترك </span>';
+                            }
+                        }
+                    },
+
+
+
+
+
+                    {
+                        field: 'userPassword',
+                        title: ' كلمة السر   ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto'
+                    },
+                    {
+                        field: 'isActive',
+                        sortable: false,
+                        title: 'حالة الحساب ',
+                        // callback function support for column rendering
+                        template: function (row) {
+                            var status = {
+                                "false": { 'title': ' مفعل ', 'class': ' label-light-danger' },
+                                "true": { 'title': 'غير مفعل  ', 'class': ' label-light-success' },
+                            };
+                            return '<span class="label font-weight-bold label-lg ' + status[row.isActive].class + ' label-inline">' + status[row.isActive].title + '</span>';
+                        },
+                    },
+                          {
+                        field: 'Actions',
+                        title: 'العمليات',
+                        sortable: false,
+                        width: 200,
+                        overflow: 'visible',
+                        autoHide: false,
+                              template: function (data) {
+
+
+                                   var res = '';
+    var options = '';
+    var hasDelete = @Json.Serialize(Delete);
+    var hasActive = @Json.Serialize(Active);
+    var hasEdit = @Json.Serialize(Edit);
+                                  options += '<a href="/AdminPortal/AdministrationUsers/Details/' + data.id + '" tname="#kt_datatable" title="التفاصيل" class="PopUp dropdown-item"  >  عرض التفاصيل  </a>';
+
+    if (hasEdit) {
+        if (data.purchaseProductVm == null || data.purchaseProductVm == 0) {
+            options += '<a class="dropdown-item" href="/AdminPortal/AdministrationUsers/UpgradeUser/' + data.id + '">إضافة المستخدم الى خطط التوصيات والتحليلات</a>';
+        }
+        else if (data.purchaseProductVm != null || data.purchaseProductVm != 0) {
+            options += '<a class="dropdown-item" href="/AdminPortal/AdministrationUsers/UpdateUserPlan/' + data.id + '"> تعديل خطة التوصيات والتحليلات </a>';
+            options += '<a onclick="deleteuserplan()" href="/AdminPortal/AdministrationUsers/DeleteUserProductPlan/' + data.id + '" tname="#kt_datatable" class="Confirm dropdown-item"> إيقاف خطة التوصيات </a>';
+            
+        }
+        if (data.purchaseCourseVm == null || data.purchaseCourseVm == 0) {
+            options += '<a class="dropdown-item" href="/AdminPortal/AdministrationUsers/UpgradeCoursePlanUser/' + data.id + '">إضافة المستخدم الى خطة الكورس التعليمية</a>';
+        }
+        else if (data.purchaseCourseVm.coursePlanId != null || data.purchaseCourseVm.coursePlanId == 0) {
+            options += '<a onclick="deleteuserplan()" class="dropdown-item" href="/AdminPortal/AdministrationUsers/UpdateUserCoursePlan/' + data.id + '"> تعديل خطة الكورس التعليمي </a>';
+            options += '<a onclick="deleteuserplan()" href="/AdminPortal/AdministrationUsers/DeleteUserCoursePlan/' + data.id + '" tname="#kt_datatable" class="Confirm dropdown-item"> إيقاف خطة الكورس التعليمي </a>';
+
+        }
+    }
+
+                                   
+                                  if (data.rolesId != null) {
+                                      options += '<a href="/AdminPortal/AdministrationUsers/Edit/' + data.id + '"  class="PopUp dropdown-item" >   تعديل المستخدم   </a>';
+                                      options += '<a href="/AdminPortal/AdministrationUsers/DeleteRole/' + data.id + '" tname="#kt_datatable" class="Confirm dropdown-item"  onclick="removeuserrole()" >     حذف صلاحيات المستخدم     </a>';
+                                  } else {
+                                      options += '<a href="/AdminPortal/AdministrationUsers/EditFromz/' + data.id + '"  class="PopUp dropdown-item" >   تعديل المستخدم   </a>';
+
+                                  }
+                                  options += GetActiveForUsers(data.id, "AdminPortal/AdministrationUsers", data.isLocked);
+                             if (hasDelete) {
+                                 options += '<a onclick="deletefun()" href="/AdminPortal/AdministrationUsers/Delete/' + data.id + '" tname="#kt_datatable" class="Confirm dropdown-item" >  حذف المستخدم     </a>';
+                             }
+
+                             if (options !== '') {
+                                 res = '<div class="dropdown">' +
+                                     '<button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="false" aria-expanded="false">' +
+                                     '-- اختر العملية --' +
+                                     '</button>' +
+                                     '<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">' +
+                                     options +
+                                     '</div>' +
+                                     '</div>';
+                             }
+
+                             return res;
+                              },
+                    }
+
+                ],
+            });
+
+            $('#kt_datatable_search_status').on('change', function () {
+                datatable.search($(this).val().toLowerCase(), 'Status');
+            });
+
+            $('#kt_datatable_search_type').on('change', function () {
+                datatable.search($(this).val().toLowerCase(), 'Type');
+            });
+
+            $('#kt_datatable_search_status, #kt_datatable_search_type').selectpicker();
+        };
+
+        return {
+            // public functions
+            init: function () {
+                demo();
+            },
+        };
+    }();
+
+    jQuery(document).ready(function () {
+        KTDatatableAutoColumnHideDemo.init();
+    });
+        $('#PopUp').submit(function (event) {
+            event.preventDefault(); // Prevent the form from submitting normally
+            var form = $(this);
+            $.ajax({
+                type: form.attr('method'),
+                url: form.attr('action'),
+                data: form.serialize(),
+                success: function (data) {
+                    // Hide the modal
+                    $('#PopUp').modal('hide');
+                    // Reload the datatable
+                    $('#kt_datatable').KTDatatable('reload');
+                },
+                error: function (data) {
+                    // Handle errors here
+                }
+            });
+        });
+    </script>
+}
+
+

@@ -1,0 +1,31 @@
+﻿@page
+@model AccessDeniedModel
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<style>
+    #content_page {
+        padding: 0px !important;
+        height: 500px !important;
+    }
+</style>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FS8GGP" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!--begin::Main-->
+<div class="d-flex flex-column flex-root" style=" width: 100%;">
+    <!--begin::Error-->
+    <div class="d-flex flex-row-fluid flex-column bgi-size-cover bgi-position-center bgi-no-repeat p-10 p-sm-30" style="background-image: url(/bg-3.jpg);">
+        <!--begin::Content-->
+        <h1 class="font-weight-boldest text-dark-75 mt-15" style="font-size: 10rem;text-align:center;">403</h1>
+        <p class="font-size-h3 text-muted font-weight-normal" style="text-align: center;"> أُووبس! لا يمكنك الوصول إلى هذه الصفحة</p>
+        <a href="/Home/Index" class="font-size-h6 text-muted font-weight-normal" style="text-align: center;">العودة إلى الصفحة الرئيسية -> </a>
+        <!--end::Content-->
+    </div>
+    <!--end::Error-->
+</div>
+<!--end::Main-->

@@ -1,0 +1,185 @@
+﻿@model TopOptions.Models.DTOs.SingleRecommendation.UpdateSingleRecommendationDto
+@using System.Globalization;
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<style>
+    .content {
+        background-color: #fff;
+    }
+</style>
+<style>
+    .content {
+        background-color: #fff;
+        text-align: center !important;
+    }
+
+
+    .form-group label {
+        font-size: 1rem;
+        font-weight: 400;
+        color: #3f4254;
+        text-align: left !important;
+    }
+
+    .form-group {
+        text-align: left !important;
+    }
+
+    .dropdown-menu {
+        max-height: 300px !important;
+    }
+
+    .inner {
+        max-height: 300px !important;
+    }
+</style>
+
+<form asp-action="Edit" asp-controller="SingleRecommendation">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row">
+        <h3>
+            تعديل توصية مفردة
+        </h3>
+
+
+
+
+    </div>
+
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>  Symbol       </label>
+                <select required data-live-search="true" id="SelectSymbol-input" asp-for="SymbolId" class="form-control form-control-solid  selectpicker" data-size="1">
+                </select>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>  Type       </label>
+                <select required data-live-search="true" id="SelectSingleType-input" asp-for="SingleTypeId" class="form-control form-control-solid  selectpicker" data-size="1">
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>  Strike       </label>
+                <input asp-for="Strike" value="@Model.Strike" class="  form-control form-control-solid" required />
+                <span asp-validation-for="Strike" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>  Date       </label>
+                <input asp-for="Date" value="@Model.Date" class="form-control" id="myDatepicker" required />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>  Notes       </label>
+                <input asp-for="Notes" required value="@Model.Notes" class="form-control form-control-solid" />
+
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>  Price       </label>
+                <input asp-for="Price" required value="@Model.Price" placeholder="enter the Price" min="0" class="form-control form-control-solid" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">  حفظ</button>
+        <a class="btn btn-light-primary font-weight-bold" asp-action="Index">  إلغاء</a>
+    </div>
+</form>
+
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+
+
+
+@section scripts{
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+
+    <script>
+        flatpickr("#myDatepicker", {
+            dateFormat: "Y-m-d",
+            defaultDate: new Date()
+        });
+    </script>
+
+    <script>
+$(document).ready(function() {
+    $.ajax({
+        url: '/AdminPortal/symbol/List',
+        dataType: "json",
+        success: function(data) {
+            $(data).each(function(index, value) {
+                var selected = (value.id == @Model.SymbolId) ? "selected" : "";
+                $("#SelectSymbol-input").append('<option value="' + value.id + '" ' + selected + '>' + value.name + '</option>');
+                $("#SelectSymbol-input").selectpicker('refresh');
+
+
+            });
+        }
+    });
+    $.ajax({
+           url: '/AdminPortal/singleType/List',
+        dataType: "json",
+        success: function (Data) {
+            $(Data).each(function (index, value) {
+
+                if (value.id == @Model.SingleTypeId) {
+                    $("#SelectSingleType-input").append($("<option selected></option>").val(value.id).html(value.name));
+                } else {
+                    $("#SelectSingleType-input").append($("<option></option>").val(value.id).html(value.name));
+                }
+                $("#SelectSingleType-input").selectpicker('refresh');
+
+            })
+        }
+       });
+
+});
+    </script>
+    <script>
+
+        jQuery(document).ready(function () {
+            KTCkeditor.init();
+        });
+
+        var KTBootstrapSelect = function () {
+
+            // Private functions
+            var demos = function () {
+                // minimum setup
+                $('.kt-selectpicker').selectpicker();
+            }
+
+            return {
+                // public functions
+                init: function () {
+                    demos();
+                }
+            };
+        }();
+    </script>
+
+}

@@ -1,0 +1,248 @@
+/*------------- #user-dashboard pages --------------*/ 
+
+.user-dashboard-area .user-dashboard-sidebar .user-info-wrap{
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.user-dashboard-area .user-dashboard-sidebar .user-info-wrap .user-img-wrap  img{
+    
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 100%;
+    
+}
+.user-dashboard-area .user-dashboard-sidebar .user-info-wrap .user-img-wrap .upload-btn{
+    
+    color: var(--mainClr2);
+    font-size: 16px;
+    transition: all .3s ease;
+    display: block;
+    margin-top: .5rem;
+}
+.user-dashboard-area .user-dashboard-sidebar .user-info-wrap .user-img-wrap .upload-btn span{
+    
+    margin-left: 6px;
+}
+
+.user-dashboard-area .user-dashboard-sidebar .user-info-wrap .user-img-wrap .upload-btn:hover{
+    
+    color: var(--clr-1);
+}
+.user-dashboard-area .user-dashboard-sidebar .user-info-wrap .user-name{
+    
+    margin-bottom: 0;
+    margin-top: 1rem;
+    font-weight: bold;
+    font-size: var(--title-5);
+    
+}
+
+.user-dashboard-boxes .user-dashboard-box{
+    
+    padding: var(--section-padding) 1.5rem;
+    border: 1px solid var(--border-clr);
+    border-radius: var(--border-r1);
+    
+}
+.user-dashboard-boxes .user-dashboard-box .box-title{
+    
+    font-size: var(--title-2);
+    margin-bottom: 2rem;
+    font-weight: bold;
+}
+
+.user-dashboard-boxes .user-dashboard-box .no-results-area{
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+.user-dashboard-boxes .user-dashboard-box .no-results-area .area-container{
+    
+    max-width: 600px;
+    margin: auto;
+}
+.user-dashboard-boxes .user-dashboard-box .no-results-area img{
+    
+    max-height: 150px;
+    display: block;
+    margin: auto;
+}
+.user-dashboard-boxes .user-dashboard-box .no-results-area h4{
+    
+    font-size: var(--title-5);
+    margin-bottom: 0.75rem;
+    margin-top: 2rem;
+    font-weight: bold;
+}
+.user-dashboard-boxes .user-dashboard-box .no-results-area p{
+    font-size: 16px;
+    margin-bottom: 2rem;
+}
+.user-dashboard-boxes .user-dashboard-box .no-results-area .area-btn{
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: auto;
+    font-size: 16px;
+    color: #fff;
+    transition: all .3s ease;
+    background-color: var(--clr-1);
+    border-radius: var(--border-r2);
+    padding: .75rem;
+    
+}
+.user-dashboard-boxes .user-dashboard-box .no-results-area .area-btn:hover{
+    
+    background-color: var(--clr-1-hover);
+}
+
+
+.user-dashboard-boxes .form-group{
+    
+    margin-bottom: var(--mb-175);
+    
+}
+.user-dashboard-boxes .submit-wrap{
+    
+    padding-top: calc(var(--section-padding) - var(--mb-175) - .5rem );
+}
+
+
+.user-dashboard-boxes .personal-data-box .form-group .check-boxes{
+    
+    display: flex;
+    align-items: center;
+}
+.user-dashboard-boxes .personal-data-box .form-group .check-boxes .check-item{
+    
+    display: flex;
+    align-items: center;
+    padding: .75rem;
+    border-radius: var(--border-r2);
+    transition: all .3s ease;
+    font-size: 16px;
+    border: 1px solid var(--border-clr);
+    max-width: 170px;
+    width: 100%;
+    color: var(--clrBlack)
+}
+.user-dashboard-boxes .personal-data-box .form-group .check-boxes .check-item:first-child{
+    
+    margin-left: 1.5rem;
+}
+.user-dashboard-boxes .personal-data-box .form-group .check-boxes .check-item svg{
+    
+    margin-left: 0.5rem;
+    transition: inherit;
+    width: 24px;
+    height: 24px;
+    fill:var(--clrBlack);
+}
+.user-dashboard-boxes .personal-data-box .form-group .check-boxes .check-item.active{
+    
+    background-color: var(--clr-1);
+    border-color: var(--clr-1);
+    color: #fff;
+}
+.user-dashboard-boxes .personal-data-box .form-group .check-boxes .check-item.active svg{
+    
+    fill:#fff;
+}
+
+.user-dashboard-boxes .favorite-items-box .tabs-container{
+    
+    margin-bottom: 2rem;
+}
+.user-dashboard-boxes .favorite-items-box .no-results-area{
+    
+    padding-bottom: calc(var(--mb-175));
+    padding-top: calc(var(--mb-3_items) - 2rem);
+}
+.user-dashboard-boxes .favorite-items-box .tabs-container .duplicated-tabs-list{
+    
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+.user-dashboard-boxes .favorite-items-box.user-dashboard-box {
+    
+    padding-bottom: calc(var(--section-padding) - var(--mb-175));
+}
+.user-dashboard-boxes .follow-stores-box.user-dashboard-box{
+    
+    padding-top: 0;
+    padding-bottom: 0;
+    
+}
+.user-dashboard-boxes .follow-stores-box.user-dashboard-box .content-wrap{
+    
+    padding-top: var(--section-padding) ;
+    padding-bottom:calc(var(--section-padding) - 1rem ) ;
+}
+
+.user-dashboard-boxes .follow-stores-box.user-dashboard-box hr{
+    
+    margin: 0;
+    background-color:var(--border-clr);
+    opacity: 1;
+}
+
+.user-dashboard-boxes .follow-stores-box.user-dashboard-box .no-results-area{
+    
+    padding-bottom: 1rem;
+    padding-top: calc(var(--mb-3_items) - 2rem);
+}
+
+
+.user-dashboard-boxes .settings-box .settings-head{
+    
+    margin-bottom: 2rem;
+}
+.user-dashboard-boxes .settings-box .settings-head .head-title{
+    
+    margin-bottom: 1rem;
+    font-weight: bold;
+    font-size: var(--title-5);
+    
+}
+.user-dashboard-boxes .settings-box .settings-head .head-text{
+    
+    margin-bottom: 0;
+    font-size: 16px;
+    
+}
+
+@media(max-width:575.98px){
+    
+    .user-dashboard-boxes .user-dashboard-box{
+        
+            padding: var(--section-padding) 1rem;
+    }
+    
+    .user-dashboard-boxes .favorite-items-box .tabs-container .duplicated-tabs-list{
+        
+        justify-content: flex-start;
+    }
+    
+    
+    .user-dashboard-section.favorite-section{
+        
+            padding-bottom: calc(var(--section-padding) - var(--mb-175));
+    } 
+   
+    .user-dashboard-boxes .favorite-items-box.user-dashboard-box{
+        
+        padding: 0;
+        border: none;
+    }
+   
+    
+}

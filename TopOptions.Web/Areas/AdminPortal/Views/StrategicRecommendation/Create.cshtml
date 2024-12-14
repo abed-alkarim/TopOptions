@@ -1,0 +1,370 @@
+﻿@model TopOptions.Models.DTOs.NewRecommendationsDto.CreateCRecommendationsDto
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+
+<style>
+    .content {
+        background-color: #fff;
+        text-align: center !important;
+    }
+
+    .form-group {
+        margin-bottom: 1.75rem;
+        text-align: left;
+    }
+</style>
+<style>
+    .content {
+        background-color: #fff;
+        text-align: center !important;
+    }
+
+
+    .form-group label {
+        font-size: 1rem;
+        font-weight: 400;
+        color: #3f4254;
+        text-align: left !important;
+    }
+
+    .form-group {
+        text-align: left !important;
+    }
+
+    .dropdown-menu {
+        max-height: 300px !important;
+    }
+
+    .inner {
+        max-height: 300px !important;
+    }
+</style>
+<form asp-action="Create" asp-controller="StrategicRecommendation">
+    <h3 style="text-align:right">
+        إنشاء توصية إستراتيجية
+    </h3>
+
+    <div class="col-md-12">
+        <div class="form-group">
+            <label> Symbol </label>
+            <select data-live-search="true" id="SelectSymbol" required asp-for="SymbolId" class="form-control form-control-solid  selectpicker" data-size="1" asp-items="@Model.SymbolDrop">
+                <option selected value="">select the symbol</option>
+                <option value="Other">Other</option>
+
+            </select>
+            <span asp-validation-for="SymbolId" class="text-danger"></span>
+
+        </div>
+        <div class="form-group">
+            <label> Type </label>
+
+            <select data-live-search="true" id="SelectType" required asp-for="TypeId" class="form-control form-control-solid  selectpicker" data-size="1" asp-items="@Model.TypeDrop">
+                <option selected value="">select the Type</option>
+                <option value="Other">Other</option>
+            </select>
+            <span asp-validation-for="TypeId" class="text-danger"></span>
+
+        </div>
+
+
+        <div class="form-group">
+            <label> Side </label>
+
+            <select data-live-search="true" id="SelectSide" required asp-for="SideId" class="form-control form-control-solid  selectpicker" data-size="1" asp-items="@Model.SideDrop">
+                <option selected value="">select the Side</option>
+                <option value="Other">Other</option>
+            </select>
+            <span asp-validation-for="SideId" class="text-danger"></span>
+
+        </div>
+
+
+
+        <div class="form-group">
+            <label> Price </label>
+            <input asp-for="SellingPrice"  value="" placeholder="enter the Price"  required class="form-control form-control-solid" />
+            <span asp-validation-for="SellingPrice" class="text-danger"></span>
+        </div>
+
+         
+    <div class="row">
+        <div class="col-md-6"></div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>  Date       </label>
+                <input asp-for="Date" required class="form-control" id="myDatepicker" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-12" style="text-align:right">
+            <div class="form-group" style="text-align:right !important">
+                <label>  التفاصيل    </label>
+                <textarea rows="7" asp-for="Details" placeholder="التفاصيل  " id="content" class="form-control form-control-solid"></textarea>
+                <span asp-validation-for="Details" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+      
+
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">  حفظ</button>
+        <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold">  إلغاء</button>
+    </div>
+</form>
+
+
+<div id="createSymbolModal" class=" modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create a new symbol</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createSymbolForm">
+                    <div class="form-group">
+                        <label for="symbolName">Symbol Name:</label>
+                        <input type="text" class="form-control" id="symbolName" name="symbolName" required>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="createSymbolButton">Create Symbol</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="createTypeModal" class=" modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create a new type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createtypeForm">
+                    <div class="form-group">
+                        <label for="TypeName">type Name:</label>
+                        <input type="text" class="form-control" id="TypeNameinput" name="TypeNameinput" required>
+
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="createTypeButton">Create Symbol</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="createsideModal" class=" modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create a new Side</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createsideForm">
+                    <div class="form-group">
+                        <label for="TypeName"> Side Name : </label>
+                        <input type="text" class="form-control" id="sideNameinput" name="sideNameinput" required>
+
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="createsideButton">Create </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+
+ 
+
+
+@section scripts{
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
+        flatpickr("#myDatepicker", {
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            defaultDate: new Date()
+        });
+    </script>
+    <script>
+        // Class definition
+        var KTBootstrapSelect = function () {
+            // Private functions
+            var demos = function () {
+                // minimum setup
+                $('.kt-selectpicker').selectpicker();
+            }
+            return {
+                // public functions
+                init: function () {
+                    demos();
+                }
+            };
+        }();
+    </script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#SelectSymbol').on('change', function () {
+                if ($(this).val() == 'Other') {
+                    $('#createSymbolModal').modal('show');
+                }
+            });
+        });
+        $(document).ready(function () {
+            $('#SelectSide').on('change', function () {
+                if ($(this).val() == 'Other') {
+                    $('#createsideModal').modal('show');
+                }
+            });
+        });
+        $(document).ready(function () {
+            $('#SelectType').on('change', function () {
+                if ($(this).val() == 'Other') {
+                    $('#createTypeModal').modal('show');
+                }
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#createSymbolButton').on('click', function () {
+                var symbolName = $('#symbolName').val();
+
+                $.ajax({
+                    url: '/AdminPortal/Symbol/Create',
+                    method: 'POST',
+
+                    data: { name: symbolName, createdAt: "3/21/2023", isActive: true, isDelete: false },
+                    success: function () {
+                        $('#createSymbolModal').modal('hide');
+                        var selectedOption = $('#SelectSymbol option:selected');
+                        var selectedSymbolId = selectedOption.val();
+                        console.log(selectedSymbolId);
+                        $.ajax({
+                            url: '/AdminPortal/symbol/List',
+                            dataType: "json",
+                            success: function (Data) {
+                                location.reload();
+                                var $selectType = $("#SelectSymbol");
+                                $selectType.empty(); // Clear previous options
+                                $(Data).each(function (index, value) {
+                                    if (value.id == symbolName) {
+                                        $("#SelectSymbol").append($("<option selected></option>").val(value.id).html(value.name));
+                                    } else {
+                                        $("#SelectSymbol").append($("<option></option>").val(value.id).html(value.name));
+                                    }
+                                })
+                            }
+                        });
+
+                    },
+                    error: function () {
+                        alert('Error creating symbol');
+                    }
+                });
+            });
+
+            $('#createTypeButton').on('click', function () {
+                var TypeName = $('#TypeNameinput').val();
+
+                $.ajax({
+                    url: '/AdminPortal/SingleType/Create',
+                    method: 'POST',
+                    data: { name: TypeName, createdAt: "3/21/2023", isActive: true, isDelete: false },
+                    success: function () {
+                        $('#createTypeModal').modal('hide');
+
+                        $.ajax({
+                            url: '/AdminPortal/SingleType/List',
+                            dataType: "json",
+                            success: function (Data) {
+                                location.reload();
+                                $(Data).each(function (index, value) {
+
+                                    if (value.name == TypeName) {
+                                        $("#SelectType").append($("<option selected></option>").val(value.id).html(value.name));
+                                    } else {
+                                        $("#SelectType").append($("<option></option>").val(value.id).html(value.name));
+                                    }
+                                })
+                            }
+                        });
+                    },
+                    error: function () {
+                        alert('Error creating type');
+                    }
+                });
+            });
+            $('#createsideButton').on('click', function () {
+                var TypeName = $('#sideNameinput').val();
+
+                $.ajax({
+                    url: '/AdminPortal/Side/Create',
+                    method: 'POST',
+                    data: { name: TypeName, createdAt: "3/21/2023", isActive: true, isDelete: false },
+                    success: function () {
+                        $('#createsideModal').modal('hide');
+
+                        $.ajax({
+                            url: '/AdminPortal/Side/List',
+                            dataType: "json",
+                            success: function (Data) {
+                                location.reload();
+                                $(Data).each(function (index, value) {
+
+                                    if (value.name == TypeName) {
+                                        $("#SelectSide").append($("<option selected></option>").val(value.id).html(value.name));
+                                    } else {
+                                        $("#SelectSide").append($("<option></option>").val(value.id).html(value.name));
+                                    }
+                                })
+                            }
+                        });
+                    },
+                    error: function () {
+                        alert('Error creating type');
+                    }
+                });
+            });
+
+            
+
+
+        });
+    </script>
+}

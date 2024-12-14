@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "إنشاء حساب  ";
+}
+
+
+<style>
+    label {
+        display: inline-block;
+        color: #000000;
+        margin-bottom: 7px;
+        margin-top:20px;
+        font-weight: 400;
+    }
+    .form-control {
+        direction: rtl !important;
+        background-color: #EBEBEB !important;
+        border: 1px solid #F8F8F8 !important;
+        border-radius: 8px !important;
+        height: 45px;
+    }
+    .account-links{
+        color:#000;
+        font-weight:500;
+    }
+    .submit-btn {
+        background-color: #C30202 !important;
+        color: #fff !important;
+        font-weight: 500;
+        padding: 13px 15px 13px;
+        margin-left: 50px;
+        border: 0px solid; 
+        border-radius: 8px;
+    }        
+</style>
+
+
+<div class="Container" style=" margin-top: 30px; margin-bottom: 50px;">
+    <div class="row">
+        <div class="col"></div>
+        <div class="col-md-6 col-12" style="background: #fff; border-radius: 15px; padding: 25px; "> 
+            <form>
+                <h4 style=" margin-bottom: 25px;text-align:end">  إنشاء حساب  </h4>
+
+
+                <div class="row" style=" text-align: right;">
+                    <div class="col-6">
+                        <label> *البريد الالكتروني</label>
+                        <input class="form-control" type="email" id="email-input" placeholder="  ادخل بريدك الالكتروني " />
+                    </div>
+                    <div class="col-6">
+                        <label> * الإسم</label>
+                        <input class="form-control" type="email" id="email-input" placeholder="اكتب اسمك " />
+                    </div>
+                </div>
+
+                <div class="row" style=" text-align: right;">
+                    <div class="col-6">
+                        <label> *إعادة كلمة المرور   </label>
+                        <input class="form-control" type="password" placeholder=" اعد اكتب كلمة المرور الخاصة بك" />
+                    </div>
+                    <div class="col-6">
+                        <label> *كلمة المرور</label>
+                        <input class="form-control" type="password" placeholder=" ادخل كلمة المرور الخاصة بك   " />
+                    </div>
+                    <div class="col-6"></div>
+
+                    <div class="col-6" style="direction:rtl">
+                      
+                        <input class="form-check-input" type="checkbox" value="" id="defaultCheck1" style=" margin-top: 25px;">
+                        <label class="form-check-label" for="defaultCheck1">
+                            توافق على الشروط وسياسة الخصوصية؟
+                        </label>
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="row" style="justify-content: center; margin-top: 25px; ">
+                    <button href="#" type="submit" class="submit-btn" style="width:160px !important">
+                        انشاء
+                    </button>
+
+                </div>
+
+
+            </form>
+            
+        </div>
+        <div class="col"></div>
+    </div>
+</div>
+ 

@@ -1,0 +1,174 @@
+﻿
+@{
+    ViewData["Title"] = " المدونة   ";
+}
+
+@model TopOptions.Models.ViewModel.Blog.BlogVm
+@using System.Text.Encodings.Web
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+<style>
+    .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+        border: 0px !important;
+        border-radius: 13px !important;
+        padding: 15px;
+        background-color: #C30202 !important;
+        color: #fff !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .nav-tabs .nav-link {
+        border: 2px solid #EAEEF3 !important;
+        border-radius: 13px !important;
+        padding: 15px;
+        background-color: #fff !important;
+        color: #000 !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .nav-item {
+        margin: 10px;
+    }
+
+    #open-status {
+        border: 0px !important;
+        border-radius: 13px !important;
+        padding: 15px !important;
+        background-color: #F2F2F2 !important;
+        color: #000 !important;
+    }
+
+    #close-status {
+        border: 2px solid #EAEEF3 !important;
+        border-radius: 13px !important;
+        padding: 15px !important;
+        background-color: #fff !important;
+        color: #000 !important;
+    }
+
+    .product-container {
+        text-align: right;
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 17px;
+        border-radius: 17px;
+        margin-bottom: 60px;
+        height: 700px;
+    }
+
+    .product-title {
+        color: #000;
+        font-weight: 500;
+        width: 100px;
+        float: right;
+        font-size: 19px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #C30202;
+    }
+
+    #hr-product {
+        color: #F2F2F2;
+        margin-top: 0px;
+        border-top: 2px solid;
+        opacity: 1;
+    }
+
+    .status {
+        padding-top: 18px;
+    }
+
+    @@font-face {
+        font-family: 'Droid.Arabic.Kufi_DownloadSoftware.iR_';
+        src: url('file:///E:\top options\TopOptions\TopOptions.ClientPortal\wwwroot\Fonts\Droid.Arabic.Kufi_DownloadSoftware.iR_.ttf') format('truetype');
+    }
+</style>
+<link href="~/ClientFiles/css/HomeStyleSheet.css" rel="stylesheet" />
+<style>
+    #Submain-nav {
+        margin-bottom: 10px;
+    }
+
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .modal img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 0px !important;
+            object-fit: contain;
+        }
+
+    .modal-content {
+        border-radius: 0px !important;
+    }
+
+    .img-content {
+        text-align: center !important;
+    }
+</style>
+
+
+<div class="container product-container" style="height: auto;">
+    <div class="row">
+        <div class="col-12">
+            <h3 class="product-title" style=" padding-bottom: 21px; width: 139px;"> تفاصيل التدوينة  </h3>
+            <div class="hr-plan"></div>
+        </div>
+        <div class="col-md-12">
+            <div class="row" style=" height: auto;" id="analysis-div">
+
+                <div class="col-12">
+                 
+
+                    <div class="row recomendation-row text-right">
+                        <div class="col-md-12" style="width: 100%; height: 100%;">
+                            @if (Model.ImgUrl != null)
+                            {
+
+                                <img src="@Model.ImgUrl" class="ana-img" style="width: 100%; height: 100%;" />
+
+                            }
+                            <br />
+                            <h3>  @Model.Title </h3>
+                            <p style="margin-bottom: 0px;margin-top:15px;">
+                             
+                                @Html.Raw(Model.Content)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-7rPcJnnLk7Itn5y5M5yf1Gv+I0xDkhJJ0xON2tCUtiA3+LvxV7X8+oOBQVscJKz3" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-Bp8D1Nk+x1Ugk6UJ/UhScbT9QzGNGJYZhUnBzq3M0Wb55txAFHISzzp68JoCv+D+" crossorigin="anonymous"></script>
+
+
+@section scripts{
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+}
+
+
+

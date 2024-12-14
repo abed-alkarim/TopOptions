@@ -1,0 +1,275 @@
+/*------------- #all-info pages --------------*/ 
+
+.all-info-area .info-tab .tab-title{
+    
+    font-size: var(--title-1);
+    font-weight: bold;
+    margin-bottom: var(--mb-3_title);
+    
+}
+
+
+.all-info-area .info-tab h6{
+    
+    text-align: justify;
+    margin-bottom: 1rem;
+    font-size: var(--title-7);
+    font-weight: bold;
+    line-height: 1.6
+    
+}
+.all-info-area .info-tab > h6:not(:first-child) , 
+.all-info-area .info-tab .info-box h6:not(:first-child) {
+    
+   padding-top: 0rem;
+}
+
+.all-info-area .info-tab p{
+    
+    margin-bottom: 1rem;
+    font-size: 16px;
+    text-align: justify;
+    color: #6D6F74;
+    line-height: 1.6
+}
+.all-info-area .info-tab .info-box p:last-of-type, 
+.all-info-area .info-tab >  p:last-of-type{
+    
+    margin-bottom: 0;
+}
+
+.all-info-area .info-tab .banner-box{
+    
+    background-color: var(--clr-1);
+    border-radius: var(--border-r2);
+    margin-top: var(--mb-3_items);
+    padding: var(--section-padding) 1.5rem;
+}
+.all-info-area .info-tab .banner-box h3{
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-size: var(--title-4);
+    font-weight: bold;
+}
+.all-info-area .info-tab .banner-box p{
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 0;
+    font-weight: bold;
+    line-height: 1.6;
+}
+.all-info-area .info-tab .banner-box p span{
+    
+    display: block;
+    
+}
+.all-info-area .info-tab .banner-box p a{
+    
+    display: inline-block;
+    transition: all .3s ease;
+}
+.all-info-area .info-tab .banner-box p a:hover{
+    
+    color: var(--mainClr);
+}
+
+.all-info-area .info-tab .accordion-area .panel-item{
+    
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-clr);
+}
+.all-info-area .info-tab .accordion-area .panel-item:last-child{
+    
+    margin-bottom: 0;
+}
+.all-info-area .info-tab .accordion-area .panel-item > div{
+    
+    padding-right: 2rem ;
+    padding-left: 2rem;
+}
+.all-info-area .info-tab .accordion-area .panel-item .accordion_header{
+    
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 2rem;
+    cursor: pointer;
+    
+    
+}
+.all-info-area .info-tab .accordion-area .panel-item .accordion_header .header-content{
+    
+    display: flex;
+    align-items: baseline;
+    transition: all .3s ease;
+    padding-left: 1rem;
+}
+.all-info-area .info-tab .accordion-area .panel-item .accordion_header .header-content span{
+    
+    display: inline-block;
+    
+}
+.all-info-area .info-tab .accordion-area .panel-item .accordion_header .header-content .item-no{
+    
+    font-size: var(--title-7);
+    font-weight: bold;
+    margin-left: 1.5rem;
+}
+.all-info-area .info-tab .accordion-area .panel-item .accordion_header .header-content .item-text{
+    
+    font-size: 16px;
+    font-weight: bold;
+    
+}
+.all-info-area .info-tab .accordion-area .panel-item .accordion_header .header-icon{
+    
+    font-size: 18px;
+    color: #6D6F74;
+    transition: all .3s ease;
+    
+}
+.all-info-area .info-tab .accordion-area .panel-item.active .accordion_header .header-icon{
+    
+    transform:rotate(180deg);
+    color: var(--clr-1)
+}
+.all-info-area .info-tab .accordion-area .panel-item.active .accordion_header .header-content{
+    
+    color: var(--clr-1);
+}
+
+@media(hover:hover) and (pointer : fine){
+    
+    .all-info-area .info-tab .accordion-area .panel-item .accordion_header:hover .header-content,
+    .all-info-area .info-tab .accordion-area .panel-item .accordion_header:hover .header-icon{
+    
+    color: var(--clr-1);
+}
+
+}
+
+.all-info-area .info-tab .accordion-area .panel-item .accordion_body .body-text{
+    padding-bottom: 2rem;
+    margin-bottom: 0;
+    text-align: justify;
+    font-size: 16px;
+    color: #6D6F74;
+}
+
+
+.subscription-area .subscription-box{
+    
+    padding: var(--section-padding) 1.5rem;
+    border: 1px solid var(--border-clr);
+    border-radius: var(--border-r1);
+    
+}
+.subscription-area .subscription-box .box-container {
+    
+    max-width: 750px;
+    margin: auto;
+}
+.subscription-area .subscription-box .box-head{
+    
+    margin-bottom: var(--mb-3_title)
+}
+.subscription-area .subscription-box .box-head .box-title{
+    
+    font-weight: bold;
+    font-size: var(--title-4);
+    margin-bottom: 1rem;
+}
+.subscription-area .subscription-box .box-head .box-text{
+    
+    margin-bottom: 0;
+    font-size: 16px;
+    
+}
+.subscription-area .subscription-box .form-group{
+    
+    margin-bottom: var(--mb-175);
+    height: calc(100% - var(--mb-175));
+}
+.subscription-area .subscription-box .checks-group{
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+}
+.subscription-area .subscription-box .check-boxes{
+    
+    display: flex;
+    align-items: center;
+}
+.subscription-area .subscription-box .check-boxes >*:first-child{
+    
+    margin-left: 1.5rem;
+}
+.subscription-area .subscription-box textarea{
+    
+    min-height: 120px;
+}
+.subscription-area .subscription-box .form-group.recaptcha-wrap{
+    
+    display: flex;
+    justify-content: center;
+}
+
+.subscription-area .subscription-box .form-group.upload-group .upload-area label{
+    
+    display: flex;
+    align-items: center;
+    background-color: #F5F8FF;
+    box-shadow: none;
+    padding: 0.75rem 0.75rem;
+    border-radius: var(--border-r2);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    border: 1px dashed var(--clr-1);
+    color: var(--clr-1);
+    transition: all .3s ease;
+    cursor: pointer;
+}
+.subscription-area .subscription-box .form-group.upload-group .upload-area label svg{
+    
+    width:22px ;
+    height:22px ;
+    margin-left: .5rem;
+}
+
+@media(max-width:767.98px){
+    
+    .all-info-area .info-tab .accordion-area .panel-item .accordion_header .header-content .item-no{
+        
+        margin-left: .75rem;
+    }
+}
+@media(max-width:575.98px){
+    
+   
+    .all-info-area .info-tab .banner-box{
+        
+        padding: var(--section-padding) 1rem;
+    }
+    
+    
+    .all-info-area .info-tab .accordion-area .panel-item .accordion_header .header-content .item-no{
+        
+        margin-left: .5rem;
+    }
+    
+    .all-info-area .info-tab .accordion-area .panel-item > div{
+    
+        padding-right: .75rem ;
+        padding-left: .75rem;
+    }
+    
+    .subscription-area .subscription-box{
+        
+        padding: var(--section-padding) 1rem;
+    }
+
+}
+

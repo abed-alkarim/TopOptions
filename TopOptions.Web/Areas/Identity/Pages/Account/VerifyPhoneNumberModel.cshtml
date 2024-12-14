@@ -1,0 +1,40 @@
+﻿@page
+@model VerifyPhoneNumberModel
+
+<h2>Verify Phone Number</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label>Verification Code:</label>
+        <input type="text" asp-for="VerificationCode" class="form-control" />
+    </div>
+    <div id="timer"></div>
+
+
+    <button type="submit" class="btn btn-primary">Verify</button>
+</form>
+
+<script>
+    function startTimer(duration, display) {
+    var timer = duration, minutes, seconds;
+    setInterval(function () {
+        minutes = parseInt(timer / 60, 10);
+        seconds = parseInt(timer % 60, 10);
+
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        display.textContent = minutes + ":" + seconds;
+
+        if (--timer < 0) {
+            timer = duration;
+        }
+    }, 1000);
+}
+</script>
+<script>
+    var timerDiv = document.querySelector('#timer');
+    var timerDuration = @Model.TimerDurationInSeconds;
+    startTimer(timerDuration, timerDiv);
+
+</script>

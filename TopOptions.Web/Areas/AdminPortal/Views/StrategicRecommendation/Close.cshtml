@@ -1,0 +1,53 @@
+﻿@model TopOptions.Models.DTOs.NewRecommendationsDto.UpdateCRecommendationsDto
+    @{ ViewData["Title"] = " إغلاق الصفقة  ";
+    Layout = null;}
+    <style>
+        .content {
+            background-color: #fff;
+        }
+    </style>
+
+
+    <form asp-action="Details" asp-controller="StrategicRecommendation" method="post">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Notes" />
+        <input type="hidden" asp-for="SellingPrice" />
+        <input type="hidden" asp-for="TypeId" />
+        <input type="hidden" asp-for="SymbolId" />
+        <input type="hidden" asp-for="Details" />
+
+
+
+        <div class="row">
+            <div class="col-12" style="text-align:right">
+                <div class="form-group">
+                    <label>  *سعر الإغلاق    </label>
+                    <input asp-for="PurcherPrice" placeholder="*سعر الإغلاق  " class="form-control form-control-solid" />
+                    <span asp-validation-for="PurcherPrice" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-primary font-weight-bold mr-2">  إغلاق التوصية </button>
+            <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold">  إلغاء</button>
+        </div>
+    </form>
+
+
+
+    <script>
+        $('#Content').summernote({
+            height: 200
+        });
+
+    </script>
+
+    <script>
+        PageLoadActions();
+    </script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>

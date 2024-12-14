@@ -1,0 +1,307 @@
+﻿
+
+
+/*500%*/
+@media(min-width:0px) and (max-width:299px) {
+
+    #Top-Logo-mobile {
+        display:block;
+
+    }
+    #Submain-nav {
+        display: block !important;
+        padding-left: 20px;
+        padding-right: 21px;
+    }
+    #Top-Logo{
+        display:none;
+    }
+    .s-links-footer {
+        display: none;
+    }
+
+    .pages-footer{
+        display:none
+    }
+    .top-op-title {
+        font-size: 10px;
+    }
+
+    #main-nav {
+        display: none
+    }
+
+    #Submain-nav {
+        display: block;
+    }
+
+
+    .Display-tr-tablev1 {
+        display: none;
+    }
+    .footer-row {
+        align-items: center;
+        padding: 10px;
+    }
+
+} 
+/*400%*/
+@media(min-width:300px) and (max-width:445px) {
+    #Top-Logo-mobile {
+        display: block;
+    }
+    #Submain-nav {
+        display: block !important;
+        padding-left: 20px;
+        padding-right: 21px;
+    }
+    #Top-Logo {
+        display: none;
+    }
+    .s-links-footer {
+        display: none;
+    }
+
+    .pages-footer {
+        display: none
+    }
+
+    .top-op-title {
+        font-size: 10px;
+    }
+ 
+    #main-nav {
+        display: none
+    }
+
+    #Submain-nav {
+        display: block;
+    }
+
+
+    .Display-tr-tablev1 {
+        display: none;
+    }
+
+
+}
+/*300%*/
+@media(min-width:446px) and (max-width:545px) {
+    #Top-Logo-mobile {
+        display: block;
+    }
+    #Submain-nav {
+        display: block !important;
+        padding-left: 20px;
+        padding-right: 21px;
+    }
+    #Top-Logo {
+        display: none;
+    }
+    .s-links-footer {
+        display: none;
+    }
+
+    .pages-footer {
+        display: none
+    }
+
+    .top-op-title {
+        font-size: 10px;
+    }
+ 
+    #main-nav {
+        display: none
+    }
+
+    #Submain-nav {
+        display: block;
+    }
+
+
+    .Display-tr-tablev1 {
+        display: none;
+    }
+
+
+} 
+/*250%*/
+@media(min-width:546px) and (max-width:699px) {
+    #Top-Logo-mobile {
+        display: block;
+    }
+    #Submain-nav {
+        display: block !important;
+        padding-left: 20px;
+        padding-right: 21px;
+    }
+    #Top-Logo {
+        display: none;
+    }
+
+    .s-links-footer {
+        display: none;
+    }
+
+    .pages-footer {
+        display: none
+    }
+
+    .top-op-title {
+        font-size: 10px;
+    }
+
+    #main-nav {
+        display: none
+    }
+
+    #Submain-nav {
+        display: block;
+    }
+
+
+    .Display-tr-tablev1 {
+        display: none;
+    }
+
+
+}
+/*200%*/
+@media(min-width:650px) and (max-width:768px) {
+    #Top-Logo-mobile {
+        display: block;
+    }
+    #Submain-nav {
+        display: block !important;
+        padding-left: 20px;
+        padding-right: 21px;
+    }
+    #Top-Logo {
+        display: none;
+    }
+    .s-links-footer {
+        display: none;
+    }
+
+    .pages-footer {
+        display: none
+    }
+
+    .top-op-title {
+        font-size: 10px;
+    }
+
+    #main-nav {
+        display: none
+    }
+
+    #Submain-nav {
+        display: block;
+    }
+
+
+    .Display-tr-tablev1 {
+        display: none;
+    }
+    .Contact-container {
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        padding-top: 30px;
+        margin-top: 15px;
+        margin-bottom: 60px;
+        height: 725px;
+    }
+
+}
+/*175%*/
+@media(min-width:768px) and (max-width:790px) {
+    #Top-Logo-mobile {
+        display: block;
+    }
+    #Submain-nav {
+        display: block !important;
+        padding-left: 20px;
+        padding-right: 21px;
+    }
+    #Top-Logo {
+        display: none;
+    }
+
+    .footer-social-links {
+        padding: 3px;
+        padding-left: 0px;
+        padding-right: 5px;
+        color: #000000;
+        text-decoration: none;
+    }
+
+    .pages {
+        font-size: 11px;
+    }
+
+    .top-op-title {
+        font-size: 11px;
+    }
+
+    #main-nav {
+        display: none
+    }
+
+    #Submain-nav {
+        display: block;
+    }
+
+
+    .Display-tr-tablev1 {
+        display: none;
+    }
+    .footer-row {
+        align-items: center;
+        padding: 5px;
+    }
+
+}
+/*150%*/
+@media(min-width:791px) and (max-width:999px) {
+    #Top-Logo-mobile {
+        display: block;
+    }
+    #Submain-nav {
+        display: block !important;
+        padding-left: 20px;
+        padding-right: 21px;
+    }
+
+    #Top-Logo {
+        display: none;
+    }
+    .footer-social-links {
+        padding: 3px;
+        padding-left: 0px;
+        padding-right: 5px;
+        color: #000000;
+        text-decoration: none;
+    }
+    .pages {
+        font-size: 15px;
+    }
+    .top-op-title {
+        font-size: 13px;
+    }
+
+    #main-nav{
+        display:none
+    }
+    #Submain-nav{
+        display:block;
+    }
+
+
+    .Display-tr-tablev1 {
+        display:none;
+    }
+
+
+
+}

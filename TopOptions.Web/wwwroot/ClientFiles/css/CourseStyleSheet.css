@@ -1,0 +1,210 @@
+﻿
+a {
+    color:#000;
+}
+a:hover {
+    color: #000;
+}
+    a.active {
+        color: #000;
+    }
+
+#course-img{
+    width:100%;
+    height:100%;
+}
+.course-base-info{
+    padding:20px;
+}
+.course-text{
+    text-align:right;
+
+}
+
+.course-base-info {
+    background-color: #fff;
+    margin-top: 15px;
+    border-radius: 15px;
+}
+
+.course-price {
+    color: #C30202;
+    font-weight:500;
+}
+.course-content {
+    text-align: right;
+    background: #fff;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.course-link {
+    color: #fff;
+    background: #C30202;
+}
+.content-title {
+    color: #000;
+    font-weight: 500; 
+}
+.hr-content {
+    padding: 1px;
+    width: 100%;
+    height: 1px;
+    background-color: #CCCCCC;
+    margin-top: 20px;
+}
+
+.section-course-content {
+    padding-top: 10px;
+}
+#dashed-hr {
+    margin-left: 50px;
+    border-style: dashed;
+    width: 75%;
+}
+
+.mobile-mr{
+    margin-right:10px;
+}
+
+
+
+/*500%*/
+@media(min-width:0px) and (max-width:299px) {
+    .content-title {
+        font-size: 15px;
+    }
+    .course-p {
+        font-size: 12px;
+    }
+    .mobile-hidden {
+        display: none
+    }
+    #dashed-hr {
+        margin-left: 0px; 
+        width: 0;
+    }
+    .mobile-h {
+        margin-top: 10px !important;
+    }
+    .mobile-mr {
+        margin-right: 0px !important;
+    }
+    .watch-text {
+        display: none !important;
+    }
+}
+/*400%*/
+@media(min-width:300px) and (max-width:445px) {
+    .content-title {
+        font-size: 15px;
+    }
+    .course-p {
+        font-size: 12px;
+    }
+    
+    #dashed-hr {
+        margin-left: 0px;
+        width: 0;
+    }
+    .mobile-h {
+        margin-top: 10px !important;
+    }
+    .mobile-mr {
+        margin-right: -15px !important;
+    }
+     
+    .watch-text {
+        display: none !important;
+    }
+}
+/*300%*/
+@media(min-width:446px) and (max-width:545px) {
+    .content-title {
+        font-size: 18px;
+    }
+    .course-p {
+        font-size: 13px;
+    }
+    .course-p {
+        font-size: 15px;
+    }
+   
+    #dashed-hr {
+        margin-left: 0px;
+        width: 0;
+    }
+    .mobile-h {
+        margin-top: 10px !important;
+    }
+    .mobile-mr {
+        margin-right: -15px !important;
+    }
+}
+
+/*250%*/
+@media(min-width:546px) and (max-width:699px) {
+    .content-title {
+        font-size: 18px;
+    }
+    #dashed-hr {
+        margin-left: 0px;
+        width: 0;
+    }
+    .mobile-h {
+        margin-top: 10px !important;
+    }
+    .mobile-mr {
+        margin-right: -15px !important;
+    }
+
+}
+/*200%*/
+@media(min-width:650px) and (max-width:768px) {
+    .content-title {
+        font-size: 18px;
+    }
+    .course-p {
+        font-size: 15px;
+    }
+    .mobile-h {
+        margin-top: 10px !important;
+    }
+    .mobile-mr {
+        margin-right: -15px !important;
+    }
+}
+
+/*175%*/
+@media(min-width:768px) and (max-width:790px) {
+    .content-title {
+        font-size: 18px;
+    }
+
+    .course-p {
+        font-size: 15px;
+    }
+    .mobile-h {
+        margin-top: 10px !important;
+    } 
+}
+
+
+/*150%*/
+@media(min-width:791px) and (max-width:999px) {
+    .content-title { font-size:18px;}
+    .course-p {
+        font-size: 15px;
+    }
+}
+
+
+
+
+
+
+
+
+

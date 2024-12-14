@@ -1,0 +1,110 @@
+﻿@model TopOptions.Models.ViewModels.User.UserVm
+@{
+  
+    Layout = null;
+}
+
+<div class="row">
+    <div class="col-12">
+        <h3> البيانات الأساسية  </h3>
+        <hr />
+
+        <div class="row">
+            <div class="col-md-4">
+                <label> اسم المستخدم</label>
+                <p> @Model.FullName </p>
+            </div>
+
+            <div class="col-md-4">
+
+                <label> إيميل المستخدم  </label>
+                <p> @Model.Email </p>
+            </div>
+            <div class="col-md-4">
+
+                <label> رقم الهاتف </label>
+                <p> @Model.PhoneNumber </p>
+
+            </div>
+            <div class="col-md-4">
+                <label> حالة  الحساب  </label>
+                <p>
+                    @if (Model.IsLocked)
+                    {
+        <span>  مقفل     </span> }
+    else
+    {
+<span>   غير مقفل  </span>}
+                </p>
+            </div>
+            <div class="col-md-4">
+                <label> أخر ظهور للمستخدم </label>
+                <p> @Model.LastSeen </p>
+            </div>
+
+        </div>
+
+
+    </div>
+    <br />
+    <br />
+    <br />
+    <div class="col-12">
+        <h3>  الخطط الإشتراكات  </h3>
+        <br />
+        <br />
+
+        <div class="row">
+            <div class="col-md-6">
+                <h3> خطة التوصيات والتحليلات  </h3>
+                <hr />
+                @if (Model.PurchaseProductVm != null)
+                {
+    <p> اسم الخطة :   @Model.PurchaseProductVm.PlanName  </p>
+                    <p> حالة الإشتراك : مشترك </p>
+                                    <p> تاريخ الإشتراك : @Model.PurchaseProductVm.PurchaseDate </p>
+                                                    <p> تاريخ إنتهاء الإشتراك : @Model.PurchaseProductVm.EndDate </p>
+                                                                    <p> المدة المتبقية :   @Model.PurchaseProductVm.DayesLeft </p> }
+                                                                else
+                                                                {
+                                                    <p> حالة الإشتراك : غير مشترك </p>}
+            </div>
+            <div class="col-md-6">
+                <h3> خطة  الكورس التعليمي   </h3>
+                <hr />
+                @if (Model.PurchaseCourseVm != null)
+                {
+    <p> اسم الخطة :   @Model.PurchaseCourseVm.PlanName  </p>
+                    <p> حالة الإشتراك : مشترك </p>
+                                    <p> تاريخ الإشتراك : @Model.PurchaseCourseVm.PurchaseDate  </p>
+                                                    <p> تاريخ إنتهاء الإشتراك : @Model.PurchaseCourseVm.EndDate </p>
+                                                                    <p> المدة المتبقية : @Model.PurchaseCourseVm.DayesLeft </p> }
+                                                                else
+                                                                { <p> حالة الإشتراك : غير مشترك </p>}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    PageLoadActions();
+</script>
+<script>
+    $.ajax({
+        url: '/role/List',
+        dataType: "json",
+        success: function (Data) {
+            $(Data).each(function (index, value) {
+                if (@Model.RolesId == value.id)
+                    $("#RoleSelect").append($("<option selected></option>").val(value.id).html(value.name));
+                    else
+                    $("#RoleSelect").append($("<option></option>").val(value.id).html(value.name));
+
+                $("#RoleSelect").selectpicker('refresh');
+            })
+        }
+    });
+</script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+

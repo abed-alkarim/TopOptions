@@ -1,0 +1,14 @@
+D:\Repo\TopOptions\TopOptions.Models\bin\Debug\net6.0\TopOptions.Models.deps.json
+D:\Repo\TopOptions\TopOptions.Models\bin\Debug\net6.0\TopOptions.Models.runtimeconfig.json
+D:\Repo\TopOptions\TopOptions.Models\bin\Debug\net6.0\TopOptions.Models.dll
+D:\Repo\TopOptions\TopOptions.Models\bin\Debug\net6.0\TopOptions.Models.pdb
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.csproj.AssemblyReference.cache
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.AssemblyInfoInputs.cache
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.AssemblyInfo.cs
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.csproj.CoreCompileInputs.cache
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.dll
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\refint\TopOptions.Models.dll
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.pdb
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.genruntimeconfig.cache
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\ref\TopOptions.Models.dll

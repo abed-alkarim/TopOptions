@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "من نحن  ";
+} 
+@model TopOptions.Models.ViewModel.HomePage.HomePageViewModel
+
+
+<link href="~/ClientFiles/css/AboutStyleSheet.css" rel="stylesheet" />
+ 
+<div class="container about-container">
+    <div class="row ">
+        <div class="col-md-4 col-12"> 
+            <img src="~/ClientFiles/imges/img (11).png" id="about-img"/>
+        </div>
+        <div class="col-md-8  col-12" style="text-align: right; direction: rtl; ">
+            <h3>من نحن</h3>
+            <p style=" direction: rtl;"> 
+                
+                @Html.Raw(Model.Name)
+            </p>
+             
+        </div>
+
+    </div>
+</div>
+
+

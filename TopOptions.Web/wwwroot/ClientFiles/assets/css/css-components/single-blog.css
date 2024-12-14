@@ -1,0 +1,130 @@
+/*------------- #single-blog page --------------*/ 
+
+.single-blog-area .blog-head{
+    
+    position: relative;
+    margin-bottom: var(--mb-3_title);
+}
+
+.single-blog-area .blog-head .blog-title{
+    
+    font-size: var(--title-1);
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+.single-blog-area .blog-head .blog-date{
+    
+    font-size: 16px;
+    color: var(--mainClr2);
+    
+    
+}
+.single-blog-area  .blog-area .blog-img{
+    
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    text-align: center;
+    margin: auto;
+    border-radius: var(--border-r1);
+}
+.single-blog-area  .blog-area .blog-content{
+    
+    margin-top:1.5rem;
+}
+.single-blog-area  .blog-area .blog-content p{
+    
+    font-size: 16px;
+    margin-bottom: 1rem;
+    text-align: justify;
+    color: #6D6F74;
+}
+
+.single-blog-area  .blog-area .blog-content p:last-child{
+    
+    margin-bottom: 0;
+}
+
+.single-blog-area .blog-share-wrap{
+    
+    position: sticky;
+    position: -webkit-sticky;
+    top: 1rem;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.single-blog-area .blog-share-wrap .share-title{
+    
+    display: block;
+    font-size: 16px;
+    color: var(--mainClr);
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    
+}
+.single-blog-area .blog-share-wrap .share-item{
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height:45px ;
+    border-radius: 100%;
+    background-color: #F6F7FB;
+    color: var(--mainClr);
+    transition: all .3s ease;
+    font-size: 20px;
+    margin-bottom: 1rem;
+    
+}
+.single-blog-area .blog-share-wrap .share-item:last-child{
+    
+    margin-bottom: 0;
+}
+
+.single-blog-area .blog-share-wrap .share-item:hover{
+    
+  
+    background-color: var(--mainClr);
+    color: #fff;
+}
+
+
+@media(max-width:991.98px){
+    
+    .single-blog-area .blog-share-wrap{
+        
+        position: relative;
+        top: auto;
+        flex-direction: row;
+        margin-top: 2rem;
+        
+    }
+    
+    .single-blog-area .blog-share-wrap .share-title{
+        
+        margin-left: 1.5rem;
+         margin-bottom: 0;
+    }
+    .single-blog-area .blog-share-wrap .share-item:not(:last-child){
+        
+        margin-left: 1rem;
+         margin-bottom: 0;
+    }
+}
+
+@media(max-width:575.98px){
+    
+    .single-blog-area .blog-share-wrap .share-item{
+        
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
+

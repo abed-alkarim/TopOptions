@@ -1,0 +1,295 @@
+﻿@{ ViewData["Title"] = "التوصيات الإستراتيجية    ";
+    var permissions = Context.Request.Cookies["Permissions"]?.Split(",").Where(x => !string.IsNullOrEmpty(x)).ToList();
+    var Create = permissions.Contains(AppPermission.Create_StrategicRecommendations) || ViewBag.IsAdmin;
+    var View = permissions.Contains(AppPermission.MultiRecommendations_Archives) || ViewBag.IsAdmin;}
+
+<!--begin::Card-->
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                التوصيات الإستراتيجية المغلقة
+                <span class="d-block text-muted pt-2 font-size-sm"></span>
+            </h3>
+        </div>
+        <div class="card-toolbar">
+            <!--begin::Button-->
+            @if (Create)
+            {
+                <a href="~/AdminPortal/StrategicRecommendation/Create" title="إنشاء جديد " class=" btn btn-primary font-weight-bolder">
+                    <span class="svg-icon svg-icon-md">
+                        <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <rect x="0" y="0" width="24" height="24" />
+                                <circle fill="#000000" cx="9" cy="15" r="6" />
+                                <path d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z" fill="#000000" opacity="0.3" />
+                            </g>
+                        </svg>
+                        <!--end::Svg Icon-->
+                    </span> إنشاء جديد
+                </a>
+
+            }
+            <!--end::Button-->
+        </div>
+    </div>
+    <div class="card-body">
+        <!--begin::Search Form-->
+
+        @if (View)
+        {
+
+            <div class="mb-7">
+                <div class="row align-items-center">
+                    <div class="row align-items-center">
+                        <div class="col-lg-3 col-xl-3">
+                            <div class="input-icon">
+                                <input type="text" class="form-control" placeholder="Search by details" id="kt_datatable_search_query" />
+                                <span>
+                                    <i class="flaticon2-search-1 text-muted"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-xl-2">
+                            <div class="d-flex align-items-center">
+                                <select class="form-control" id="SelectType">
+                                    <option value=""> All Types </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-xl-2">
+                            <div class="d-flex align-items-center">
+                                <select class="form-control" id="SelectSymbol">
+                                    <option value=""> All Symbols </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-xl-3"></div>
+
+                        <div class="col-lg-3 col-xl-3 mt-10">
+                            <div class="d-flex align-items-center">
+                                <label> من   </label>
+                                <input id="from" name="from" type="date" placeholder="From" class="form-control form-control-solid" />
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-xl-3 mt-10">
+                            <div class="d-flex align-items-center">
+                                <span> إلى  </span>
+                                <input id="to" name="to" type="date" placeholder="To" class="form-control form-control-solid" />
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <!--end: Search Form-->
+            <!--begin: Datatable-->
+            <div class="datatable datatable-bordered datatable-head-custom" id="kt_datatable"></div>
+            <!--end: Datatable-->
+        }
+
+    </div>
+</div>
+<!--end::Card-->
+@section Scripts{
+    <script>
+        "use strict";
+        // Class definition
+
+        var KTDatatableAutoColumnHideDemo = function () {
+            // Private functions
+
+            // basic demo
+            var demo = function () {
+
+                var datatable = $('#kt_datatable').KTDatatable({
+                    // datasource definition
+                    data: {
+                        type: 'remote',
+                        source: {
+                            read: {
+                                url: 'AdminPortal/StrategicRecommendation/GetAllclosed',
+                            },
+                        },
+                        pageSize: 10,
+                        saveState: false,
+                        serverPaging: true,
+                        serverFiltering: true,
+                        serverSorting: true,
+                    },
+
+                    layout: {
+                        scroll: false
+                    },
+
+                    // column sorting
+                    sortable: true,
+
+                    pagination: true,
+
+                    search: {
+                        input: $('#kt_datatable_search_query'),
+                        key: 'generalSearch'
+                    },
+
+                    columns: [
+                        {
+                            field: 'closedAt',
+                            title: 'closed At',
+                            sortable: false,
+                            autoHide: true,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'closedBy',
+                            title: '   closed By    ',
+                            sortable: false,
+                            autoHide: true,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'createdAt',
+                            title: ' created At   ',
+                            sortable: false,
+                            autoHide: true,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'createdBy',
+                            title: '   created By    ',
+                            sortable: false,
+                            autoHide: true,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'details',
+                            title: 'Details',
+                            sortable: false,
+                            autoHide: true,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'profitRatio',
+                            title: 'Profit Ratio',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto',
+                            template: function (row) {
+                                var spanClass = row.profitRatio < 0 ? 'text-danger' : 'text-success';
+                                return '<span class="' + spanClass + '">' + row.profitRatio + '%</span>';
+                            },
+                        }, 
+                        {
+                            field: 'purchasingPrice',
+                            title: ' closing price    ',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'sellingPrice',
+                            title: 'price',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto'
+                        }, {
+                            field: 'date',
+                            title: 'date',
+                            sortable: false,
+                            autoHide: true,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'typeName',
+                            title: 'types',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto'
+                        },
+                        {
+                            field: 'symbolName',
+                            title: ' symbol',
+                            sortable: false,
+                            autoHide: false,
+                            width: 'auto'
+                        },
+                    ]
+
+                });
+
+
+                $('#SelectType').on('change', function () {
+                    $('#kt_datatable').KTDatatable().search($(this).val().toLowerCase(), 'TypeId');
+                });
+                $('#SelectSymbol').on('change', function () {
+                    $('#kt_datatable').KTDatatable().search($(this).val().toLowerCase(), 'SymbolId');
+                });
+
+
+                $('#from').on('change', function () {
+                    $('#kt_datatable').KTDatatable().search($(this).val(), 'From');
+                });
+
+                $('#to').on('change', function () {
+                    $('#kt_datatable').KTDatatable().search($(this).val(), 'To');
+                });
+
+                $('#kt_datatable_search_status, #kt_datatable_search_type').selectpicker();
+            };
+
+            return {
+                // public functions
+                init: function () {
+                    demo();
+                },
+            };
+        }();
+
+        jQuery(document).ready(function () {
+            KTDatatableAutoColumnHideDemo.init();
+        });
+
+    </script>
+    <script>
+        $.ajax({
+            url: '/AdminPortal/Symbol/List',
+            dataType: "json",
+            success: function (Data) {
+                $(Data).each(function (index, value) {
+                    $("#SelectSymbol").append($("<option></option>").val(value.id).html(value.name));
+                })
+            }
+        });
+        $.ajax({
+            url: '/AdminPortal/Type/List',
+            dataType: "json",
+            success: function (Data) {
+                $(Data).each(function (index, value) {
+                    $("#SelectType").append($("<option></option>").val(value.id).html(value.name));
+                })
+            }
+        });
+
+        // Class definition
+
+        var KTBootstrapSelect = function () {
+
+            // Private functions
+            var demos = function () {
+                // minimum setup
+                $('.kt-selectpicker').selectpicker();
+            }
+
+            return {
+                // public functions
+                init: function () {
+                    demos();
+                }
+            };
+        }();
+    </script>
+}
+
+

@@ -1,0 +1,83 @@
+﻿.nav-pills .nav-link {
+    background-color: #fff !important;
+    color: #000 !important;
+}
+
+.nav-pills {
+    justify-content: right;
+    border-bottom: 2px solid #CCCCCC;
+}
+
+.nav-link:focus, .nav-link:hover {
+    background-color: #fff !important;
+    color: #000 !important;
+    font-weight: 500;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    background-color: #fff !important;
+    color: #000 !important;
+    border-bottom: 2px solid #C30202;
+    border-radius: 0px;
+    margin-bottom: -2px;
+}
+
+/*________________________*/
+.filter-btn {
+    padding: 9px 18px 9px 18px;
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #CCCCCC;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 5px;
+    border-radius: 7px;
+}
+
+.filter-btn-active {
+    padding: 9px 18px 9px 18px;
+    background-color: #C30202;
+    color: #fff;
+    border: 0px;
+    border-radius: 4px;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 5px;
+}
+
+.recomendation-row {
+    text-align: right;
+    margin-top: 20px;
+    padding-bottom: 8px;
+    padding-right: 25px;
+    border-bottom: 1px solid #F2F2F2;
+}
+
+.rec-date {
+    color: #8E8E8E
+}
+
+.rec-content {
+    margin-bottom: 2px;
+}
+
+rec-title {
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.pagination-col {
+    margin-bottom: 10px;
+    margin-top: 40px;
+}
+
+.rec-Container {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 12px;
+    margin-bottom: 35px;
+}
+
+nav-item::marker{
+    display:none !important;
+}

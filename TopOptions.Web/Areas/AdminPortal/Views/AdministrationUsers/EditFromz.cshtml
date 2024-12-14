@@ -1,0 +1,82 @@
+﻿@model TopOptions.Models.DTOs.User.UpdateUserDto
+@{ ViewData["Title"] = "تعديل  الحساب   ";
+    Layout = null; }
+
+
+    <form asp-action="Edit" method="post" class="ajaxForm" tname="#kt_datatable" enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="NeedToChangePassword" value="false" />
+        <input type="hidden" asp-for="Id" value="false" />
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>اسم المستخدم </label>
+                    <input asp-for="FullName" placeholder="اسم المستخدم " class="form-control form-control-solid" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>الإيميل</label>
+                    <input asp-for="Email" disabled placeholder="الإيميل" class="form-control form-control-solid" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>كلمة السر </label>
+                    <input type="password" asp-for="Password" placeholder="كلمة السر" class="form-control form-control-solid" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label> تحديد الدور الوظيفي للمستخدم  </label>
+                    <select asp-for="RolesId" id="RoleSelect" class="form-control form-control-solid">
+                        <option value="">-- الرجاء تحديد الدور الوظيفي --</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-primary font-weight-bold mr-2">حفظ </button>
+            <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold"> إلغاء </button>
+        </div>
+    </form>
+
+    <script>
+        PageLoadActions();
+    </script>
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: '/AdminPortal/role/List',
+                dataType: "json",
+                success: function (Data) {
+                    $(Data).each(function (index, value) {
+                      
+                        $("#RoleSelect").append($("<option></option>").val(value.id).html(value.name)); 
+                        $("#RoleSelect").selectpicker('refresh');
+
+
+                    });
+                }
+            });
+        });
+
+    </script>
+
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+
+
+

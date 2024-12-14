@@ -1,0 +1,22 @@
+﻿@model TopOptions.Models.ViewModel.HomePage.HomePageViewModel
+@{
+    ViewData["Title"] = "سياسة الاستخدام";
+}
+ 
+
+<link href="~/ClientFiles/css/AboutStyleSheet.css" rel="stylesheet" />
+
+<div class="container about-container">
+    <div class="row "> 
+        <div class=" col-12" style="text-align: right; height: 500px; direction: rtl; padding: 30px;">
+            <h3>  سياسة الاستخدام </h3>
+            <p>
+                @Html.Raw(Model.Name)
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+

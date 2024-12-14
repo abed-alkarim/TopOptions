@@ -1,0 +1,30 @@
+﻿@model TopOptions.Models.ViewModels.SpecificCourse.SpecificCourseVM
+
+<div>
+    <h2>@Model.id</h2>
+    <h2>@Model.name</h2>
+    <h3>@Model.heading</h3>
+    <p>@Model.description</p>
+    <img src="@Model.image_url" alt="@Model.name" />
+    <p>Published: @Model.is_published</p>
+    <h4>Lecture Sections No : @Model.lecture_sections.Count() </h4>
+    <ul>
+        @foreach (var item in Model.lecture_sections)
+        {
+            <p>@item.name </p>
+            <p>________________________</p>
+            foreach (var lec in item.lectures)
+            {
+
+                <p> @lec.id </p>
+                <a asp-action="LectureDetails" asp-route-courseId="@Model.id" asp-route-LectureId="@lec.id"> LectureDetails  </a>
+
+                <br />
+            }
+        }
+    </ul>
+    <h4>Author Bio</h4>
+    <p>@Model.author_bio.name</p>
+    <p>@Model.author_bio.bio</p>
+    <img src="@Model.author_bio.profile_image_url" alt="@Model.author_bio.name" />
+</div>

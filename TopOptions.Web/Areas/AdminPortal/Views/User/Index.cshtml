@@ -1,0 +1,388 @@
+﻿@{ ViewData["Title"] = "المستخدمين ";
+    var permissions = Context.Request.Cookies["Permissions"]?.Split(",").Where(x => !string.IsNullOrEmpty(x)).ToList();
+    var Edit = permissions.Contains(AppPermission.Update_Role) || ViewBag.IsAdmin;
+    var Delete = permissions.Contains(AppPermission.Delete_Role) || ViewBag.IsAdmin;
+    var Active = permissions.Contains(AppPermission.Active_Role) || ViewBag.IsAdmin;
+
+}
+
+<!--begin::Card-->
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                المستخدمين
+                <span class="d-block text-muted pt-2 font-size-sm"></span>
+            </h3>
+        </div>
+        <div class="card-toolbar">
+
+
+
+
+        </div>
+    </div>
+    <div class="card-body">
+        <!--begin::Search Form-->
+        <div class="mb-7">
+            <div class="row align-items-center">
+                <div class="col-lg-4 col-xl-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-12 my-2 my-md-0">
+                            <div class="input-icon">
+                                <input type="text" class="form-control" placeholder="Search" id="kt_datatable_search_query" />
+                                <span>
+                                    <i class="flaticon2-search-1 text-muted"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-xl-4 mt-5 mt-lg-0">
+                    @*<a href="" class="btn btn-light-primary px-6 font-weight-bold">Search</a>*@
+                </div>
+            </div>
+        </div>
+        <!--end: Search Form-->
+        <!--begin: Datatable-->
+        <div class="datatable datatable-bordered datatable-head-custom" id="kt_datatable"></div>
+        <!--end: Datatable-->
+    </div>
+</div>
+<!--end::Card-->
+@section Scripts{
+    <script>
+    "use strict";
+    // Class definition
+
+    var KTDatatableAutoColumnHideDemo = function () {
+        // Private functions
+
+        // basic demo
+        var demo = function () {
+
+            var datatable = $('#kt_datatable').KTDatatable({
+                // datasource definition
+                data: {
+                    type: 'remote',
+                    source: {
+                        read: {
+                            url: 'AdminPortal/User/GetAll',
+                        },
+                    },
+                    pageSize: 10,
+                    saveState: false,
+                    serverPaging: true,
+                    serverFiltering: true,
+                    serverSorting: true,
+                },
+
+                layout: {
+                    scroll: false
+                },
+
+                // column sorting
+                sortable: true,
+
+                pagination: true,
+
+                search: {
+                    input: $('#kt_datatable_search_query'),
+                    key: 'generalSearch'
+                },
+                // columns definition
+
+                columns: [
+
+
+                    {
+                        field: 'email',
+                        title: 'الإيميل',
+                        sortable: false,
+                        autoHide: false,
+                        width: 'auto',
+
+                    },
+                    {
+                        field: 'fullName',
+                        title: ' الإسم  ',
+                        sortable: false,
+                        autoHide: false,
+                        width: 'auto'
+
+                    },
+
+
+                    {
+                        field: 'purchaseProductVm.isSubscribe',
+                        title: ' حالة خطة التوصيات   ',
+                        sortable: false,
+                        autoHide: false,
+                        width: 'auto',
+                        template: function (data) {
+                            if (data.purchaseProductVm != null) {
+                                return '<span class="btn btn-lg btn-clean btn-icon" style="color: #23cf87;font-weight: 500; background: none;">مشترك</span>';
+                            } else {
+                                return '<span class="btn btn-lg btn-clean btn-icon" style="color: #f64e60 ;font-weight: 500;background: none;"> غير مشترك </span>';
+                            }
+                        }
+
+                    },
+                    {
+                        field: 'purchaseCourseVm.isSubscribe',
+                        title: '  حالة خطة الكورس  ',
+                        sortable: false,
+                        autoHide: false,
+                        width: 'auto',
+                        template: function (data) {
+                            if (data.purchaseCourseVm != null) {
+                                return '<span class="btn btn-lg btn-clean btn-icon" style="color: #23cf87;font-weight: 500; background: none;">مشترك</span>';
+                            } else {
+                                return '<span class="btn btn-lg btn-clean btn-icon" style="color: #f64e60 ;font-weight: 500;background: none;"> غير مشترك </span>';
+                            }
+                        }
+                    },
+
+                    {
+                        field: 'lastSeen',
+                        title: ' أخر ظهور له   ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto'
+                    },
+                    {
+                        field: 'userPassword',
+                        title: ' كلمة السر   ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto'
+                    },
+                    {
+
+                        field: 'isLocked',
+                        sortable: true,
+                        title: 'حالة الحساب  ',
+                        // callback function support for column rendering
+                        template: function (row) {
+                            var status = {
+                                "true": { 'title': 'غير مفعل ', 'class': ' label-light-danger' },
+                                "false": { 'title': 'مفعل', 'class': ' label-light-success' },
+                            };
+                            return '<span class="label font-weight-bold label-lg ' + status[row.isLocked].class + ' label-inline">' + status[row.isLocked].title + '</span>';
+                        },
+                    },
+                    {
+                        field: 'Actions',
+                        title: 'العمليات',
+                        sortable: false,
+                        width: 200,
+                        overflow: 'visible',
+                        autoHide: false,
+                     template: function (data) {
+    var res = '';
+    var options = '';
+    var hasDelete = @Json.Serialize(Delete);
+    var hasActive = @Json.Serialize(Active);
+    var hasEdit = @Json.Serialize(Edit);
+
+                         options += '<a href="/AdminPortal/User/Details/' + data.id + '" tname="#kt_datatable" title="التفاصيل" class="PopUp dropdown-item"  >  عرض التفاصيل  </a>';
+
+    if (hasEdit) {
+        if (data.purchaseProductVm == null || data.purchaseProductVm == 0) {
+            options += '<a class="dropdown-item" href="/AdminPortal/User/UpgradeUser/' + data.id + '">إضافة المستخدم الى خطط التوصيات والتحليلات</a>';
+        }
+        else if (data.purchaseProductVm.productPlanId != null || data.purchaseProductVm.productPlanId == 0) {
+            options += '<a class="dropdown-item" href="/AdminPortal/User/UpdateUserPlan/' + data.id + '"> تعديل خطة التوصيات والتحليلات </a>';
+            options += '<a  onclick="deleteuserplan()" href="/AdminPortal/User/DeleteUserProductPlan/' + data.id + '" tname="#kt_datatable" class="Confirm dropdown-item" > إيقاف خطة التوصيات  والتحليلات </a>';
+
+        }
+
+
+        if (data.purchaseCourseVm == null || data.purchaseCourseVm == 0) {
+            options += '<a class="dropdown-item" href="/AdminPortal/User/UpgradeCoursePlanUser/' + data.id + '">إضافة المستخدم الى خطة الكورس التعليمية</a>';
+        }
+        else if (data.purchaseCourseVm.coursePlanId != null || data.purchaseCourseVm.coursePlanId == 0) {
+            options += '<a class="dropdown-item" href="/AdminPortal/User/UpdateUserCoursePlan/' + data.id + '"> تعديل خطة الكورس التعليمي </a>';
+            options += '<a onclick="deleteuserplan()" href="/AdminPortal/User/DeleteUserCoursePlan/' + data.id + '" tname="#kt_datatable" class="Confirm dropdown-item" > إيقاف خطة الكورس التعليمي </a>';
+
+        }
+    }
+    if (hasDelete) {
+        options += '<a href="/AdminPortal/User/Delete/' + data.id + '" tname="#kt_datatable" class="Confirm dropdown-item" onclick="deletefun()" >  حذف المستخدم     </a>';
+
+    }
+    if (hasActive) {
+        if (data.email != "@ViewBag.UserEmail") {
+            options += GetActiveForUsers(data.id, "AdminPortal/User", data.isLocked);
+        }
+    }
+
+
+
+    if (options !== '') {
+        res = '<div class="dropdown">' +
+            '<button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">' +
+            '-- اختر العملية --' +
+            '</button>' +
+            '<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">' +
+            options +
+            '</div>' +
+            '</div>';
+    }
+
+    return res;
+},
+                    }
+                ],
+            });
+
+
+
+
+
+            $('#kt_datatable_search_status').on('change', function () {
+                datatable.search($(this).val().toLowerCase(), 'Status');
+            });
+
+            $('#kt_datatable_search_type').on('change', function () {
+                datatable.search($(this).val().toLowerCase(), 'Type');
+            });
+
+            $('#kt_datatable_search_status, #kt_datatable_search_type').selectpicker();
+        };
+
+        return {
+            // public functions
+            init: function () {
+                demo();
+            },
+        };
+    }();
+
+    jQuery(document).ready(function () {
+        KTDatatableAutoColumnHideDemo.init();
+    });
+
+    </script>
+}
+
+
+  @*{
+                        field: 'purchaseProductVm.planName',
+                        title: ' اسم خطة التوصيات ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto',
+                        template: function (row) {
+                            if (row.purchaseProductVm != null) {
+                                return row.purchaseProductVm.planName;
+                            } else {
+                                return 'المستخدم غير مشترك';
+                            }
+                        }
+                    },
+                    {
+                        field: 'purchaseProductVm.startDate',
+                        title: '   تاريخ الإشتراك التوصيات  ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto',
+                        template: function (row) {
+                            if (row.purchaseProductVm != null) {
+                                return row.purchaseProductVm.startDate;
+                            } else {
+                                return 'المستخدم غير مشترك';
+                            }
+                        }
+                    },
+                    {
+                        field: 'purchaseProductVm.endDate',
+                        title: '  نهاية الإشتراك التوصيات ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto',
+                        template: function (row) {
+                            if (row.purchaseProductVm != null) {
+
+                                    return row.purchaseProductVm.endDate;
+
+                            } else {
+                                return 'المستخدم غير مشترك';
+                            }
+                        }
+                    },
+                    {
+                        field: 'purchaseProductVm.dayesLeft',
+                        title: '    الأيام المتبقية للتوصيات    ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto',
+                        template: function (row) {
+                            if (row.purchaseProductVm != null) {
+                                return row.purchaseProductVm.dayesLeft;
+                            } else {
+                                return 'المستخدم غير مشترك';
+                            }
+                        }
+                    },
+
+
+
+                    {
+                        field: 'purchaseCourseVm.planName',
+                        title: ' اسم خطة الكورس  ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto',
+                        template: function (row) {
+                            if (row.purchaseCourseVm != null) {
+                                return row.purchaseCourseVm.planName;
+                            } else {
+                                return 'المستخدم غير مشترك';
+                            }
+                        }
+
+                    },
+                    {
+                        field: 'purchaseCourseVm.purchaseDate',
+                        title: '   تاريخ الإشتراك الكورس  ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto',
+                        template: function (row) {
+                            if (row.purchaseCourseVm != null) {
+                                return row.purchaseCourseVm.purchaseDate;
+                            } else {
+                                return 'المستخدم غير مشترك';
+                            }
+                        }
+                    },
+                    {
+                        field: 'purchaseCourseVm.endDate',
+                        title: '  نهاية الإشتراك الكورس ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto',
+                        template: function (row) {
+                            if (row.purchaseCourseVm != null) {
+                                return row.purchaseCourseVm.endDate;
+                            } else {
+                                return 'المستخدم غير مشترك';
+                            }
+                        }
+
+                    },
+                    {
+                        field: 'purchaseCourseVm.dayesLeft',
+                        title: '    الأيام المتبقية الكورس    ',
+                        sortable: false,
+                        autoHide: true,
+                        width: 'auto',
+                        template: function (row) {
+                            if (row.purchaseCourseVm != null) {
+                                return row.purchaseCourseVm.dayesLeft;
+                            } else {
+                                return 'المستخدم غير مشترك';
+                            }
+                        }
+                    },*@

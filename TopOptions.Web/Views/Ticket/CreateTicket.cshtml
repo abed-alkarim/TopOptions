@@ -1,0 +1,127 @@
+﻿@model TopOptions.Models.DTOs.Ticket.CreateTicketDto
+
+@{ ViewData["Title"] = "إنشاء تذكرة جديدة    "; }
+
+<style>
+    .Contact-container {
+        border-radius: 15px;
+        padding: 20px;
+        padding-top: 30px;
+        margin-top: 15px;
+        margin-bottom: 60px;
+        height: auto;
+    }
+
+    label {
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    .form-control {
+        display: block;
+        width: 100%;
+        padding: 0.375rem 0.75rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--bs-body-color);
+        background-color: #F8F8F8 !important;
+        background-clip: padding-box;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        border-radius: 0.375rem;
+        transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+        direction: rtl !important;
+        margin-bottom: 20px !important;
+    }
+
+    .submitform-btn {
+        background-color: #C30202 !important;
+        color: #fff !important;
+        font-weight: 500;
+        padding: 13px 15px 13px;
+        margin-left: 50px;
+        border: 0px solid;
+        border-radius: 8px;
+    }
+</style>
+
+
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote.min.js"></script>
+
+
+<div class="container  ">
+    <div class="row ">
+
+        <div class="col"></div>
+        <div class="col-md-9 Contact-container">
+            <div class="col-md-12" style=" text-align: right;">
+                <form class="contact-us-form" Asp-action="CreateTicket" asp-controller="Ticket" method="post" enctype="multipart/form-data">
+
+                    <div class="row">
+
+                        <div class="col-12">
+
+                            <p style="color: #000; font-weight: 500; width: 160px; float: right; font-size: 19px; padding-bottom: 15px; border-bottom: 2px solid #C30202; ">    إنشاء تذكرة جديدة    </p>
+                            <div class="hr-plan"></div>
+                        </div>
+
+
+
+                        <div class="col-12">
+                            <label> *عنوان التذكرة     </label>
+                            <input class="form-control" required type="text" asp-for="Title" placeholder="  اكتب عنوان التذكرة" />
+                        </div>
+                        <div class="col-12">
+                            <label> *أهمية التذكرة     </label>
+
+                            @Html.DropDownListFor(model => model.Importance, new SelectList(Enum.GetValues(typeof(TopOptions.Models.Enums.ImportanceType))), new { @class = "form-control" })
+
+                        </div>
+
+                        <div class="col-12">
+                            <label> *موضوع  التذكرة     </label>
+                            <textarea class="form-control" rows="7" id="SubjectInput" required type="text" asp-for="Subject"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label>    إرفاق صورة     </label>
+                            <input asp-for="img" placeholder=" " class="form-control form-control-solid" />
+                        </div>
+
+                        <div class="col-12 " style="text-align:left">
+                            <button type="submit" class="btn btn-default submitform-btn">
+                                إنشاء
+                            </button>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+
+
+        </div>
+        <div class="col"></div>
+
+
+    </div>
+</div>
+@section Scripts{ 
+
+    <script>
+        
+        $(document).ready(function () {
+            $('#SubjectInput').summernote({
+                height: 350
+            });
+        });
+    </script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+

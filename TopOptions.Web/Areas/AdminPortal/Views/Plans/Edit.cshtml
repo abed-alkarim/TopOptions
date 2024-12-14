@@ -1,0 +1,224 @@
+﻿@model TopOptions.Models.ViewModel.Plan.PlanViewModel
+@{ ViewData["Title"] = "تعديل"; }
+
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                تعديل الخطة
+                <span class="d-block text-muted pt-2 font-size-sm"> الرجاء تعبئة كافة الحقول  </span>
+            </h3>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="mb-7">
+            <form asp-action="Edit" method="post" class="ajaxForm" enctype="multipart/form-data">
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>اسم الخطة </label>
+                            <input asp-for="Plan.Name" placeholder="" class="form-control form-control-solid" />
+                            <span asp-validation-for="Plan.Name" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>سعر الخطة  </label>
+
+                                <input data-live-search="true" asp-for="Plan.Price" placeholder=" الرجاء إضافة سعر الخطة " class="form-control form-control-solid selectpicker" />
+                                <span asp-validation-for="Plan.Price" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>مدة الخطة </label>
+                            <select asp-for="Plan.Period" class="form-control form-control-solid">
+                                <option value="">--  تحديد الفترة  --</option>
+                                @foreach (var period in Enum.GetValues(typeof(TopOptions.Models.Enums.PlanPeriod)))
+                                {
+                    <option value="@period">@period</option>
+}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+                <h3 class="card-label">
+                    مميزات الخطة
+                    <span class="d-block text-muted pt-2 font-size-sm"> مسموح بإضافة 3 مميزات كأقصى حد للخطة    </span>
+                </h3>
+
+
+
+                <div id="project-container">
+                    <div class="project-input">
+                        <input type="text" name="Name" placeholder=" الرجاء اسم الميزة   " class="form-control form-control-solid">
+                    </div>
+                </div>
+                <br />
+
+
+
+                <button id="add-project-button" type="button" class="btn btn-default"> إنشاء ميزة جديدة </button>
+
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary font-weight-bold mr-2"> حفظ</button>
+                    <a class="btn btn-light-primary font-weight-bold" asp-action="Index">  إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+
+
+    <script>
+        const projectContainer = document.getElementById('project-container');
+        const addProjectButton = document.getElementById('add-project-button');
+
+        let projectCount = 1;
+
+        addProjectButton.addEventListener('click', () => {
+            const newProjectInput = document.createElement('div');
+            newProjectInput.className = 'project-input';
+            newProjectInput.style.display = "inline-flex;";
+
+            newProjectInput.innerHTML = `
+                        <input type="text" name="Name" placeholder="   الرجاء اسم الميزة " class="form-control form-control-solid">
+                    `;
+            projectContainer.appendChild(newProjectInput);
+
+            if (projectCount > 0) {
+                const removeButton = document.createElement('button');
+                removeButton.type = 'button';
+                removeButton.textContent = '-';
+                removeButton.className = "btn btn-danger";
+                removeButton.style.width = "100%";
+                removeButton.style.marginLeft = "20px";
+
+                removeButton.addEventListener('click', () => {
+                    newProjectInput.remove();
+                    projectCount--;
+                });
+                newProjectInput.appendChild(removeButton);
+            }
+
+            projectCount++;
+        });
+    </script>
+
+    //$(function () {
+    //    // Add project input fields
+    //    $('#add-project-button').click(function () {
+    //        var $lastProjectFields = $('#project-fields-container .project-fields:last');
+    //        var $newProjectFields = $lastProjectFields.clone();
+    //        $newProjectFields.find('input').val('');
+    //        $lastProjectFields.after($newProjectFields);
+    //    });
+    //});
+    </script>
+
+    @*<script>
+            $.ajax({
+                url: '/Plans/GetFeatures',
+                success: function (result) {
+                    var staticFeatures = "";
+                    var dynmicFeatures = "";
+                    var static = @Html.Raw(Json.Serialize(Model.StaticFeatures.ToArray()));
+                    var dynmic = @Json.Serialize(Model.DynmicFeatures);
+                        var arrayOfArrays = JSON.parse('@Html.Raw(Json.Serialize(Model.DynmicFeatures))');
+
+                    $.each(result.staticFeatures, function (i, v) {
+                        var status = static.includes(v.key) ? 'checked' : '';
+                        staticFeatures = staticFeatures + '<div class="col-md-4"> '
+                            + '<div class="col-form-label" >'
+                            + '<div class="checkbox-inline">'
+                            + '<label class="checkbox checkbox-success">'
+                            + '<input ' + status +' value="' + v.key + '" type="checkbox" />'
+                            + '<span></span>' + v.name + '</label >';
+                        staticFeatures = staticFeatures + '</div></div ></div > ';
+                    });
+
+                    $.each(result.dynamicFeatures, function (i, v) {
+                        let feature = dynmic.find(f => f.key === v.key);
+                        var status = feature != null ? "checked" : '';
+                        let count = feature != null ? feature.count : "";
+                        var disabled = feature != null ? '' : 'disabled = "true"';
+                        debugger;
+
+                        dynmicFeatures = dynmicFeatures + '<div class="col-md-3"> '
+                            + '<div class="col-form-label" >'
+                            + '<div class="checkbox-inline">'
+                            + '<label class="checkbox checkbox-success">'
+                            + '<input ' + status +' id="' + v.key + '" name="key[]" value="' + v.key + '" class="CountCheckbox" type="checkbox" />'
+                            + '<span></span>' + v.name + '</label >';
+                        dynmicFeatures = dynmicFeatures + '</div></div ></div > ';
+
+                        dynmicFeatures = dynmicFeatures + '<div class="col-md-3">'
+                            + ' <div class="form-group">'
+                            + '<input type="number" ' + disabled+' id="input_' + v.key + '"name="count[]" value="' + count + '" placeholder="" class="form-control form-control-solid" />'
+                            + '</div>'
+                            + '</div>';
+                    });
+                    $("#DynmicFeatures").html(dynmicFeatures);
+                    $("#StaticFeatures").html(staticFeatures);
+                }
+            });
+            function Features() {
+                var myCheckboxes = "";
+                $("input:checked").each(function () {
+                    myCheckboxes = myCheckboxes + $(this).val() + ","
+                });
+                console.log(myCheckboxes);
+                $("#FeaturesInput").val(myCheckboxes);
+            }
+
+        </script>
+        <script>
+        const status = [
+            { "title": " Weekly", "value": 0 },
+            { "title": " Monthly", "value": 1 },
+            { "title": " Yearly", "value": 2 },
+            { "title": " Unlimited", "value": 3 },
+            { "title": " Testing", "value": 4 },
+
+
+         ];
+            debugger;
+
+            $.each(status, function (i, v) {
+                let period = status.find(period => period.value === i);
+                if (@((int)Model.Period) == i) {
+                    $("#PeriodSelect").append($("<option selected></option>").val(period.value).html(period.title));
+                } else {
+                    $("#PeriodSelect").append($("<option></option>").val(period.value).html(period.title));
+                }
+            });
+            $(function () {
+                $(document).on("change", ".CountCheckbox", function () {
+                    debugger;
+                    var id = $(this).attr("id");
+                    var inputId = '#input_' + id;
+                    var isChecked = $('#'+id+'').is(":checked");
+                    if (isChecked) {
+                        $(inputId).prop('disabled', false);
+                    } else {
+                        $(inputId).prop('disabled', true);
+
+                    }
+                });
+            });
+        </script>*@
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+
+
+

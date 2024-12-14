@@ -1,0 +1,50 @@
+﻿@page
+@model RegisterConfirmationModel
+@{
+    ViewData["Title"] = "تأكيد البريد الإلكتروني ";
+}
+
+<style>
+    .email-img{
+
+    }
+</style>
+
+
+@{
+    if (@Model.DisplayConfirmAccountLink)
+    {
+<p>
+    This app does not currently have a real email sender registered, see <a href="https://aka.ms/aspaccountconf">these docs</a> for how to configure a real email sender.
+    Normally this would be emailed: <a id="confirm-link" href="@Model.EmailConfirmationUrl">Click here to confirm your account</a>
+</p>
+    }
+    else
+    {
+
+        <div class="container">
+            <div class="row">
+                <div class="col-12" style=" margin-top: 5pc;margin-bottom:4pc;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="email-img">
+                                <img src="~/3646374.jpg"   style="text-align: center; border-radius: 50px; height: 70%; width: 70%; " />
+                            </div>
+                        </div>
+                        <div class="col-md-6" style=" text-align: right; padding: 27px;">
+                            <h3> تأكيد البريد الإلكتروني </h3>
+                            <br />
+                            <p style="font-size: 19px;">
+
+                                يرجى التحقق من بريدك الإلكتروني لتأكيد حسابك.
+                            </p>
+
+
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+}

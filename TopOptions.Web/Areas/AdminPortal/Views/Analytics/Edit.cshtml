@@ -1,0 +1,189 @@
+﻿@model TopOptions.Models.DTOs.Analysis.UpdateAnalysisDto
+  
+<style>
+    .content {
+        background-color: #fff;
+    }
+</style>
+<form asp-action="Edit" asp-controller="Analytics" enctype="multipart/form-data">
+    
+    
+        <div class="row">
+        <div class="col-md-8">
+            <div class="form-group">
+                <label> الصورة  </label>
+                <input type="file"  asp-for="ImgUrl" class="form-control form-control-solid" /> 
+                <span asp-validation-for="ImgUrl" class="text-danger"></span>
+                <hr /> 
+                <label> محتوى الصورة  </label>
+                <input asp-for="ImgUrlContent" class="form-control form-control-solid" />
+                <span asp-validation-for="ImgUrlContent" class="text-danger"></span> 
+            </div>
+        </div>
+    </div>
+     
+    <div class="row">
+        <div class="col-md-8">
+            <div class="form-group">
+                <label> الصورة  </label>
+                <input type="file" asp-for="ImgUrl2" class="form-control form-control-solid" /> 
+                <span asp-validation-for="ImgUrl2" class="text-danger"></span>
+                 
+                <hr /> 
+                <label> محتوى الصورة  </label>
+                <input asp-for="ImgUrl2Content" class="form-control form-control-solid" />
+                <span asp-validation-for="ImgUrl2Content" class="text-danger"></span>
+
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="form-group">
+                <label> الصورة  </label>
+                <input type="file" asp-for="ImgUrl3" class="form-control form-control-solid" /> 
+                <span asp-validation-for="ImgUrl3" class="text-danger"></span>
+                 
+                <hr /> 
+                <label> محتوى الصورة  </label>
+                <input asp-for="ImgUrl3Content" class="form-control form-control-solid" />
+                <span asp-validation-for="ImgUrl3Content" class="text-danger"></span>
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        <label>  الموضوع   </label>
+        <input asp-for="Subject" placeholder="الموضوع  " class="form-control form-control-solid" />
+        <span asp-validation-for="Subject" class="text-danger"></span>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group">
+            <label>  نوع التحليل    </label>
+            <input asp-for="Type" placeholder="نوع التحليل  " class="form-control form-control-solid" />
+            <span asp-validation-for="Type" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+
+            <div class="form-group">
+                <label>  المحتوى </label>
+                <textarea asp-for="Content" rows="7" placeholder="المحتوى" id="Content" class="form-control form-control-solid"></textarea>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">  حفظ</button>
+        <a class="btn btn-light-primary font-weight-bold" asp-action="Index">  إلغاء</a>
+    </div>
+</form>
+
+
+
+
+
+<script>
+    $('#Content').summernote({
+        height: 200
+    });
+
+</script>
+<script>
+    PageLoadActions();
+</script>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+@*@model TopOptions.Models.DTOs.Analysis.UpdateAnalysisDto
+
+    <style>
+        .content {
+            background-color: #fff;
+        }
+    </style>
+
+    <form asp-action="Edit" asp-controller="Analytics" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label> ImgUrl </label>
+                    <input type="file" asp-for="ImgUrl" class="form-control form-control-solid" />
+                    @if (Model.ImgUrl != null)
+                    {
+                <span class="text-danger">
+                    <a target="_blank" href="@Model.ImgUrl">
+                        <span class="svg-icon svg-icon-primary svg-icon-2x">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                    <polygon points="0 0 18 0 18 18 0 18" />
+                                    <path d="M6,5 L18,5 C19.6568542,5 21,6.34314575 21,8 L21,17 C21,18.6568542 19.6568542,20 18,20 L6,20 C4.34314575,20 3,18.6568542 3,17 L3,8 C3,6.34314575 4.34314575,5 6,5 Z M5,17 L14,17 L9.5,11 L5,17 Z M16,14 C17.6568542,14 19,12.6568542 19,11 C19,9.34314575 17.6568542,8 16,8 C14.3431458,8 13,9.34314575 13,11 C13,12.6568542 14.3431458,14 16,14 Z" fill="#000000" />
+                                </g>
+                            </svg>
+                        </span>ImgUrl
+                    </a>
+                </span>}
+                    <span asp-validation-for="ImgUrl" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>  الموضوع   </label>
+            <input asp-for="Subject" placeholder="الموضوع  " class="form-control form-control-solid" />
+            <span asp-validation-for="Subject" class="text-danger"></span>
+        </div>
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>  نوع التحليل    </label>
+                <input asp-for="Type" placeholder="نوع التحليل  " class="form-control form-control-solid" />
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="form-group">
+                    <label>  المحتوى </label>
+                    <textarea asp-for="Content" rows="7" placeholder="المحتوى" id="Content" class="form-control form-control-solid"></textarea>
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-primary font-weight-bold mr-2">  حفظ</button>
+            <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold">  إلغاء</button>
+        </div>
+    </form>
+
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+
+    <script>
+        $('#Content').summernote({
+            height: 200
+        });
+
+    </script>*@

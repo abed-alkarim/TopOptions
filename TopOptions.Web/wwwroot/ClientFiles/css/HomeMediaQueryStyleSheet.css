@@ -1,0 +1,65 @@
+﻿/*500%*/
+@media(min-width:0px) and (max-width:299px) {
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+
+
+/*400%*/
+@media(min-width:300px) and (max-width:445px) {
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+/*300%*/
+@media(min-width:446px) and (max-width:545px) {
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+
+/*250%*/
+@media(min-width:546px) and (max-width:699px) {
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+/*200%*/
+@media(min-width:650px) and (max-width:768px) {
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+/*175%*/
+@media(min-width:768px) and (max-width:790px) {
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+
+
+/*150%*/
+@media(min-width:791px) and (max-width:999px) {
+    .main-container {
+        border-radius: 15px;
+        padding-top: 30px;
+        margin-top: 30px;
+    }
+    .economic-events{
+        display:none;
+    }
+
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+   
+}

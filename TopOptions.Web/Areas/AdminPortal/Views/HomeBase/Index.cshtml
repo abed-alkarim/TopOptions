@@ -1,0 +1,156 @@
+﻿@model TopOptions.Models.ViewModels.User.UserProfileVm
+
+@{
+    var permissions = Context.Request.Cookies["Permissions"]?.Split(",").Where(x => !string.IsNullOrEmpty(x)).ToList();
+
+    ViewData["Title"] = "الصفحة الرئيسية  "; }
+
+<style>
+    .staticies {
+        text-align: right;
+        margin-bottom: 20px;
+        margin-top: 10px;
+    }
+</style>
+<!--begin::Card-->
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                @ViewData["Title"]
+                <span class="d-block text-muted pt-2 font-size-sm">
+                    مرحبا بك في لوحة التحكم الخاصة بك
+                </span>
+            </h3>
+        </div>
+        <br />
+        <br />
+
+        <div class="row">
+            
+           @if (permissions.Contains(AppPermission.MiniStatistics) == true)
+            {
+                 <div class="col-md-8 staticies">
+                <h4> عدد المستخدمين المسجلين في المنصة  :    </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.UserCount</span>
+            </div>
+            <hr />
+            <hr />
+
+            <div class="col-md-8 staticies">
+                <h4> عدد  المشتركين في خطة الكورس التعليمية :     </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.CoursePlanUsers</span>
+            </div>
+            <hr />
+            <hr />
+
+            <div class="col-md-8 staticies">
+                <h4>  عدد المشتركين في خطة التحليلات والتوصيات :    </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.ProductPlanUsers</span>
+            </div>
+            <hr />
+            <hr /> 
+
+            <div class="col-md-8 staticies">
+                <h4> أرباح خطة الكورس التعليمي :    </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.CourseTotalProfit</span>   $
+            </div>
+            <hr />
+            <hr />
+
+            <div class="col-md-8 staticies">
+                <h4> أرباح خطة التحليلات والتوصيات   :    </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.ProductTotalProfit</span>   $
+            </div>
+            <hr />
+            }
+           @if (permissions.Contains(AppPermission.SingleRecommendations) == true)
+             {
+                       <div class="col-md-8 staticies">
+                <h4> عدد التوصيات المفردة المفتوحة     لهذا اليوم :  </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.SingleRecCount</span>
+            </div>
+            <hr />
+            <hr />
+
+            <div class="col-md-8 staticies">
+                <h4> عدد توصيات المفردة  المغلقة لهذا اليوم :   </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.ClosedSingleRecCount</span>
+            </div>
+
+            <hr />
+            <hr />
+             } 
+       
+           @if (permissions.Contains(AppPermission.StrategicRecommendations) == true)
+            {
+                  <div class="col-md-8 staticies">
+                <h4> عدد التوصيات الإستراتيجية المفتوحة    لهذا اليوم :  </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.MultiRecCount</span>
+            </div>
+            <hr />
+            <hr />
+            <div class="col-md-8 staticies">
+                <h4> عدد توصيات الإستراتيجية  المغلقة  لهذا اليوم :   </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.ClosedMultiRecCount</span>
+            </div>
+
+            <hr />
+            <hr />
+            }
+           @if (permissions.Contains(AppPermission.Stock) == true)
+           {
+            <div class="col-md-8 staticies">
+                <h4> عدد توصيات الأسهم المغلقة  لهذا اليوم :   </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.ClosedStockRecCount</span>
+            </div>
+
+            <hr />
+            <hr /> 
+
+            <div class="col-md-8 staticies">
+                <h4> عدد توصيات الأسهم   المفتوحة لهذا اليوم :   </h4>
+            </div>
+            <div class="col-md-4 staticies">
+                <span class="ticketno" style="padding: 5px; background-color: #23cf87; color: #fff; font-weight: 800; border-radius: 6px;">@ViewBag.stockRecordsForToday</span>
+            </div>
+
+            <hr />
+            <hr />
+           }
+           
+
+        </div> 
+    </div>
+</div>
+
+
+@section Scripts{
+    <!--begin::Page Scripts(used by this page)-->
+    <script src="~/assets/js/pages/widgets.js"></script>
+    <script src="~/assets/js/pages/custom/profile/profile.js"></script>
+
+    <!--end::Page Scripts-->
+}
+
+

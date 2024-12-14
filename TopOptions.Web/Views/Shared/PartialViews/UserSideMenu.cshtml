@@ -1,0 +1,62 @@
+﻿@{ 
+    string Action = ViewContext.RouteData.Values["action"].ToString().ToLower();
+    string Controller = ViewContext.RouteData.Values["Controller"].ToString().ToLower();
+    var activeProfile = Action == "profile" ? "active" : "";
+    var activeFavorite = Action == "favorite" ? "active" : "";
+    var activeStores = Action == "stores" ? "active" : "";
+    var activeSettings = Action == "settings" ? "active" : "";
+}
+<div class="col-xl-3 col-lg-4 mb-5 mb-lg-0">
+    <div class="slidebar-tabs-box user-dashboard-sidebar">
+        <div class="sidebar-content">
+            <div class="user-info-wrap">
+                <div class="user-img-wrap">
+                    <div class="img-wrap">
+                        <img class="img-fluid user-img" id="user_image" src="@ViewBag.Image" alt="userImg">
+                    </div>
+                    <input type="file" id="imgupload" onchange="loadFile(event)" style="display:none" />
+
+                    <button onclick="uploadFile()" id="OpenImgUpload" type="button"  class="upload-btn">
+
+                        <span><i class="fa-solid fa-pen"></i></span>
+                      UpdateProfilePhoto
+
+                    </button>
+                </div>
+                <h3 class="user-name">@ViewBag.FullName</h3>
+            </div>
+            <div class="tabs-list">
+
+                <a class="item-link tab-btn @activeProfile" href="/User/profile" data-target="personal_data_tab">
+
+                    <svg id="Iconly_Light_Profile" data-name="Iconly/Light/Profile" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <g id="Profile" transform="translate(4 2.5)">
+                            <circle id="Ellipse_736" cx="4.778" cy="4.778" r="4.778" transform="translate(2.801 0)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" />
+                            <path id="Path_33945" d="M0,3.016a2.215,2.215,0,0,1,.22-.97A4.042,4.042,0,0,1,3.039.426,16.787,16.787,0,0,1,5.382.1,25.053,25.053,0,0,1,9.767.1a16.979,16.979,0,0,1,2.343.33c1.071.22,2.362.659,2.819,1.62a2.27,2.27,0,0,1,0,1.95c-.458.961-1.748,1.4-2.819,1.611a15.716,15.716,0,0,1-2.343.339A25.822,25.822,0,0,1,6.2,6a4.066,4.066,0,0,1-.815-.055,15.423,15.423,0,0,1-2.334-.339C1.968,5.4.687,4.957.22,4A2.279,2.279,0,0,1,0,3.016Z" transform="translate(0 13.185)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" />
+                        </g>
+                    </svg>
+                    Profile
+                </a>
+               
+              
+                
+                <a class="item-link" href="/Auth/SignOut">
+
+                    <svg id="Iconly_Light_Logout" data-name="Iconly/Light/Logout" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <g id="Logout" transform="translate(2 2)">
+                            <path id="Stroke_1" data-name="Stroke 1" d="M12.244,4.618V3.685A3.685,3.685,0,0,0,8.559,0H3.684A3.685,3.685,0,0,0,0,3.685v11.13A3.685,3.685,0,0,0,3.684,18.5H8.569a3.675,3.675,0,0,0,3.675-3.674v-.943" transform="translate(0.772 0.771)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" />
+                            <path id="Stroke_3" data-name="Stroke 3" d="M12.041.5H0" transform="translate(7.768 9.521)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" />
+                            <path id="Stroke_5" data-name="Stroke 5" d="M0,0,2.928,2.915,0,5.831" transform="translate(16.881 7.106)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width="1.5" />
+                        </g>
+                    </svg>
+                    LogOut
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

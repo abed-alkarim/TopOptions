@@ -1,0 +1,28 @@
+﻿/*500*/
+@media(min-width:0px) and (max-width:299px) {
+ 
+}
+
+
+/*400%*/
+@media(min-width:300px) and (max-width:445px) {
+    
+}
+/*300%*/
+@media(min-width:446px) and (max-width:545px) {
+ 
+}
+
+/*250%*/
+@media(min-width:546px) and (max-width:699px) {
+}
+/*200%*/
+@media(min-width:650px) and (max-width:768px) {
+ 
+}
+/*175%*/
+@media(min-width:768px) and (max-width:790px) {
+}
+/*150%*/
+@media(min-width:791px) and (max-width:999px) {
+}

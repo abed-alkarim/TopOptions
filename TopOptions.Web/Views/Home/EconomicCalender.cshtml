@@ -1,0 +1,27 @@
+﻿
+ 
+@model List<TopOptions.Web.Extension.Holiday>
+
+<h1>Holidays in the United States for 2023</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Type</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var holiday in Model)
+        {
+            <tr>
+                <td>@holiday.Name</td>
+                <td>@holiday.Date</td>
+                <td>@holiday.Description</td>
+                <td>@holiday.Type</td>
+            </tr>
+        }
+    </tbody>
+</table>

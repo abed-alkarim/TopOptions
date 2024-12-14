@@ -1,0 +1,83 @@
+﻿/*500*/
+@media(min-width:0px) and (max-width:299px) {
+
+    .addticket-col {
+        display: none !important;
+    }
+
+    .tab-col {
+        widows: 100% !important;
+    }
+    .table-data-last { 
+        display: none !important;
+    }
+    .teable-header-last {
+        display: none !important;
+    }
+    #contentpage {
+        padding: 5px !important;
+        margin-bottom: 15px;
+        background: #F2F2F2;
+    }
+
+}
+
+
+/*400%*/
+@media(min-width:300px) and (max-width:445px) {
+    .addticket-col {
+        display: none;
+    }
+
+    .tab-col {
+        widows: 100% !important;
+    }
+    .table-data-last {
+        display: none !important;
+    }
+    .teable-header-last{
+        display:none!important;
+    }
+
+
+    #contentpage {
+        padding: 5px !important;
+        margin-bottom: 15px;
+        background: #F2F2F2;
+    }
+}
+/*300%*/
+@media(min-width:446px) and (max-width:545px) {
+   
+
+    #contentpage {
+        padding: 5px !important;
+        margin-bottom: 15px;
+        background: #F2F2F2;
+    }
+}
+
+/*250%*/
+@media(min-width:546px) and (max-width:699px) {
+     
+}
+/*200%*/
+@media(min-width:650px) and (max-width:768px) {
+    .Contact-container {
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        padding-top: 30px;
+        margin-top: 15px;
+        margin-bottom: 60px;
+        height: 750px;
+    }
+}
+/*175%*/
+@media(min-width:768px) and (max-width:790px) {
+   
+}
+/*150%*/
+@media(min-width:791px) and (max-width:999px) {
+   
+}

@@ -1,0 +1,101 @@
+﻿@model TopOptions.Models.DTOs.Plan.UpdateProductPlanDto
+@{ ViewData["Title"] = "تعديل"; }
+
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                تعديل الخطة
+                <span class="d-block text-muted pt-2 font-size-sm"> الرجاء تعبئة كافة الحقول  </span>
+            </h3>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="mb-7">
+            <form asp-action="Edit" asp-controller="ProductPlan"  method="post"  enctype="multipart/form-data">
+
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>اسم الخطة </label>
+                            <input required asp-for="Name" placeholder="" class="form-control form-control-solid" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>سعر الخطة  </label>
+                            <input required asp-for="Price" placeholder=" " class="form-control form-control-solid" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>مدة الخطة </label>
+
+                            <select required data-live-search="true" asp-for="Period" class="form-control form-control-solid selectpicker">
+                                <option value="">--  تحديد الفترة  --</option>
+                                @foreach (var period in Enum.GetValues(typeof(TopOptions.Models.Enums.PlanPeriod)))
+                                {
+                    <option value="@period">@period</option>
+}
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <hr />
+                <h3 class="card-label">
+                    مميزات الخطة
+                </h3>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label> مميزات الخطة   </label>
+                            <input required asp-for="PlanFeatrues1" placeholder=" " class="form-control form-control-solid" />
+                            <span asp-validation-for="PlanFeatrues1" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label> مميزات الخطة   </label>
+                            <input required asp-for="PlanFeatrues2" placeholder=" " class="form-control form-control-solid" />
+                            <span asp-validation-for="PlanFeatrues2" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label> مميزات الخطة   </label>
+                            <input required  asp-for="PlanFeatrues3" placeholder=" " class="form-control form-control-solid" />
+                            <span asp-validation-for="PlanFeatrues3" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary font-weight-bold mr-2"> حفظ</button>
+                    <a class="btn btn-light-primary font-weight-bold" asp-action="Index">  إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts{
+
+  
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+
+
+

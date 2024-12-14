@@ -1,0 +1,74 @@
+﻿@model TopOptions.Models.DTOs.Slider.UpdateSliderDto
+@{ ViewData["Title"] = "تعديل السلايدر";
+                Layout = null; }
+
+
+<form asp-action="Edit" method="post" class="ajaxForm" tname="#kt_datatable" enctype="multipart/form-data">
+    <input asp-for="Id" type="hidden" />
+    <div class="row">
+         
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>الصورة </label>
+                <input type="file" asp-for="ImgPath" class="form-control form-control-solid" />
+                @if (Model.ImgPath != null)
+                {
+            <span class="text-danger">
+                <a target="_blank" href="@Model.ImgPath">
+                    <span class="svg-icon svg-icon-primary svg-icon-2x">
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                <polygon points="0 0 18 0 18 18 0 18" />
+                                <path d="M6,5 L18,5 C19.6568542,5 21,6.34314575 21,8 L21,17 C21,18.6568542 19.6568542,20 18,20 L6,20 C4.34314575,20 3,18.6568542 3,17 L3,8 C3,6.34314575 4.34314575,5 6,5 Z M5,17 L14,17 L9.5,11 L5,17 Z M16,14 C17.6568542,14 19,12.6568542 19,11 C19,9.34314575 17.6568542,8 16,8 C14.3431458,8 13,9.34314575 13,11 C13,12.6568542 14.3431458,14 16,14 Z" fill="#000000" />
+                            </g>
+                        </svg>
+                    </span> الصورة
+                    <img src="@Model.ImgPath" alt="img" />
+                </a>
+            </span>}
+                <span asp-validation-for="ImgPath" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>عنوان  الصورة </label>
+                <input asp-for="Img_Title" placeholder="أدخل الإسم" class="form-control form-control-solid" />
+                <span asp-validation-for="Img_Title" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group">
+                <label>وصف الصورة </label>
+                <input asp-for="Img_Description" placeholder="أدخل الإسم" class="form-control form-control-solid" />
+                <span asp-validation-for="Img_Description" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group">
+                <label>اسم الزر </label>
+                <input asp-for="ButtonName" placeholder="أدخل الإسم" class="form-control form-control-solid" />
+                <span asp-validation-for="ButtonName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>رابط الزر</label>
+                <input asp-for="ButtonLink" placeholder="أدخل الإسم" class="form-control form-control-solid" />
+                <span asp-validation-for="ButtonLink" class="text-danger"></span>
+            </div>
+        </div>
+
+    </div>
+     
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2"> حفظ التعديلات </button>
+        <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold"> إلغاء</button>
+    </div>
+</form>
+
+<script>
+    PageLoadActions();
+</script>
+ 
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+

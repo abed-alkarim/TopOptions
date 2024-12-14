@@ -1,0 +1,1127 @@
+﻿
+
+
+@{
+    ViewData["Title"] = " التوصيات  ";
+}
+
+@model TopOptions.Models.ViewModel.ClientPortal.ProductHomePageVm
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+<style>
+    .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+        border: 0px !important;
+        border-radius: 13px !important;
+        padding: 15px;
+        background-color: #C30202 !important;
+        color: #fff !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .nav-tabs .nav-link {
+        border: 2px solid #EAEEF3 !important;
+        border-radius: 13px !important;
+        padding: 15px;
+        background-color: #fff !important;
+        color: #000 !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .nav-item {
+        margin: 10px;
+    }
+
+    #open-status {
+        border: 0px !important;
+        border-radius: 13px !important;
+        padding: 15px !important;
+        background-color: #F2F2F2 !important;
+        color: #000 !important;
+    }
+
+    #close-status {
+        border: 2px solid #EAEEF3 !important;
+        border-radius: 13px !important;
+        padding: 15px !important;
+        background-color: #fff !important;
+        color: #000 !important;
+    }
+
+    .product-container {
+        text-align: right;
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 17px;
+        border-radius: 17px;
+        margin-bottom: 60px;
+        height: 700px;
+    }
+
+    .product-title {
+        color: #000;
+        font-weight: 500;
+        width: 100px;
+        float: right;
+        font-size: 19px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #C30202;
+    }
+
+    #hr-product {
+        color: #F2F2F2;
+        margin-top: 10px;
+        border-top: 2px solid;
+        opacity: 1;
+    }
+
+    .status {
+        padding-top: 18px;
+    }
+</style>
+
+<link href="~/ClientFiles/css/HomeStyleSheet.css" rel="stylesheet" />
+
+<style>
+    #Submain-nav {
+        margin-bottom: 10px;
+    }
+
+    #pagination {
+        list-style: none;
+        color: #c30202;
+        font-weight: 600;
+        text-align: center;
+        font-size: 17px;
+    }
+
+    .active > .page-link, .page-link.active {
+        z-index: 3;
+        color: var(--bs-pagination-active-color);
+        background-color: #C30201;
+        border-color: #c30202;
+    }
+
+    .page-link {
+        position: relative;
+        display: block;
+        padding: var(--bs-pagination-padding-y) var(--bs-pagination-padding-x);
+        font-size: var(--bs-pagination-font-size);
+        color: #c30201;
+        text-decoration: none;
+        background-color: var(--bs-pagination-bg);
+        border: var(--bs-pagination-border-width) solid var(--bs-pagination-border-color);
+        transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+    }
+</style>
+
+
+
+
+@if (ViewBag.IsUserInProductPlan == true)
+{
+    <div class="container product-container" style="height: 1500px;">
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    يرجى الإنتباه والأخذ بالعلم  أن التوقيت المعمول به للتوصيات والتحليلات بتوقيت مكة المكرمة
+
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            </div>
+            <div class="col-12">
+                <h3 class="product-title" style=" padding-bottom: 21px;"> التوصيات</h3>
+                <div class="hr-plan"></div>
+            </div>
+            <div class="col-md-12">
+                <ul class="nav nav-tabs" id="myTab" role="tablist" style=" direction: rtl; border: 0px; padding: 0px; margin-top: 10px; ">
+                    <li class="nav-item">
+                        <a class="nav-link " id="single-tab" data-toggle="tab" href="#single" role="tab" aria-controls="home" aria-selected="true">المفردة </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="multi-tab" data-toggle="tab" href="#multi" role="tab" aria-controls="multi" aria-selected="false">الإستراتيجية  </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="stock-tab" data-toggle="tab" href="#stock" role="tab" aria-controls="stock" aria-selected="false">الأسهم </a>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="myTabContent" style=" margin-top: 60px; height: 1200px;">
+                    <div class="tab-pane fade show " id="single" role="tabpanel" aria-labelledby="single-tab">
+                        <div class="row">
+
+                            <div class="col-md-12">
+                                <div class="row" id="singlediv">
+
+
+
+                                </div>
+                                <div class="col-12">
+                                    <nav>
+                                        <ul id="single-pagination" class="pagination"></ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="multi" role="tabpanel" aria-labelledby="multi-tab">
+
+
+                        <div class="col-md-12">
+                            <div class="row" id="Multiesdiv">
+
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <nav>
+                                <ul id="multi-pagination" class="pagination"></ul>
+                            </nav>
+                        </div>
+
+                    </div>
+                    <div class="tab-pane fade" id="stock" role="tabpanel" aria-labelledby="stock-tab">
+                        <div class="col-md-12">
+                            <div class="row" id="stock-div">
+
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <nav>
+                                <ul id="stock-pagination" class="pagination"></ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+}
+else
+{
+    <div class="container">
+        <br />
+        <div class="row" style="background-color: #fff; text-align: right; padding: 50px; margin-top: 50px; border-radius: 25px;">
+
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="col-md-12">
+                            <h5 style="text-align:center !important">
+                                هذا القسم يعرض جزء من أحدث التوصيات   التي نقدمها للمشتركينا الأعزاء
+                            </h5>
+                        </div>
+                        <div class="col-md-12">
+                            <h5 style="text-align:center !important;padding-bottom:25px;"> ملاحظة : أن هذه التوصيات قد أقفلت ولا ينصح لأحد الأخذ بها </h5>
+                            <div class="row">
+                                @foreach (var item in Model.ClosedSingleRecommendationList.Take(3))
+                                {
+                                    string date = @item.Date.Value.ToString("MM/dd/yyyy");
+                                    string createdDate = item.CreatedAt.Value.ToString("MM/dd/yyyy - hh:mm tt");
+
+                                    <div class="col-md-11">
+                                        <div class="row recomendation-row">
+                                            <p class="rec-content protected-data-text">
+                                                @item.Symbol.Name    @item.SingleType.Name    @item.Strike  @date    <b> @@@item.Price </b>
+                                            </p>
+                                            <p class="rec-content protected-data-text" style="color: #C30202;">
+                                                @item.Notes
+                                            </p>
+                                            @if (item.ProductStatus == TopOptions.Models.Enums.ProductStatus.closed)
+                                            {
+                                                var spanClass = (item.ProfitRatio < 0) ? "text-danger" : "text-success";
+                                                <div style="direction: rtl; " class="protected-data-text">
+                                                    <small class="rec-date">   <span> @createdDate </span> </small>
+                                                    <span>  سعر الإغلاق :  @item.PurcherPrice </span>
+                                                    <span> <span> نسبة الربح : </span> <span class="@spanClass" style="font-weight: 600; font-size: 16px;">% @item.ProfitRatio </span> </span>
+
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <small class="rec-date" style="direction: rtl;">@createdDate</small>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="col-1 status">
+                                        @if (item.ProductStatus == TopOptions.Models.Enums.ProductStatus.Open)
+                                        {
+
+
+                                            <span id="open-status">مفتوحة  </span>
+                                        }
+                                        else
+                                        {
+                                            <span id="open-status" style="color: #C30202 !important">مغلقة    </span>
+
+                                        }
+                                    </div>
+                                    <hr id="hr-product" />
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col"></div>
+                            <div class="col-9 text-center">
+                                <h3>  هذه الصفحة مغلقة </h3>
+                                <p>
+                                    نأسف، لا يمكن الوصول إلى صفحة التحليلات إلا بعد الاشتراك في خطة العضوية المناسبة. للاطلاع على تقارير التحليلات الحصرية والمفصلة، يرجى الاشتراك في إحدى خطط العضوية المتاحة لدينا. سيتمكن الأعضاء المشتركون من الوصول إلى الصفحة والاستفادة من ميزاتها الفريدة. إذا كان لديك أي أسئلة، يرجى الاتصال بفريق الدعم لدينا.
+                                </p>
+
+                                <div class="blocked-img">
+                                    <img src="~/restricted.jpg" height="100%" style="width: 60%; border-radius: 30px; " />
+                                </div>
+                            </div>
+                            <div class="col"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <br />
+    <br />
+    <br />
+    <br />
+
+
+}
+
+
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-7rPcJnnLk7Itn5y5M5yf1Gv+I0xDkhJJ0xON2tCUtiA3+LvxV7X8+oOBQVscJKz3" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-Bp8D1Nk+x1Ugk6UJ/UhScbT9QzGNGJYZhUnBzq3M0Wb55txAFHISzzp68JoCv+D+" crossorigin="anonymous"></script>
+
+
+@section scripts{
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // get the hash value from the URL
+            var hash = window.location.hash;
+
+            // check if the hash value matches any of the tab IDs
+            if (hash === "#single-tab") {
+                // activate the "single" tab
+                var singleTabLink = document.getElementById('single-tab');
+                singleTabLink.classList.add('active');
+                var singleTab = document.getElementById('single');
+                singleTab.classList.add('show', 'active');
+            } else if (hash === "#multi-tab") {
+                // activate the "multi" tab
+                var multiTabLink = document.getElementById('multi-tab');
+                multiTabLink.classList.add('active');
+                var multiTab = document.getElementById('multi');
+                multiTab.classList.add('show', 'active');
+            } else if (hash === "#stock-tab") {
+                // activate the "stock" tab
+                var stockTabLink = document.getElementById('stock-tab');
+                stockTabLink.classList.add('active');
+                var stockTab = document.getElementById('stock');
+                stockTab.classList.add('show', 'active');
+            }
+
+            //var tabName = window.location.hash.substring(1);
+            //if (tabName === "multi-tab") {
+            //    $('a[href="#multi"]').click();
+            //}
+            //else if (tabName === "single-tab") {
+
+            //    $('a[href="#single"]').click();
+            //}
+            //else if (tabName === "stock-tab") {
+
+            //    $('a[href="#stock"]').click();
+            //}
+        });
+    </script>
+
+
+
+    <script>
+        $(document).ready(function () {
+            $(document).bind("contextmenu", function (e) {
+                return false;
+            });
+        });
+    </script>
+    <script>
+        $(document).keydown(function (e) {
+            if (e.ctrlKey && (e.keyCode === 67 || e.keyCode === 86 || e.keyCode === 85 || e.keyCode === 117)) {
+                return false;
+            }
+        });
+    </script>
+    <script>
+        const ProductStatus = {
+            Open: 'open',
+            Closed: 'closed'
+        };
+    </script>
+
+    <script>  
+        function loadAnalysisList() {
+            $.ajax({
+                url: '/Recommendations/GetSingles',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    var table = $("#singlediv");
+                    table.empty();
+                    $.each(data.singleList, function (i, analysis) {
+
+                        var singleDate = new Date(analysis.date);
+                        var Smonth = singleDate.getMonth() + 1;
+                        var Sday = singleDate.getDate();
+                        var Syear = singleDate.getFullYear();
+                        var SformattedDate = (Smonth < 10 ? '0' : '') + Smonth + '/' + (Sday < 10 ? '0' : '') + Sday + '/' + Syear;
+                         
+                        var createdAt = new Date(analysis.createdAt);
+                        var options = {
+                            month: 'numeric',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: 'numeric',
+                            hour12: true,
+                            timeZone: 'Asia/Riyadh'
+                        };
+                        var datetime = new Date();
+                        var day = datetime.getDate();
+                        var month = datetime.getMonth() + 1; // Months are zero-based, so we add 1
+                        var year = datetime.getFullYear();
+                        var formattedDateTimeNow = month + '/' + day + '/' + year;
+
+                        var ClosedAtdatetime = new Date(analysis.closedAt);
+                        var ClosedAtday = ClosedAtdatetime.getDate();
+                        var ClosedAtmonth = ClosedAtdatetime.getMonth() + 1; // Months are zero-based, so we add 1
+                        var ClosedAtyear = ClosedAtdatetime.getFullYear();
+                        var formattedDateClosedAt = ClosedAtmonth + '/' + ClosedAtday + '/' + ClosedAtyear;
+
+
+
+
+
+                         var dateString = createdAt.toLocaleDateString('en-US', options);
+                        var datetime = new Date();
+                        var row = '';
+
+                        if (analysis.productStatus == 1 && formattedDateClosedAt == formattedDateTimeNow) {
+                             row = '<div class="col-md-11" >  ';
+                            row += ' <div class="row recomendation-row">';
+                            row += '<p class="rec-content protected-data-text"> ' + analysis.symbol.name + '   ' + analysis.singleType.name + '    ' + analysis.strike + '   ' + SformattedDate + '   <b> @@' + analysis.price + ' </b> </p>';
+
+                            if (analysis.notes != null) {
+                                row += ' <p class="rec-content protected-data-text" style="color: #c30202 !important">  ' + analysis.notes + '  </p>';
+                            }
+
+                            if (analysis.productStatus == 1) {
+                                var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                                row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + dateString + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                            }
+                            else {
+                                row += '<small class="rec-date" style="direction: rtl;"> ' + dateString + ' </small>';
+                            }
+
+                            row += '</div>';
+                            row += '</div>';
+                            row += '<div class="col-1 status"  >';
+                            if (analysis.productStatus == 0) {
+                                row += '<span id="open-status">مفتوحة  </span>';
+                            }
+                            else {
+
+                                row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                            }
+                            row += '</div>';
+                            row += '</div><hr id="hr-product" />';
+                        }
+                        else if (analysis.productStatus == 1 && formattedDateClosedAt != formattedDateTimeNow ) {
+                            row = '<div class="col-md-11" style="display:none;"> ';
+                            row += ' <div class="row recomendation-row">';
+                            row += '<p class="rec-content protected-data-text"> ' + analysis.symbol.name + '   ' + analysis.singleType.name + '    ' + analysis.strike + '   ' + SformattedDate + '   <b> @@' + analysis.price + ' </b> </p>';
+
+                            if (analysis.notes != null) {
+                                row += ' <p class="rec-content protected-data-text" style="color: #c30202 !important">  ' + analysis.notes + '  </p>';
+                            }
+
+                            if (analysis.productStatus == 1) {
+                                var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                                row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + dateString + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                            }
+                            else {
+                                row += '<small class="rec-date" style="direction: rtl;"> ' + dateString + ' </small>';
+                            }
+
+                            row += '</div>';
+                            row += '</div>';
+                            row += '<div class="col-1 status" style="display:none;">';
+                            if (analysis.productStatus == 0) {
+                                row += '<span id="open-status">مفتوحة  </span>';
+                            }
+                            else {
+
+                                row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                            }
+                            row += '</div>';
+                            row += '</div><hr id="hr-product"  style="display:none;" />';
+                        }
+                             
+                        else if (analysis.productStatus == 0) {
+                            row = '<div class="col-md-11">';
+                            row += ' <div class="row recomendation-row">';
+                            row += '<p class="rec-content protected-data-text"> ' + analysis.symbol.name + '   ' + analysis.singleType.name + '    ' + analysis.strike + '   ' + SformattedDate + '   <b> @@' + analysis.price + ' </b> </p>';
+
+                            if (analysis.notes != null) {
+                                row += ' <p class="rec-content protected-data-text" style="color: #c30202 !important">  ' + analysis.notes + '  </p>';
+                            }
+
+                            if (analysis.productStatus == 1) {
+                                var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                                row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + dateString + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                            }
+                            else {
+                                row += '<small class="rec-date" style="direction: rtl;"> ' + dateString + ' </small>';
+                            }
+
+                            row += '</div>';
+                            row += '</div>';
+                            row += '<div class="col-1 status" >';
+                            if (analysis.productStatus == 0) {
+                                row += '<span id="open-status">مفتوحة  </span>';
+                            }
+                            else {
+
+                                row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                            }
+                            row += '</div>';
+                            row += '</div><hr id="hr-product" />';
+                        }
+                        table.append(row);
+                      
+                    });
+                }
+            });
+        }
+
+        loadAnalysisList(); // load the initial data 
+        setInterval(function () {
+            loadAnalysisList(); // call the action every 30 seconds
+        }, 5000); 
+    </script>
+
+    <script> 
+        function loadMultiList() {
+            $.ajax({
+                url: '/Recommendations/GetMulties',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    var table = $("#Multiesdiv");
+                    table.empty();
+                    $.each(data.multiList, function (i, analysis) { 
+                        var singleDate = new Date(analysis.date); 
+                        var Smonth = singleDate.getMonth() + 1;
+                        var Sday = singleDate.getDate();
+                        var Syear = singleDate.getFullYear();
+                        var SformattedDate = (Smonth < 10 ? '0' : '') + Smonth + '/' + (Sday < 10 ? '0' : '') + Sday + '/' + Syear;
+                        var row = '';
+                        var datetime = new Date();
+                        var createdAt = new Date(analysis.createdAt);
+                        var options = {
+                            month: 'numeric',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: 'numeric',
+                            hour12: true,
+                            timeZone: 'Asia/Riyadh'
+                        };
+                        var formattedDate = createdAt.toLocaleDateString('en-US', options);
+
+                        var datetime = new Date();
+                        var day = datetime.getDate();
+                        var month = datetime.getMonth() + 1; // Months are zero-based, so we add 1
+                        var year = datetime.getFullYear();
+                        var formattedDateTimeNow = month + '/' + day + '/' + year;
+
+                        var ClosedAtdatetime = new Date(analysis.closedAt);
+                        var ClosedAtday = ClosedAtdatetime.getDate();
+                        var ClosedAtmonth = ClosedAtdatetime.getMonth() + 1; // Months are zero-based, so we add 1
+                        var ClosedAtyear = ClosedAtdatetime.getFullYear();
+                        var formattedDateClosedAt = ClosedAtmonth + '/' + ClosedAtday + '/' + ClosedAtyear;
+
+
+
+
+
+                        if (  analysis.productStatus == 1      && formattedDateClosedAt == formattedDateTimeNow) {
+                            var row = '<div class="col-md-11">';
+                            row += ' <div class="row recomendation-row">';
+                            row += '<p class="rec-content protected-data-text">  ' + analysis.symbol.name + '  ' + analysis.side.name + '   ' + analysis.type.name + '    ' + SformattedDate + '  <b> @@ ' + analysis.sellingPrice + ' </b> </p>';
+
+                            if (analysis.notes != null) {
+                                row += ' <p class="rec-content protected-data-text" style="color: #c30202 !important">  ' + analysis.notes + '  </p>';
+
+                            }
+
+                            if (analysis.productStatus == 1) {
+                                var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                                row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + formattedDate + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                            }
+                            else {
+                                row += '<small class="rec-date" style="direction: rtl;"> ' + formattedDate + '</small>';
+                            }
+
+                            row += '</div>';
+                            row += '</div>';
+                            row += '<div class="col-1 status">';
+                            if (analysis.productStatus == 0) {
+                                row += '<span id="open-status">مفتوحة  </span>';
+                            }
+                            else {
+
+                                row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                            }
+                            row += '</div>';
+                            row += '</div><hr id="hr-product" />';
+
+                        }
+                        else if (analysis.productStatus == 1 && formattedDateClosedAt != formattedDateTimeNow) {
+                              row = '<div class="col-md-11" style="display:none">';
+                            row += ' <div class="row recomendation-row">';
+                            row += '<p class="rec-content protected-data-text">  ' + analysis.symbol.name + '  ' + analysis.side.name + '   ' + analysis.type.name + '    ' + SformattedDate + '  <b> @@ ' + analysis.sellingPrice + ' </b> </p>';
+
+                            if (analysis.notes != null) {
+                                row += ' <p class="rec-content protected-data-text" style="color: #c30202 !important">  ' + analysis.notes + '  </p>';
+
+                            }
+
+                            if (analysis.productStatus == 1) {
+                                var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                                row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + formattedDate + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                            }
+                            else {
+                                row += '<small class="rec-date" style="direction: rtl;"> ' + formattedDate + '</small>';
+                            }
+
+                            row += '</div>';
+                            row += '</div>';
+                            row += '<div class="col-1 status" style="display:none">';
+                            if (analysis.productStatus == 0) {
+                                row += '<span id="open-status">مفتوحة  </span>';
+                            }
+                            else {
+
+                                row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                            }
+                            row += '</div>';
+                            row += '</div><hr id="hr-product" style="display:none;" />';
+                        }
+                        else if (analysis.productStatus == 0) {
+                            var row = '<div class="col-md-11">';
+                            row += ' <div class="row recomendation-row">';
+                            row += '<p class="rec-content protected-data-text">  ' + analysis.symbol.name + '  ' + analysis.side.name + '   ' + analysis.type.name + '    ' + SformattedDate + '  <b> @@ ' + analysis.sellingPrice + ' </b> </p>';
+
+                            if (analysis.notes != null) {
+                                row += ' <p class="rec-content protected-data-text" style="color: #c30202 !important">  ' + analysis.notes + '  </p>';
+
+                            }
+
+                            if (analysis.productStatus == 1) {
+                                var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                                row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + formattedDate + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                            }
+                            else {
+                                row += '<small class="rec-date" style="direction: rtl;"> ' + formattedDate + '</small>';
+                            }
+
+                            row += '</div>';
+                            row += '</div>';
+                            row += '<div class="col-1 status">';
+                            if (analysis.productStatus == 0) {
+                                row += '<span id="open-status">مفتوحة  </span>';
+                            }
+                            else {
+
+                                row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                            }
+                            row += '</div>';
+                            row += '</div><hr id="hr-product" />';
+                        }
+
+                       
+                        table.append(row);
+                    });
+                }
+            });
+        }
+         
+        loadMultiList(); 
+        setInterval(function () {
+            loadMultiList(); // call the action every 30 seconds
+        }, 5000); 
+    </script>
+
+    <script>
+       
+        function loadStocksList() {
+            $.ajax({
+                url: '/Recommendations/GetStocks',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    var table = $("#stock-div");
+                    table.empty();
+                    $.each(data.stocksList, function (i, analysis) {
+
+                        var singleDate = new Date(analysis.date);
+                        var Smonth = singleDate.getMonth() + 1;
+                        var Sday = singleDate.getDate();
+                        var Syear = singleDate.getFullYear();
+                        var datetime = new Date();
+                        var createdAt = new Date(analysis.createdAt);
+                        var options = {
+                            month: 'numeric',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: 'numeric',
+                            hour12: true,
+                            timeZone: 'Asia/Riyadh'
+                        };
+                        var formattedDate = createdAt.toLocaleDateString('en-US', options); 
+                        var row = '';
+
+                         
+                        var datetime = new Date(); 
+                        var day = datetime.getDate();
+                        var month = datetime.getMonth() + 1; // Months are zero-based, so we add 1
+                        var year = datetime.getFullYear(); 
+                        var formattedDateTimeNow = month + '/' + day + '/' + year;
+
+                        var ClosedAtdatetime = new Date(analysis.closedAt);
+                        var ClosedAtday = ClosedAtdatetime.getDate();
+                        var ClosedAtmonth = ClosedAtdatetime.getMonth() + 1; // Months are zero-based, so we add 1
+                        var ClosedAtyear = ClosedAtdatetime.getFullYear();
+                        var formattedDateClosedAt = ClosedAtmonth + '/' + ClosedAtday + '/' + ClosedAtyear;
+
+
+                        if (analysis.productStatus == 1 && formattedDateClosedAt == formattedDateTimeNow) {
+                            row = '<div class="col-md-11" >';
+                            row += ' <div class="row recomendation-row">';
+                            row += '<p class="rec-content protected-data-text">  ' + analysis.symbol.name + '          <b> @@ ' + analysis.sellingPrice + ' </b> </p> ';
+                            row += '<p class="rec-content protected-data-text">   ' + analysis.content + '      ';
+
+
+                            if (analysis.productStatus == 1) {
+                                var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                                row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + formattedDate + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                            }
+                            else {
+                                row += '<small class="rec-date" style="direction: rtl;"> ' + formattedDate + '</small>';
+                            }
+
+                            row += '</div>';
+                            row += '</div>';
+                            row += '<div class="col-1 status">';
+                            if (analysis.productStatus == 0) {
+                                row += '<span id="open-status">مفتوحة  </span>';
+                            }
+                            else {
+
+                                row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                            }
+                            row += '</div>';
+                            row += '</div><hr id="hr-product" />';
+                        }
+
+                        else if (analysis.productStatus == 1 && formattedDateClosedAt != formattedDateTimeNow) {
+                            row = '<div class="col-md-11" style="display:none">';
+                            row += ' <div class="row recomendation-row">';
+                            row += '<p class="rec-content protected-data-text">  ' + analysis.symbol.name + '          <b> @@ ' + analysis.sellingPrice + ' </b> </p> ';
+                            row += '<p class="rec-content protected-data-text">   ' + analysis.content + '      ';
+
+
+                            if (analysis.productStatus == 1) {
+                                var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                                row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + formattedDate + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                            }
+                            else {
+                                row += '<small class="rec-date" style="direction: rtl;"> ' + formattedDate + '</small>';
+                            }
+
+                            row += '</div>';
+                            row += '</div>';
+                            row += '<div class="col-1 status" style="display:none">';
+                            if (analysis.productStatus == 0) {
+                                row += '<span id="open-status">مفتوحة  </span>';
+                            }
+                            else {
+
+                                row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                            }
+                            row += '</div>';
+                            row += '</div><hr id="hr-product" style="display:none;"/>';
+                        }
+                        else if (analysis.productStatus == 0) {
+                            row = '<div class="col-md-11">';
+                            row += ' <div class="row recomendation-row">';
+                            row += '<p class="rec-content protected-data-text">  ' + analysis.symbol.name + '          <b> @@ ' + analysis.sellingPrice + ' </b> </p> ';
+                            row += '<p class="rec-content protected-data-text">   ' + analysis.content + '      ';
+
+
+                            if (analysis.productStatus == 1) {
+                                var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                                row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + formattedDate + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                            }
+                            else {
+                                row += '<small class="rec-date" style="direction: rtl;"> ' + formattedDate + '</small>';
+                            }
+
+                            row += '</div>';
+                            row += '</div>';
+                            row += '<div class="col-1 status">';
+                            if (analysis.productStatus == 0) {
+                                row += '<span id="open-status">مفتوحة  </span>';
+                            }
+                            else {
+
+                                row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                            }
+                            row += '</div>';
+                            row += '</div><hr id="hr-product" />';
+                        }
+
+
+                       
+                        table.append(row);
+                      
+                    });
+                }
+            });
+        }
+
+        loadStocksList(); 
+
+        setInterval(function () {
+            loadStocksList(); // call the action every 30 seconds
+        }, 5000);
+
+         
+
+    </script>
+}
+
+
+@*<script>
+
+    var currentPage = 1; // set the initial page to 1
+    var pageSize = 5;
+    function loadAnalysisList() {
+        $.ajax({
+            url: '/Recommendations/GetSingles?page=' + currentPage + '&pageSize=' + pageSize,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                var table = $("#singlediv");
+                table.empty();
+                $.each(data.singleList, function (i, analysis) {
+
+                    var singleDate = new Date(analysis.date);
+                    var Smonth = singleDate.getMonth() + 1;
+                    var Sday = singleDate.getDate();
+                    var Syear = singleDate.getFullYear();
+                    var SformattedDate = (Smonth < 10 ? '0' : '') + Smonth + '/' + (Sday < 10 ? '0' : '') + Sday + '/' + Syear;
+
+
+                    var createdAt = new Date(analysis.createdAt);
+                    var options = {
+                        month: 'numeric',
+                        day: 'numeric',
+                        year: 'numeric',
+                        hour: 'numeric',
+                        minute: 'numeric',
+                        hour12: true,
+                        timeZone: 'Asia/Riyadh'
+                    };
+                    var dateString = createdAt.toLocaleDateString('en-US', options);
+
+
+
+
+                    var row = '<div class="col-md-11">';
+                    row += ' <div class="row recomendation-row">';
+                    row += '<p class="rec-content protected-data-text"> ' + analysis.symbol.name + '   ' + analysis.singleType.name + '    ' + analysis.strike + '   ' + SformattedDate + '   <b> @@' + analysis.price + ' </b> </p>';
+
+                    if (analysis.notes != null) {
+                        row += ' <p class="rec-content protected-data-text" style="color: #c30202 !important">  ' + analysis.notes + '  </p>';
+                    }
+
+                    if (analysis.productStatus == 1) {
+                        var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                        row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + dateString + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                    }
+                    else {
+                        row += '<small class="rec-date" style="direction: rtl;"> ' + dateString + ' </small>';
+                    }
+
+                    row += '</div>';
+                    row += '</div>';
+                    row += '<div class="col-1 status">';
+                    if (analysis.productStatus == 0) {
+                        row += '<span id="open-status">مفتوحة  </span>';
+                    }
+                    else {
+
+                        row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                    }
+                    row += '</div>';
+                    row += '</div><hr id="hr-product" />';
+                    table.append(row);
+                    var totalPages = data.totalPages;
+                    updatePaginationLinks(totalPages);
+                });
+            }
+        });
+    }
+
+    loadAnalysisList(); // load the initial data
+
+    setInterval(function () {
+        loadAnalysisList(); // call the action every 30 seconds
+    }, 5000);
+
+
+    function updatePaginationLinks(totalPages) {
+        var pagination = $('#single-pagination');
+
+        pagination.empty();
+        for (var i = 1; i <= totalPages; i++) {
+            var link = $('<a></a>').addClass('page-link').attr('href', '#').text(i);
+
+            if (i === currentPage) {
+                link.addClass('active');
+            } else {
+                link.on('click', function (event) {
+                    event.preventDefault();
+                    currentPage = $(this).text();
+                    loadAnalysisList();
+                });
+            }
+
+            var item = $('<li></li>').addClass('page-item').append(link);
+            pagination.append(item);
+        }
+    }
+
+
+</script>
+
+<script>
+    var currentPage = 1; // set the initial page to 1
+    var pageSize = 5;
+    function loadMultiList() {
+        $.ajax({
+            url: '/Recommendations/GetMulties?page=' + currentPage + '&pageSize=' + pageSize,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                var table = $("#Multiesdiv");
+                table.empty();
+                $.each(data.multiList, function (i, analysis) {
+
+
+                    var singleDate = new Date(analysis.date);
+
+
+                    var Smonth = singleDate.getMonth() + 1;
+                    var Sday = singleDate.getDate();
+                    var Syear = singleDate.getFullYear();
+                    var SformattedDate = (Smonth < 10 ? '0' : '') + Smonth + '/' + (Sday < 10 ? '0' : '') + Sday + '/' + Syear;
+
+                    var createdAt = new Date(analysis.createdAt);
+                    var options = {
+                        month: 'numeric',
+                        day: 'numeric',
+                        year: 'numeric',
+                        hour: 'numeric',
+                        minute: 'numeric',
+                        hour12: true,
+                        timeZone: 'Asia/Riyadh'
+                    };
+                    var formattedDate = createdAt.toLocaleDateString('en-US', options);
+
+
+                    var row = '<div class="col-md-11">';
+                    row += ' <div class="row recomendation-row">';
+                    row += '<p class="rec-content protected-data-text">  ' + analysis.symbol.name + '  ' + analysis.side.name + '   ' + analysis.type.name + '    ' + SformattedDate + '  <b> @@ ' + analysis.sellingPrice + ' </b> </p>';
+
+                    if (analysis.notes != null) {
+                        row += ' <p class="rec-content protected-data-text" style="color: #c30202 !important">  ' + analysis.notes + '  </p>';
+
+                    }
+
+                    if (analysis.productStatus == 1) {
+                        var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                        row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + formattedDate + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                    }
+                    else {
+                        row += '<small class="rec-date" style="direction: rtl;"> ' + formattedDate + '</small>';
+                    }
+
+                    row += '</div>';
+                    row += '</div>';
+                    row += '<div class="col-1 status">';
+                    if (analysis.productStatus == 0) {
+                        row += '<span id="open-status">مفتوحة  </span>';
+                    }
+                    else {
+
+                        row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                    }
+                    row += '</div>';
+                    row += '</div><hr id="hr-product" />';
+                    table.append(row);
+                    var totalPages = data.totalPages;
+                    multiupdatePaginationLinks(totalPages);
+                });
+            }
+        });
+    }
+
+    loadMultiList(); // load the initial data
+
+    setInterval(function () {
+        loadMultiList(); // call the action every 30 seconds
+    }, 5000);
+
+
+    function multiupdatePaginationLinks(totalPages) {
+        var pagination = $('#multi-pagination');
+
+        pagination.empty();
+        for (var i = 1; i <= totalPages; i++) {
+            var link = $('<a></a>').addClass('page-link').attr('href', '#').text(i);
+
+            if (i === currentPage) {
+                link.addClass('active');
+            } else {
+                link.on('click', function (event) {
+                    event.preventDefault();
+                    currentPage = $(this).text();
+                    loadMultiList();
+                });
+            }
+
+            var item = $('<li></li>').addClass('page-item').append(link);
+            pagination.append(item);
+        }
+    }
+
+</script>
+
+<script>
+    var currentPage = 1; // set the initial page to 1
+    var pageSize = 5;
+    function loadStocksList() {
+        $.ajax({
+            url: '/Recommendations/GetStocks?page=' + currentPage + '&pageSize=' + pageSize,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                var table = $("#stock-div");
+                table.empty();
+                $.each(data.stocksList, function (i, analysis) {
+
+                    var singleDate = new Date(analysis.date);
+                    var Smonth = singleDate.getMonth() + 1;
+                    var Sday = singleDate.getDate();
+                    var Syear = singleDate.getFullYear();
+
+                    var createdAt = new Date(analysis.createdAt);
+                    var options = {
+                        month: 'numeric',
+                        day: 'numeric',
+                        year: 'numeric',
+                        hour: 'numeric',
+                        minute: 'numeric',
+                        hour12: true,
+                        timeZone: 'Asia/Riyadh'
+                    };
+                    var formattedDate = createdAt.toLocaleDateString('en-US', options);
+                    var row = '<div class="col-md-11">';
+                    row += ' <div class="row recomendation-row">';
+                    row += '<p class="rec-content protected-data-text">  ' + analysis.symbol.name + '          <b> @@ ' + analysis.sellingPrice + ' </b> </p> ';
+                    row += '<p class="rec-content protected-data-text">   ' + analysis.content + '      ';
+
+
+                    if (analysis.productStatus == 1) {
+                        var spanClass = (analysis.profitRatio < 0) ? "text-danger" : "text-success";
+                        row += '<div style="direction: rtl;" class="protected-data-text"><small class="rec-date protected-data-text">   <span> ' + formattedDate + ' </span> </small> <span>  سعر الإغلاق :   ' + analysis.purcherPrice + ' </span> <span> <span> نسبة الربح : </span> <span class="' + spanClass + '" style="font-weight: 600; font-size: 16px;">% ' + analysis.profitRatio + ' </span> </span></div>';
+                    }
+                    else {
+                        row += '<small class="rec-date" style="direction: rtl;"> ' + formattedDate + '</small>';
+                    }
+
+                    row += '</div>';
+                    row += '</div>';
+                    row += '<div class="col-1 status">';
+                    if (analysis.productStatus == 0) {
+                        row += '<span id="open-status">مفتوحة  </span>';
+                    }
+                    else {
+
+                        row += '<span id="open-status" style="color: #C30202 !important">مغلقة    </span>';
+                    }
+                    row += '</div>';
+                    row += '</div><hr id="hr-product" />';
+                    table.append(row);
+                    var totalPages = data.totalPages;
+                    stockupdatePaginationLinks(totalPages);
+                });
+            }
+        });
+    }
+
+    loadStocksList(); // load the initial data
+
+    setInterval(function () {
+        loadStocksList(); // call the action every 30 seconds
+    }, 5000);
+
+
+    function stockupdatePaginationLinks(totalPages) {
+        var pagination = $('#stock-pagination');
+
+        pagination.empty();
+        for (var i = 1; i <= totalPages; i++) {
+            var link = $('<a></a>').addClass('page-link').attr('href', '#').text(i);
+
+            if (i === currentPage) {
+                link.addClass('active');
+            } else {
+                link.on('click', function (event) {
+                    event.preventDefault();
+                    currentPage = $(this).text();
+                    loadStocksList();
+                });
+            }
+
+            var item = $('<li></li>').addClass('page-item').append(link);
+            pagination.append(item);
+        }
+    }
+
+</script>*@

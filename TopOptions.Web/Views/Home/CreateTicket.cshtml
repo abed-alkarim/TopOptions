@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "تذاكر الدعم الفني    ";
+}
+
+
+<link href="~/ClientFiles/css/TicketsStyleSheet.css" rel="stylesheet" />
+
+<div class="container Tickets-container">
+    <div class="row ">
+        <div class="col-md-12" style=" border-bottom: 2px solid #CCCCCC;">
+            <div class="row">
+                <div class="col-6">
+                    <button class="btn btn-default new-ticket"> إنشاء تذكرة جديدة  </button>
+                </div>
+                <div class="col-6">
+                    <ul class="nav nav-pills">
+                        <li class="nav-item">
+                            <a class="nav-link  active-tab" data-bs-toggle="tab" data-bs-target="#Closedickets-tab" role="tab" aria-controls="home-tab-pane" aria-selected="true" href="#" style="background-color:#fff;">المغلقة </a>
+                        </li>
+
+                        <li class="nav-item active-nav-item">
+                            <a class="nav-link active-tab" data-bs-toggle="tab" data-bs-target="#OpenTickets-tab" role="tab" aria-controls="home-tab-pane1" href="#" style="background-color:#fff;">المفتوحة </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 tab-content-col12">
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="OpenTickets-tab" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+                    <table class="table  table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col" class=" teable-header-last">الحالة  </th>
+                                <th scope="col" class="teable-header-subjectitem r">الموضوع</th>
+                                <th scope="col" class="teable-header">التاريخ</th>
+                                <th scope="col" class="teable-header">التذكرة </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="table-data-last"> مفتوح</td>
+                                <td class="table-data-subjectitem">هذا النص هو مثال لنص يمكن أن يستبدل في </td>
+                                <td class="table-data">2023, 11 Jun</td>
+                                <th class="table-data" scope="row">#2247</th>
+
+                            </tr>
+                            <tr>
+                                <td class="table-data-last"> مفتوح</td>
+                                <td class="table-data-subjectitem">هذا النص هو مثال لنص يمكن أن يستبدل في </td>
+                                <td class="table-data">2023, 11 Jun</td>
+                                <th class="table-data" scope="row">#2247</th>
+
+                            </tr>
+                            <tr>
+                                <td class="table-data-last"> مفتوح</td>
+                                <td class="table-data-subjectitem">هذا النص هو مثال لنص يمكن أن يستبدل في </td>
+                                <td class="table-data">2023, 11 Jun</td>
+                                <th class="table-data" scope="row">#2247</th>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="tab-pane fade" id="Closedickets-tab" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+                    <table class="table  table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col" class=" teable-header-last">الحالة  </th>
+                                <th scope="col" class="teable-header-subjectitem r">الموضوع</th>
+                                <th scope="col" class="teable-header">التاريخ</th>
+                                <th scope="col" class="teable-header">التذكرة </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="table-data-last"> مغلقة </td>
+                                <td class="table-data-subjectitem">هذا النص هو مثال لنص يمكن أن يستبدل في </td>
+                                <td class="table-data">2023, 11 Jun</td>
+                                <th class="table-data" scope="row">#2247</th>
+
+                            </tr>
+                            <tr>
+                                <td class="table-data-last"> مغلقة</td>
+                                <td class="table-data-subjectitem">هذا النص هو مثال لنص يمكن أن يستبدل في </td>
+                                <td class="table-data">2023, 11 Jun</td>
+                                <th class="table-data" scope="row">#2247</th>
+
+                            </tr>
+                            <tr>
+                                <td class="table-data-last"> مغلقة</td>
+                                <td class="table-data-subjectitem">هذا النص هو مثال لنص يمكن أن يستبدل في </td>
+                                <td class="table-data">2023, 11 Jun</td>
+                                <th class="table-data" scope="row">#2247</th>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>

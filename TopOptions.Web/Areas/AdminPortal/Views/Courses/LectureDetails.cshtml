@@ -1,0 +1,31 @@
+﻿
+
+@model TopOptions.Models.ViewModels.SpecificCourse.SLectureVM
+
+<h1>@Model.name</h1>
+<p>Lecture ID: @Model.id</p>
+<p>Position: @Model.position</p>
+<p>Is Published: @Model.is_published</p>
+<p>Lecture Section ID: @Model.lecture_section_id</p>
+
+<h2>Attachments</h2>
+<ul>
+    @foreach (var attachment in Model.attachments)
+    {
+    <li>
+        <p>ID: @attachment.id</p>
+        <p>Name: @attachment.name</p>
+        <p>Kind: @attachment.kind</p>
+
+        <video width="500px" height="500px" controls="controls" controlist="nodownload" >
+          <source src="@attachment.url" type="video/mp4" />
+        </video>
+        <p>URL: @attachment.url</p>
+
+        <p>Text: @attachment.text</p>
+        <p>Position: @attachment.position</p>
+        <p>File Size: @attachment.file_size</p>
+        <p>File Extension: @attachment.file_extension</p>
+    </li>
+    }
+</ul>

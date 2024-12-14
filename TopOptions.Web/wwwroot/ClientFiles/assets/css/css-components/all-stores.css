@@ -1,0 +1,132 @@
+/*------------- #all-stores page --------------*/ 
+
+.stores-area .all-stores-list {
+    
+    margin-bottom: calc(var(--mb-3_items) - 8px);
+}
+.stores-area .all-stores-list .all-stores-title{
+    
+    font-weight: bold;
+    font-size: var(--title-3);
+    margin-bottom: 2rem;
+    
+}
+.stores-area .all-stores-list .letters-list{
+    
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin: 0 -5px;
+}
+
+.stores-area .all-stores-list .letters-list .letter-list__link{
+    
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid #707070;
+    color: var(--mainClr);
+    border-radius: 10px;
+    font-size: 16px;
+    width: 35px;
+    height: 35px;
+    vertical-align: middle;
+    transition: all .3s ease;
+    margin: 0 5px 8px;
+    
+}
+.stores-area .all-stores-list .letters-list .letter-list__link.all{
+    
+    width: 60px;
+    padding : 0 .75rem;
+    font-weight: bold;
+    
+}
+
+.stores-area .all-stores-list .letters-list .letter-list__link:hover:not(.active){
+    
+    border-color: var(--clr-1);
+    color: var(--clr-1);
+}
+
+.stores-area .all-stores-list .letters-list .letter-list__link.active{
+    
+    background-color: var(--clr-1);
+    border-color: var(--clr-1);
+    color: #fff;
+    pointer-events: none;
+}
+
+.stores-area .retailers__letter-section{
+    
+    margin-bottom: calc(var(--mb-3_items) - 1rem);
+    position: relative;
+}
+.stores-area .retailers__letter-section:last-child{
+    
+    margin-bottom: 0;
+}
+
+
+.stores-area .retailers__letter-section .retailers__letter{
+    
+    font-size: 40px;
+    margin-bottom: 1.5rem;
+    line-height: 1;
+}
+.stores-area .retailers__letter-section .retailers-list-img{
+    
+    margin-bottom: .5rem;
+}
+
+.stores-area .links-cols-area .items-rows .retailers-list-shop .item-wrap{
+    text-align: center;
+}
+
+.stores-area .links-cols-area .item-link-shop{
+    
+    font-size: var(--title-7);
+    font-weight: bold;
+    transition: all .3s ease;
+    display: inline-flex;
+    padding: 0 .5rem;
+    
+} 
+.stores-area .links-cols-area .item-link-shop:hover{
+    color: var(--clr-1);
+}
+
+@media(max-width:1399.98px){
+    
+    .stores-area .all-stores-list .letters-list{
+        
+        justify-content: flex-start;
+        
+    }
+    .stores-area .all-stores-list .letters-list .letter-list__link.all{
+        
+        width: calc(70px + 10px)
+    }
+   
+}
+@media(max-width:575.98px){
+    
+    .stores-area .all-stores-list .letters-list .letter-list__link{
+        
+       width: 33px;
+       height: 33px;
+    }
+    .stores-area .all-stores-list .letters-list .letter-list__link.all{
+        
+        width: calc(66px + 10px)
+    }
+    
+    .stores-area .links-cols-area .items-rows .retailers-list-shop .item-wrap{
+        text-align: start;
+    }
+    
+    
+   
+}

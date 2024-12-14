@@ -1,0 +1,182 @@
+﻿@{ ViewData["Title"] = "تواصل معنا ";
+
+    var permissions = Context.Request.Cookies["Permissions"]?.Split(",").Where(x => !string.IsNullOrEmpty(x)).ToList();
+    var View = permissions.Contains(AppPermission.Show_Contact) || ViewBag.IsAdmin;
+    }
+
+<!--begin::Card-->
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                تواصل معنا
+            </h3>
+        </div>
+
+    </div>
+    @if (View)
+    {
+        <div class="card-body">
+            <!--begin::Search Form-->
+            <div class="mb-7">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 col-xl-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-12 my-2 my-md-0">
+                                <div class="input-icon">
+                                    <input type="text" class="form-control" placeholder="بحث" id="kt_datatable_search_query" />
+                                    <span>
+                                        <i class="flaticon2-search-1 text-muted"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-xl-4 mt-5 mt-lg-0">
+                        @*<a href="" class="btn btn-light-primary px-6 font-weight-bold">Search</a>*@
+                    </div>
+                </div>
+            </div>
+            <!--end: Search Form-->
+            <!--begin: Datatable-->
+            <div class="datatable datatable-bordered datatable-head-custom" id="kt_datatable"></div>
+            <!--end: Datatable-->
+        </div>
+    }
+</div>
+
+<!--end::Card-->
+
+@section Scripts{
+    <script>
+        "use strict";
+        // Class definition
+
+        var KTDatatableAutoColumnHideDemo = function () {
+            // Private functions
+
+            // basic demo
+            var demo = function () {
+
+                var datatable = $('#kt_datatable').KTDatatable({
+                    // datasource definition
+                    data: {
+                        type: 'remote',
+                        source: {
+                            read: {
+                                url: 'AdminPortal/Contacts/GetAll',
+                            },
+                        },
+                        pageSize: 10,
+                        saveState: false,
+                        serverPaging: true,
+                        serverFiltering: true,
+                        serverSorting: true,
+                    },
+
+                    layout: {
+                        scroll: false
+                    },
+
+                    // column sorting
+                    sortable: true,
+
+                    pagination: true,
+
+                    search: {
+                        input: $('#kt_datatable_search_query'),
+                        key: 'generalSearch'
+                    },
+                    // columns definition
+                    columns: [
+                   {
+                        field: 'name',
+                        title: 'الإسم',
+                        sortable: false,
+                        width: 'auto'
+                        },
+                         {
+                             field: 'email',
+                        title: 'الإيميل',
+                        sortable: false,
+                        width: 'auto'
+                        },
+                        {
+                            field: 'phoneNo',
+                            title: 'رقم الهاتف',
+                            sortable: false,
+                            width: 'auto'
+                        }, {
+                            field: 'title',
+                            title: 'الموضوع ',
+                            sortable: false,
+                            width: 'auto'
+                        },
+
+
+                    {
+                        field: 'messageText',
+                        title: 'محتوى الرسالة ',
+                        sortable: false,
+                        width: 'auto'
+                        },
+                        {
+                        field: 'Actions',
+                        title: 'العمليات',
+                        sortable: false,
+                        width: 125,
+                        overflow: 'visible',
+                        autoHide: false,
+                            template: function (data) {
+                                var res = '';
+                                res = res + '<a href="mailto:' + data.email + '?subject=' + data.title + '&body=' + data.messageText + '" onclick="updateRecordStatus(' + data.id + ');">Send an email</a>';
+                                return res;
+                            },
+                        }
+                    ],
+                });
+
+                $('#kt_datatable_search_status').on('change', function () {
+                    datatable.search($(this).val().toLowerCase(), 'Status');
+                });
+
+                $('#kt_datatable_search_type').on('change', function () {
+                    datatable.search($(this).val().toLowerCase(), 'Type');
+                });
+
+                $('#kt_datatable_search_status, #kt_datatable_search_type').selectpicker();
+            };
+
+            return {
+                // public functions
+                init: function () {
+                    demo();
+                },
+            };
+        }();
+
+        jQuery(document).ready(function () {
+            KTDatatableAutoColumnHideDemo.init();
+        });
+        function updateRecordStatus(id) {
+            $.ajax({
+                url: 'AdminPortal/Contacts/UpdateStatus',
+                type: 'POST',
+                data: { id: id },
+                success: function () {
+                    console.log('Record status updated');
+                    window.location.reload(); // Reload the page to reflect the updated status
+                },
+                error: function () {
+                    console.log('Failed to update record status');
+                }
+            });
+        }
+ 
+
+
+
+    </script>
+}
+
+

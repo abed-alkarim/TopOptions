@@ -1,0 +1,98 @@
+﻿@model TopOptions.Models.ViewModel.HomePage.LectureDetailsVm
+
+@{
+    ViewData["Title"] = " محاضرة  ";
+    
+}
+
+<style>
+    #player-iframe {
+        max-width: 100%;
+        height: 100%;
+        width: 100%;
+        margin-bottom: 100px !important;
+    }
+</style>
+
+
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h3 style=" text-align: end; margin-bottom: 5pc; margin-top: 1pc;">  اسم المحاضرة  : <span id="LectureName"> </span>    </h3>
+        </div>
+        <div class="col-12" style="height: 500px;padding-bottom:30px">
+            @*<iframe src="https://player.vdocipher.com/v2/?otp=_____&playbackInfo=______=="
+                        style="border:0;max-width:100%;position:absolute;top:0;left:0;height:100%;width:100%;"
+                        allowfullscreen="true"
+                        allow="encrypted-media">
+                </iframe>*@
+            <iframe id="player-iframe" ;" allowfullscreen="true" allow="encrypted-media"></iframe>
+
+
+        </div>
+    </div>
+</div>
+
+ 
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+@section Scripts{
+
+
+    <script>
+        $(document).ready(function () {
+            var apiUrl = "/videos/" + "@Model.VideoId" + "/otp";
+            var model = {
+                "ttl": 0,
+                "forcedBitrate": 0,
+                "annotate": "string",
+                "nocdn": 0,
+                "whitelisthref": "string",
+                "ipGeoRules": "string"
+            };
+            $.ajax({
+                type: "POST",
+                url: apiUrl,
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                data: JSON.stringify(model),
+                success: function (response) {
+                    var ossstp =  response.otp ;
+                    var playbackInfo =  response.playbackInfo;
+            var playerUrl = "https://player.vdocipher.com/v2/?otp=" + ossstp + "&playbackInfo=" + playbackInfo + "";
+            $("#player-iframe").attr("src", playerUrl);
+            //console.log(playerUrl);
+            // Update the iframe source
+                },
+                error: function () {
+                    console.log("Error fetching OTP");
+                }
+            });
+
+
+            // video details:
+            $.ajax({
+                url: "/courses/GetVideoDetails",
+                data: { videoId: "@Model.VideoId" },
+                type: "GET",
+                success: function (response) {
+                    const lectureName = document.getElementById('LectureName');
+                    const videoDetails = JSON.parse(response);
+                    lectureName.innerText = videoDetails.title;
+                    
+                },
+                error: function (xhr, status, error) {
+                    console.log(error);
+                }
+            });
+        });
+    </script>
+}
+
+
+

@@ -1,0 +1,473 @@
+﻿@{
+    ViewData["Title"] = "من نحن  ";
+}
+
+<style>
+
+    .main-container {
+        border-radius: 15px;
+        padding: 20px;
+        padding-top: 30px;
+        margin-top: 30px;
+        margin-bottom: 40px;
+    }
+
+    .carousel-caption {
+        right: 8%;
+        bottom: 2.25rem;
+        left: 15%;
+        text-align: right;
+    }
+
+    .register-now {
+        background-color: #C30202 !important;
+        color: #fff !important;
+        font-weight: 500 !important;
+        border: 0px;
+        padding: 10px 18px 10px 18px;
+        font-size: 19px;
+    }
+
+    .carousel-inner {
+        border-radius: 15px;
+    }
+
+    .hr-plan {
+        padding: 1px;
+        width: 100%;
+        height: 1px;
+        background-color: #CCCCCC;
+        margin-top: 43px;
+    }
+
+    .sign-btn {
+        background-color: #C30202 !important;
+        color: #fff !important;
+        font-weight: 500;
+        padding: 13px 15px 13px;
+        margin-left: 50px;
+        border: 0px solid;
+        border-radius: 8px;
+    }
+
+    .feature-plans {
+        padding: 5px;
+    }
+
+    .feature-plans {
+        padding: 0px 10px 4px 0px;
+    }
+
+    .plan-price {
+        font-weight: 500;
+        font-size: 22px;
+        padding-right: 0px;
+        color: #C30202;
+    }
+    .accordion-button::after {
+        margin-right: 31%;
+    }
+
+    .accordion-item:first-of-type .accordion-button {
+        background-color: #fff;
+        color: #000;
+        font-weight: 500;
+    }
+    .accordion-button:focus { 
+        outline: none !important; 
+    }
+
+
+    .accordion{
+        border:0px !important;
+    }
+
+    .accordion {
+        --bs-accordion-color: var(--bs-body-color);
+        --bs-accordion-bg: var(--bs-body-bg);
+        --bs-accordion-transition: color 0.15s ease-in-out,background-color 0.15s ease-in-out,border-color 0.15s ease-in-out,box-shadow 0.15s ease-in-out,border-radius 0.15s ease;
+        --bs-accordion-border-color: none;
+        --bs-accordion-border-width: none;
+        --bs-accordion-border-radius: var(--bs-border-radius);
+        --bs-accordion-inner-border-radius: calc(var(--bs-border-radius) - (var(--bs-border-width)));
+        --bs-accordion-btn-padding-x: 1.25rem;
+        --bs-accordion-btn-padding-y: 1rem;
+        --bs-accordion-btn-color: var(--bs-body-color);
+        --bs-accordion-btn-bg: var(--bs-accordion-bg);
+        --bs-accordion-btn-icon: url(data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e);
+        --bs-accordion-btn-icon-width: 1.25rem;
+        --bs-accordion-btn-icon-transform: rotate(-180deg);
+        --bs-accordion-btn-icon-transition: transform 0.2s ease-in-out;
+        --bs-accordion-btn-active-icon: url(data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230a58ca'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e);
+        --bs-accordion-btn-focus-border-color: #86b7fe;
+        --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        --bs-accordion-body-padding-x: 1.25rem;
+        --bs-accordion-body-padding-y: 1rem;
+        --bs-accordion-active-color: var(--bs-primary-text);
+        --bs-accordion-active-bg: var(--bs-primary-bg-subtle);
+    }
+    tbody, td, tfoot, th, thead, tr {
+        border-color: inherit;
+        border-style: solid;
+        border-width: 0;
+        text-align: right;
+        border: 0px !important;
+    }
+</style>
+
+<div class="container main-container">
+    <div class="row ">
+
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col" style="background-color: #fff; padding: 17px; border-radius: 15px; ">
+                    <div id="carouselExampleCaptions" class="carousel slide">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active" style="text-align: center;">
+                                <img src="~/imges/registration-online-membership-network-internet-business-technology-concept-104512007.jpg" style=" height: 90%; width: 100%; " />
+                                <div class="carousel-caption d-none d-md-block">
+                                    <h5>اشترك لتحصل على خدمات مميزة</h5>
+                                    <p>هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على </p>
+                                    <button class="btn btn-default register-now"> سجل الان    </button>
+
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="634" height="381" viewBox="0 0 634 381">
+                                    <defs>
+                                        <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+                                            <stop offset="0" stop-opacity="0" />
+                                            <stop offset="0.381" stop-opacity="0.502" />
+                                            <stop offset="1" stop-opacity="0.902" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path id="NoPath_-_Copy_10_" data-name="NoPath - Copy (10)" d="M20,0H614a20,20,0,0,1,20,20V361a20,20,0,0,1-20,20H20A20,20,0,0,1,0,361V20A20,20,0,0,1,20,0Z" fill="url(#linear-gradient)" />
+                                </svg>                                 <div class="carousel-caption d-none d-md-block">
+                                    <h5>Second slide label</h5>
+                                    <p>Some representative placeholder content for the second slide.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="634" height="381" viewBox="0 0 634 381">
+                                    <defs>
+                                        <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+                                            <stop offset="0" stop-opacity="0" />
+                                            <stop offset="0.381" stop-opacity="0.502" />
+                                            <stop offset="1" stop-opacity="0.902" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path id="NoPath_-_Copy_10_" data-name="NoPath - Copy (10)" d="M20,0H614a20,20,0,0,1,20,20V361a20,20,0,0,1-20,20H20A20,20,0,0,1,0,361V20A20,20,0,0,1,20,0Z" fill="url(#linear-gradient)" />
+                                </svg>                                 <div class="carousel-caption d-none d-md-block">
+                                    <h5>Third slide label</h5>
+                                    <p>Some representative placeholder content for the third slide.</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="col-md-7" style="margin-left: 15px; background-color: #fff; padding: 0px; padding-bottom: 15px; border-radius: 15px; ">
+                    <div style="display: flex; justify-content: space-between; padding-top: 15px; padding-left: 20px;">
+                        <div style=" display: inline-flex;  margin-bottom: 0px; padding-top: 10px;">
+                            <p>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                                    <path id="_6922c54a90003c1256d684fd204693e2" data-name="6922c54a90003c1256d684fd204693e2" d="M12,14a1,1,0,1,0-1-1A1,1,0,0,0,12,14Zm5,0a1,1,0,1,0-1-1A1,1,0,0,0,17,14Zm-5,4a1,1,0,1,0-1-1A1,1,0,0,0,12,18Zm5,0a1,1,0,1,0-1-1A1,1,0,0,0,17,18ZM7,14a1,1,0,1,0-1-1A1,1,0,0,0,7,14ZM19,4H18V3a1,1,0,0,0-2,0V4H8V3A1,1,0,0,0,6,3V4H5A3,3,0,0,0,2,7V19a3,3,0,0,0,3,3H19a3,3,0,0,0,3-3V7a3,3,0,0,0-3-3Zm1,15a1,1,0,0,1-1,1H5a1,1,0,0,1-1-1V10H20ZM20,8H4V7A1,1,0,0,1,5,6H19a1,1,0,0,1,1,1ZM7,18a1,1,0,1,0-1-1A1,1,0,0,0,7,18Z" transform="translate(-2 -2)" />
+                                </svg>
+                            </p>
+                            &nbsp;&nbsp;
+                            <p class="" style="color: #C30202 ">هذا الاسبوع</p>
+                            &nbsp;&nbsp;
+                            <p>اليوم  </p>
+                        </div>
+
+                        <p style="font-weight: 500; margin-bottom: -2px; padding-top: 10px; padding-right: 20px; border-bottom: 2px solid; ">التقويم الاقتصادي</p>
+
+                    </div>
+                    <div class="hr-calender" style=" padding: 1px; width: 100%; height: 1px; background-color: #CCCCCC; margin-top: 0px;"></div>
+                
+                    <div class="col-md-12">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">سابق</th>
+                                    <th scope="col">تقدير</th>
+
+                                    <th scope="col">حالي</th>
+
+                                    <th scope="col">حدث</th>
+
+                                    <th scope="col">أهمية</th>
+
+                                    <th scope="col">عملة</th>
+
+                                    <th scope="col">وقت</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>17.40%</td>
+                                    <td>-0.2%</td>
+                                    <td>13.70%</td>
+                                    <td>Otto</td>
+                                    <td>العرض النقدي M2 (سنويا) (ديسمبر)</td>
+                                    <td>QAR</td>
+                                    <th scope="row">15:00</th>
+
+
+
+                                </tr>
+                                <tr>
+                                    <td>17.40%</td>
+                                    <td>-0.2%</td>
+                                    <td>13.70%</td>
+                                    <td>Otto</td>
+                                    <td>العرض النقدي M2 (سنويا) (ديسمبر)</td>
+                                    <td>QAR</td>
+                                    <th scope="row">15:00</th>
+
+
+
+                                </tr>
+                                <tr>
+                                    <td>17.40%</td>
+                                    <td>-0.2%</td>
+                                    <td>13.70%</td>
+                                    <td>Otto</td>
+                                    <td>العرض النقدي M2 (سنويا) (ديسمبر)</td>
+                                    <td>QAR</td>
+                                    <th scope="row">15:00</th>
+
+                                </tr>
+                                <tr>
+                                    <td>17.40%</td>
+                                    <td>-0.2%</td>
+                                    <td>13.70%</td>
+                                    <td>Otto</td>
+                                    <td>العرض النقدي M2 (سنويا) (ديسمبر)</td>
+                                    <td>QAR</td>
+                                    <th scope="row">15:00</th>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                
+                
+                
+                </div>
+
+            </div>
+        </div>
+        <br />
+        <br />
+        <div class="col-md-12" style=" background: #fff; padding: 16px; border-radius: 15px; margin: 1px; margin-top: 25px;">
+            <div class="row">
+                <div class="col-md-4" style="height: 150px;">
+                    <img src="~/imges/registration-online-membership-network-internet-business-technology-concept-104512007.jpg" style=" height: 100%; width: 100%; border-radius: 15px; " />
+
+                </div>
+                <div class="col-md-4" style="height: 150px;">
+                    <img src="~/imges/registration-online-membership-network-internet-business-technology-concept-104512007.jpg" style=" height: 100%; width: 100%; border-radius: 15px; " />
+                </div>
+                <div class="col-md-4" style="height: 150px;">
+                    <img src="~/imges/registration-online-membership-network-internet-business-technology-concept-104512007.jpg" style=" height: 100%; width: 100%; border-radius: 15px; " />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12" style=" padding: 0px; border-radius: 15px; margin: 1px; margin-top: 25px;">
+            <div class="row">
+                <div class="col-md-4 " style="text-align: center; background: #fff; border-radius: 15px; padding: 0px; padding-top: 15px; ">
+                    <p style="color: #000; font-weight: 500; width: 180px; float: right; font-size: 19px; padding-bottom: 15px; border-bottom: 2px solid #C30202; ">اشتراك في التوصيات</p>
+                    <div class="hr-plan"></div>
+
+
+                    <span class="col-md-12 feature-plans" style="float: left; font-weight: 500;">
+                        الحصول توصيات لمدة 12 شهر
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24.016" height="17.993" viewBox="0 0 24.016 17.993">
+                            <path id="Path_1885" data-name="Path 1885" d="M11.237,20.591,6.229,15.583a1.416,1.416,0,0,0-2,2l6,6a1.425,1.425,0,0,0,2.017,0L27.405,8.429a1.416,1.416,0,0,0-2-2Z" transform="translate(-3.807 -6.007)" fill="#ccc" />
+                        </svg>
+                    </span>
+                    <span class="col-md-12 feature-plans" style="float: left; font-weight: 500;">
+                        الحصول توصيات لمدة 12 شهر
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24.016" height="17.993" viewBox="0 0 24.016 17.993">
+                            <path id="Path_1885" data-name="Path 1885" d="M11.237,20.591,6.229,15.583a1.416,1.416,0,0,0-2,2l6,6a1.425,1.425,0,0,0,2.017,0L27.405,8.429a1.416,1.416,0,0,0-2-2Z" transform="translate(-3.807 -6.007)" fill="#ccc" />
+                        </svg>
+                    </span>
+                    <span class="col-md-12 feature-plans" style=" float: left; font-weight: 500;">
+                        الحصول توصيات لمدة 12 شهر
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24.016" height="17.993" viewBox="0 0 24.016 17.993">
+                            <path id="Path_1885" data-name="Path 1885" d="M11.237,20.591,6.229,15.583a1.416,1.416,0,0,0-2,2l6,6a1.425,1.425,0,0,0,2.017,0L27.405,8.429a1.416,1.416,0,0,0-2-2Z" transform="translate(-3.807 -6.007)" fill="#ccc" />
+                        </svg>
+                    </span>
+                    <span class="col-md-12 feature-plans" style="float: left; font-weight: 500;">
+                        الحصول توصيات لمدة 12 شهر
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24.016" height="17.993" viewBox="0 0 24.016 17.993">
+                            <path id="Path_1885" data-name="Path 1885" d="M11.237,20.591,6.229,15.583a1.416,1.416,0,0,0-2,2l6,6a1.425,1.425,0,0,0,2.017,0L27.405,8.429a1.416,1.416,0,0,0-2-2Z" transform="translate(-3.807 -6.007)" fill="#ccc" />
+                        </svg>
+                    </span>
+
+                    <div class="row" style=" padding-top: 15px;">
+                        <div class="col" style=" text-align: start; padding-left: 0px;">
+                            <button href="#" type="submit" class="sign-btn">
+                                اشترك الان
+                            </button>
+                        </div>
+                        <div class="col " style=" padding: 10px; padding-right: 20px;">
+                            <span class="plan-price"> $59.99 </span>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1088 398">
+                        <rect id="Rectangle_705" data-name="Rectangle 705" width="1088" height="398" rx="20" fill="rgba(0,0,0,0.73)" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-12" style=" padding: 0px; border-radius: 15px; margin: 1px; margin-top: 25px;">
+            <div class="row">
+                <div class="col-md-4 " style=" text-align: center; background: #fff; border-radius: 15px; padding: 0px; padding-top: 15px; margin: 0px;">
+                    <p style="color: #000; font-weight: 500; width: 80px; float: right; font-size: 19px; padding-bottom: 15px; border-bottom: 2px solid #C30202; ">   التحليل   </p>
+                    <div class="hr-plan"></div>
+                     
+                    <div class="ana-div">
+                        <div class="row" style=" padding: 0px; margin: 0px; width: 100%;">
+                            <div class="col-10">
+                                <p style="margin-bottom: 0px;">
+                                    هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة،
+                                    لقد تم توليد هذا النص من مولد النص العربى.
+                                </p>
+
+                            </div>
+                            <div class="col-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="70" height="65" viewBox="0 0 88 88" style="margin-left: -22px;">
+                                    <defs>
+                                        <pattern id="pattern" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" viewBox="0 0 225 225">
+                                            <image width="225" height="225" xlink:href="data:image/png;base64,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" />
+                                        </pattern>
+                                    </defs>
+                                    <rect id="NoPath_-_Copy_8_" data-name="NoPath - Copy (8)" width="88" height="88" rx="20" fill="url(#pattern)" />
+                                </svg>
+                            </div>
+                            <div class="col-12">
+                                <small> 2023/02/03 - 16:00:08 </small>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-8">
+                    <div class="" style=" text-align: center; background: #fff; border-radius: 15px; padding-top: 15px;">
+                        <p style="color: #000; font-weight: 500; width: 170px; float: right; font-size: 19px; padding-bottom: 15px; border-bottom: 2px solid #C30202; ">   الأسئلة الشائعة  </p>
+                        <div class="hr-plan"></div>
+
+                        <div class="accordion w-100" id="basicAccordion" style=" margin-top: 28px;">
+                            <div class="accordion-item" style=" direction: rtl;">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#basicAccordionCollapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        ? هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة
+                                    </button>
+                                </h2>
+                                <div id="basicAccordionCollapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                                     data-mdb-parent="#basicAccordion" style="">
+                                    <div class="accordion-body">
+                                        هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد
+                                        هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق.
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+
+                            <div class="accordion-item" style=" direction: rtl;">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#basicAccordionCollapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        ? هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة
+                                    </button>
+                                </h2>
+                                <div id="basicAccordionCollapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                                     data-mdb-parent="#basicAccordion" style="">
+                                    <div class="accordion-body">
+                                        هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد
+                                        هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق.
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+
+                            <div class="accordion-item" style=" direction: rtl;">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#basicAccordionCollapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        ? هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة
+                                    </button>
+                                </h2>
+                                <div id="basicAccordionCollapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                                     data-mdb-parent="#basicAccordion" style="">
+                                    <div class="accordion-body">
+                                        هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد
+                                        هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق.
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="accordion-item" style=" direction: rtl;">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#basicAccordionCollapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        ? هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة
+                                    </button>
+                                </h2>
+                                <div id="basicAccordionCollapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                                     data-mdb-parent="#basicAccordion" style="">
+                                    <div class="accordion-body">
+                                        هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد
+                                        هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+
+
+
+
+
+
+
+                </div>
+            </div>
+        </div>
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+    </div>
+</div>
+
+<script>
+    var myCollapsible = document.getElementById('myCollapsible')
+    myCollapsible.addEventListener('hidden.bs.collapse', function () {
+
+})
+</script>

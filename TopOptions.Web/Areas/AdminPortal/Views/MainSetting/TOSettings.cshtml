@@ -1,0 +1,55 @@
+﻿@model TopOptions.Models.DTOs.TopOptionSetting.TOSettingDto
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
+
+<!--begin::Card-->
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                @Model.Title
+                <span class="d-block text-muted pt-2 font-size-sm">
+                    تأكد من تعبئة كافة الحقول اللازمة
+                </span>
+            </h3>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="mb-7">
+            <form asp-action="HasilaSettings" method="post" class="ajaxForm">
+                <input type="hidden" asp-for="Type" />
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>@Model.TextDescriptionAr</label>
+                            <textarea asp-for="DescriptionAr" id="DescriptionAr"></textarea>
+                        </div>
+                    </div>
+                     
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary font-weight-bold mr-2">حفظ</button>
+                    <a href="/Product/Index" class="btn btn-light-primary font-weight-bold">إلغاء</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Card-->
+
+@section Scripts{
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script>
+        $('#DescriptionAr').summernote({
+            height: 200
+        });
+        $('#DescriptionEn').summernote({
+            height: 200
+        });
+    </script>
+
+}
+

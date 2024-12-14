@@ -1,0 +1,5 @@
+﻿@model decimal
+@using System.Globalization
+
+
+<h2>Latest Price: @Model.ToString("C", CultureInfo.CurrentCulture)</h2>

@@ -1,0 +1,522 @@
+﻿ 
+.main-container {
+    border-radius: 15px;
+    padding: 20px;
+    padding-top: 30px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+iframe, economic-calender {
+    width: 650px ;
+    height: 467px;
+}
+.carousel-caption {
+    right: 8%;
+    bottom: 2.25rem;
+    left: 15%;
+    text-align: right;
+}
+.economic-events {
+    background:#fff;
+}
+
+.register-now {
+    background-color: #C30202 !important;
+    color: #fff !important;
+    font-weight: 500 !important;
+    border: 0px;
+    padding: 10px 18px 10px 18px;
+    font-size: 19px;
+}
+
+.carousel-inner {
+    border-radius: 15px;
+}
+
+.hr-plan {
+    padding: 1px;
+    width: 100%;
+    height: 1px;
+    background-color: #CCCCCC;
+    margin-top: 43px;
+}
+
+.sign-btn {
+    background-color: #C30202 !important;
+    color: #fff !important;
+    font-weight: 500;
+    padding: 13px 15px 13px;
+    margin-left: 50px;
+    border: 0px solid;
+    border-radius: 8px;
+}
+
+.feature-plans {
+    padding: 5px;
+}
+
+.feature-plans {
+    padding: 0px 10px 4px 0px;
+}
+
+.plan-price {
+    font-weight: 500;
+    font-size: 22px;
+    padding-right: 0px;
+    color: #C30202;
+}
+
+.accordion-button::after {
+    margin-right: 31%;
+}
+
+.accordion-item:first-of-type .accordion-button {
+    background-color: #fff;
+    color: #000;
+    font-weight: 500;
+}
+
+.accordion-button:focus {
+    outline: none !important;
+}
+
+
+.accordion {
+    border: 0px !important;
+}
+
+.accordion {
+    --bs-accordion-color: var(--bs-body-color);
+    --bs-accordion-bg: var(--bs-body-bg);
+    --bs-accordion-transition: color 0.15s ease-in-out,background-color 0.15s ease-in-out,border-color 0.15s ease-in-out,box-shadow 0.15s ease-in-out,border-radius 0.15s ease;
+    --bs-accordion-border-color: none;
+    --bs-accordion-border-width: none;
+    --bs-accordion-border-radius: var(--bs-border-radius);
+    --bs-accordion-inner-border-radius: calc(var(--bs-border-radius) - (var(--bs-border-width)));
+    --bs-accordion-btn-padding-x: 1.25rem;
+    --bs-accordion-btn-padding-y: 1rem;
+    --bs-accordion-btn-color: var(--bs-body-color);
+    --bs-accordion-btn-bg: var(--bs-accordion-bg);
+    --bs-accordion-btn-icon: url(data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e);
+    --bs-accordion-btn-icon-width: 1.25rem;
+    --bs-accordion-btn-icon-transform: rotate(-180deg);
+    --bs-accordion-btn-icon-transition: transform 0.2s ease-in-out;
+    --bs-accordion-btn-active-icon: url(data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230a58ca'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e);
+    --bs-accordion-btn-focus-border-color: #86b7fe;
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    --bs-accordion-body-padding-x: 1.25rem;
+    --bs-accordion-body-padding-y: 1rem;
+    --bs-accordion-active-color: var(--bs-primary-text);
+    --bs-accordion-active-bg: var(--bs-primary-bg-subtle);
+}
+.slider-col {
+    background-color: #fff;
+    padding: 17px;
+    border-radius: 15px;
+}
+tbody, td, tfoot, th, thead, tr {
+    border-color: inherit;
+    border-style: solid;
+    border-width: 0;
+    text-align: right;
+    border: 0px !important;
+}
+
+.Plan-title {
+    color: #000;
+    font-weight: 500;
+    width: 219px;
+    float: right;
+    font-size: 19px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #C30202;
+}
+#plan_section {
+    text-align: right;
+    background: #fff;
+    border-radius: 15px;
+    padding-top: 15px;
+}
+
+
+.h-ul-ec {
+    background-color: #fff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    padding: 10px;
+}
+.span-no {
+    color: #C30202;
+}
+
+.product-class {
+    background: #fff;
+    border-radius: 20px;
+    margin: -5px;
+    height: 180px !important;
+}
+.product-type {
+    background-color: #C30202;
+    padding: 10px;
+    color: #fff;
+    border-bottom-left-radius: 20px;
+    border-top-right-radius: 20px;
+    font-size: 15px;
+    margin-right: -12px;
+}
+.timer {
+    padding-bottom: 10px;
+}
+.product_category, .timer {
+    color: #8E8E8E;
+    padding-top: 5px;
+    padding-right: 15px;
+}
+.product-content{
+    color:#000;
+    text-align:right
+}
+.section-tilte-col {
+    text-align: center;
+    background: #fff;
+    border-radius: 15px;
+    padding: 0px;
+    padding-top: 15px;
+    margin: 0px;
+}
+
+.section-tilte-a {
+    color: #000;
+    font-weight: 500;
+    width: 80px;
+    float: right;
+    font-size: 19px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #C30202;
+}
+
+.div-margin {
+    margin-top: 20px !important;
+}
+
+.dropdown-item {
+    color:#000;
+    background:#fff;
+}
+    .dropdown-item:hover {
+        color: #000;
+        background: #fff;
+    }
+    .dropdown-item.active {
+        color: #000;
+        background: #fff;
+    }
+
+ .accordion-body { 
+    text-align: right !important;
+}
+.accordion-button:not(.collapsed) {
+    color: #000;
+    background-color: var(--bs-accordion-active-bg);
+    box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0 var(--bs-accordion-border-color);
+}
+
+
+.CourseImg_section {
+    width: 746px;
+    height: 280px;
+}
+
+/*500%*/
+@media(min-width:0px) and (max-width:299px) {
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    iframe, economic-calender {
+        WIDTH: 203PX !important;
+        display: none !important;
+    }
+    .nav-item-ssnav {
+        
+        padding: 4px;
+        font-size: 10px;
+
+    }
+    .mb-hiddent {
+        display: none;
+    }
+    .economic-events {
+        background: #fff;
+        margin-left: 0px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+    #plan_section-cp12 {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+    #Course_section {
+        margin-top: 20px;
+    }
+    .between-divs {
+        margin-bottom: 15px;
+    }
+    .ana-div {
+        height: 300px  ;
+    }
+    .social-nav-navbar {
+        display: none !important;
+    }
+    #sec-nav-id {
+        text-align: end !important;
+        display: inline-flex !important;
+        flex-direction: row !important;
+    }
+  
+} 
+/*400%*/
+@media(min-width:300px) and (max-width:445px) {
+    .nav-item-ssnav {
+        padding: 6px;
+        font-size: 12px;
+    }  .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    iframe, economic-calender {
+        width: 270px !important;
+        display: none !important;
+    }
+    .sign-btn {
+        background-color: #C30202 !important;
+        color: #fff !important;
+        font-weight: 500;
+        padding: 7px 3px 7px !important;
+        margin-left: 50px;
+        border-radius: 8px;
+    }
+    #sec-nav-id {
+        text-align: end !important;
+        display: inline-flex !important;
+        flex-direction: row !important;
+    }
+    .social-nav-navbar {
+        display: none !important;
+    }
+    .mb-hiddent {
+        display: none;
+    }
+    .economic-events {
+        background: #fff;
+        margin-left: 0px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+    #plan_section-cp12 {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+    .ana-div {
+        height: 300px;
+    }
+    #Course_section {
+        margin-top: 20px;
+    }
+    .between-divs {
+        margin-bottom: 15px;
+    }
+}
+/*300%*/
+@media(min-width:446px) and (max-width:545px) {
+    .nav-item-ssnav {
+        padding: 6px;
+        font-size: 12px;
+    } .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    iframe, economic-calender {
+        width: 383px !important;
+        display: none !important;
+    }
+    #sec-nav-id {
+        text-align: end !important;
+        display: inline-flex !important;
+        flex-direction: row !important;
+    }
+    .social-nav-navbar {
+        display: none !important;
+    }
+    .mb-hiddent {
+        display: none;
+    }
+    .ana-div {
+        height: 300px;
+    }
+    .economic-events {
+        background: #fff;
+        margin-left: 0px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+    #plan_section-cp12 {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+    #Course_section {
+        margin-top: 20px;
+    }
+    .between-divs {
+        margin-bottom: 15px;
+    }
+} 
+/*250%*/
+@media(min-width:546px) and (max-width:699px) {
+    .nav-item-ssnav {
+        padding: 8px;
+        font-size: 12px;
+    }.img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    iframe, economic-calender {
+        width: 437PX !important;
+        display: none !important;
+    }
+    #sec-nav-id {
+        text-align: end !important;
+        display: inline-flex !important;
+        flex-direction: row !important;
+    }
+    .social-nav-navbar {
+        display: none !important;
+    }
+    .ana-div {
+        height: 300px;
+    }
+    .mb-hiddent {
+        display: none;
+    }
+    #plan_section-cp12 {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+    #Course_section {
+        margin-top: 20px;
+    }
+    .between-divs {
+        margin-bottom: 15px;
+    }
+}
+/*200%*/
+@media(min-width:650px) and (max-width:768px) {
+    .nav-item-ssnav {
+        padding: 10px;
+        font-size: 13px;
+    }.img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    iframe, economic-calender {
+        width: 523PX !important;
+        display: none !important;
+    }
+    .social-nav-navbar {
+        display: none !important;
+    }
+    #sec-nav-id {
+        text-align: end !important;
+        display: inline-flex !important;
+        flex-direction: row !important;
+    }
+    #ssn-tab{
+        display:none
+    }
+    .ana-div {
+        height: 300px;
+    }
+    .economic-events {
+        margin-left: 0px;
+        margin-top: 10px;
+        background-color: #fff;
+        padding: 0px;
+        padding-bottom: 15px;
+        border-radius: 15px;
+    }
+    #Course_section {
+       
+        margin-top: 20px; 
+    }
+    .mb-hiddent {
+        display: none;
+    }
+    #plan_section-cp12 {
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+    .between-divs {
+        margin-bottom: 15px;
+    }
+    .sign-btn {
+        background-color: #C30202 !important;
+        color: #fff !important;
+        font-weight: 500;
+        padding: 10px 4px 10px !important;
+        margin-left: 20px;
+    }
+}
+/*175%*/
+@media(min-width:768px) and (max-width:790px) {
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    iframe, economic-calender {
+        width: 410PX !important;
+        display: none !important;
+    }
+    .sign-btn {
+        background-color: #C30202 !important;
+        color: #fff !important;
+        font-weight: 500;
+        padding: 10px 4px 10px !important;
+        margin-left: 20px;
+    }
+    .product-content {
+        font-size: 12px !important;
+    }
+} 
+/*150%*/
+@media(min-width:791px) and (max-width:999px) {
+    .main-container {
+        border-radius: 15px;
+        padding-top: 30px;
+        margin-top: 30px;
+    }
+    .CourseImg_section {
+        width: 465px !important;
+        height: 350px !important;
+    }
+    .economic-events {
+        display: none;
+    }
+    .product-content { 
+        font-size: 12px !important;
+    }
+    .img-ads {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    iframe, economic-calender {
+        width: 523PX !important;
+        display: none !important;
+    }
+}
+
+
+/*.CourseImg_section {
+    width: 625px;
+    height: 256px;
+}*/

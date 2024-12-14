@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="177.909" height="40.646" viewBox="0 0 177.909 40.646">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#1e8946" />
+      <stop offset="1" stop-color="#1d6049" />
+    </linearGradient>
+  </defs>
+  <g id="Group_1515" data-name="Group 1515" transform="translate(-1583.818 -65.354)">
+    <path id="Union_50" data-name="Union 50" d="M11.052,40.646V6.2a6.2,6.2,0,0,1,6.2-6.2h10.93V6.2H18.449a1.2,1.2,0,0,0-1.2,1.2V40.646ZM0,6.2V0H12.86A6.189,6.189,0,0,0,9.778,5.359V6.2Z" transform="translate(1583.818 65.354)" fill="#208143" />
+    <path id="Union_51" data-name="Union 51" d="M17.608,31.731v-6.2h1.619a1.391,1.391,0,0,0,1.391-1.391V7.592A1.391,1.391,0,0,0,19.227,6.2H17.608V0h3.011a6.2,6.2,0,0,1,6.2,6.2V25.53a6.2,6.2,0,0,1-6.2,6.2Zm-11.408,0A6.2,6.2,0,0,1,0,25.53V6.2A6.2,6.2,0,0,1,6.2,0H9.211V6.2H7.591A1.391,1.391,0,0,0,6.2,7.592V24.139A1.391,1.391,0,0,0,7.591,25.53H9.211v6.2Z" transform="translate(1584.561 74)" fill="#c30202" />
+  </g>
+  <g id="Group_1517" data-name="Group 1517" transform="translate(-364.7 -1438.4)">
+    <text id="op_ptions" data-name="op   ptions" transform="translate(414.609 1471.223)" font-size="27" font-family="SegoeUI, Segoe UI">
+      <tspan x="0" y="0" xml:space="preserve">op   ptions</tspan>
+    </text>
+    <path id="Union_16" data-name="Union 16" d="M7.822,23.439v-4.58h1.2a1.027,1.027,0,0,0,1.028-1.028V5.608A1.027,1.027,0,0,0,9.018,4.58h-1.2V0h2.224a4.58,4.58,0,0,1,4.58,4.58V18.859a4.58,4.58,0,0,1-4.58,4.58Zm-3.242,0A4.58,4.58,0,0,1,0,18.859V4.58A4.58,4.58,0,0,1,4.58,0H6.8V4.58h-1.2A1.028,1.028,0,0,0,4.58,5.608V17.831a1.028,1.028,0,0,0,1.028,1.028H6.8v4.58Z" transform="translate(458.443 1449.956)" fill="#c30202" />
+    <path id="Union_15" data-name="Union 15" d="M6.362,23.439V3.576A3.572,3.572,0,0,1,9.931,0h6.291V3.576h-5.6a.689.689,0,0,0-.689.69V23.439ZM0,3.574V0H7.4a3.571,3.571,0,0,0-1.775,3.09v.484Z" transform="translate(399 1449.956)" fill="url(#linear-gradient)" />
+  </g>
+</svg>

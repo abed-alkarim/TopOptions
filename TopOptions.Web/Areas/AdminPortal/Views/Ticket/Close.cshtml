@@ -1,0 +1,54 @@
+﻿@model TopOptions.Models.DTOs.Ticket.UpdateTicketDto
+@{ ViewData["Title"] = "إغلاق التذكرة    ";
+    Layout = null;}
+<style>
+    .content {
+        background-color: #fff;
+    }
+</style>
+
+
+<form asp-action="CloseTicket" asp-controller="Ticket" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="Subject" />
+    <input type="hidden" asp-for="Importance" />
+    <input type="hidden" asp-for="TicketId" /> 
+   
+     
+    <div class="row">
+        <div class="col-12" style="text-align:right">
+            هل أنت متأكد من إلاغلاق هذه التذكرة ؟
+        </div>
+    </div>
+
+
+     
+
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">  تأكيد إغلاق التذكرة   </button>
+        <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold">  إلغاء</button>
+    </div>
+</form>
+
+
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+
+<script>
+    $('#Content').summernote({
+        height: 200
+    });
+
+</script>
+<script>
+    PageLoadActions();
+</script>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+@section scripts{
+
+ 
+}

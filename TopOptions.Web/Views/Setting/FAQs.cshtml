@@ -1,0 +1,139 @@
+﻿@model TopOptions.Models.ViewModel.ClientPortal.HomePageVM
+@{
+    ViewData["Title"] = " سياسة الخصوصية   ";
+}
+<style>
+    .product-class {
+        background: #fff;
+        border-radius: 20px;
+        margin: -5px;
+        height: 157px !important;
+    }
+
+    .product-content {
+        color: #000;
+        text-align: left !important;
+    }
+
+    .product-content {
+        font-weight: 500 !important;
+    }
+
+    .accordion-button::after {
+        margin-right: 77% !important;
+    }
+
+    #headerRow {
+        display: none;
+    }
+
+    .product-content {
+        direction: rtl !important;
+    }
+
+    #content {
+        direction: rtl !important;
+    }
+
+    #headerRow {
+        display: none !important;
+    }
+
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.2s ease-out;
+    }
+
+    .faq-question.active + .faq-answer {
+        max-height: 500px; /* Change this value to control the maximum height of the answer section */
+    }
+
+    .faq-section {
+        text-align: right;
+        padding-right: 10px;
+    }
+
+    .faq-question {
+        position: relative;
+        cursor: pointer;
+    }
+
+        .faq-question::after {
+            content: "\2193"; /* Unicode arrow character */
+            color: #C30202;
+            font-size: 18px;
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease; /* add transition for smooth animation */
+        }
+
+        .faq-question.collapsed::after {
+            transform: rotate(-90deg) translateY(-50%); /* rotate arrow when collapsed */
+        }
+</style>
+
+
+<link href="~/ClientFiles/css/AboutStyleSheet.css" rel="stylesheet" />
+
+<div class="container about-container">
+    <div class="row " style=" height: 800px; ">
+        <div class="col-md-12">
+            <div class="" style="height: 500px; background: #fff; border-radius: 15px; padding-top: 15px; direction: rtl; padding: 30px; ">
+                <p style="color: #000; font-weight: 500; width: 170px; float: right; font-size: 19px; padding-bottom: 15px; border-bottom: 2px solid #C30202; ">   الأسئلة الشائعة  </p>
+                <div class="hr-plan"></div>
+                <div class="accordion w-100" id="basicAccordion" style=" margin-top: 28px;">
+
+                    @if (Model.FAQList != null)
+                    {
+                        <div class="faq-section" style="direction:rtl;">
+                            @foreach (var item in Model.FAQList)
+                            {
+                                <div class="faq-item">
+                                    <h5 class="faq-question">@item.Name</h5>
+                                    <div class="faq-answer">
+                                        <p>@item.Answer</p>
+                                    </div>
+                                </div>
+                                <hr />
+                            }
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts{
+    <script>
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                question.classList.toggle('active');
+                const answer = question.nextElementSibling;
+                if (answer.style.maxHeight) {
+                    answer.style.maxHeight = null;
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+    </script>
+    <script>
+        const questions = document.querySelectorAll('.faq-question');
+        questions.forEach(question => {
+            const answer = question.nextElementSibling;
+            question.addEventListener('click', () => {
+                answer.classList.toggle('collapsed');
+                question.classList.toggle('collapsed');
+            });
+        });
+    </script>
+}

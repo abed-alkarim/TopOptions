@@ -1,0 +1,116 @@
+﻿@model TopOptions.Models.DTOs.User.UpgradeCourseDto
+@{ ViewData["Title"] = "إضافة المستخدم إلى  خطة الكورس   "; }
+
+
+
+<form asp-action="UpgradeCoursePlanUser" method="post" id="submit-form" enctype="multipart/form-data">
+    <input asp-for="Id" type="hidden" />
+    <div class="row">
+        <br />
+
+        <br />
+        <br />
+
+        <h4> خطة الكورس التعليمي </h4>
+
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>  الرجاء إختيار الخطة  </label>
+                <select required asp-for="CoursePlanId" id="CoursePlanIdSelect" class="form-control form-control-solid">
+                    <option value="" selected> -- إختيار الخطة   -- </option>
+                </select>
+                <span asp-validation-for="CoursePlanId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>  تحديد المدة للمستخدم        </label>
+                <input required asp-for="CourseDuration" id="CoursePlanDurationSelect" class="form-control form-control-solid" />
+                <span asp-validation-for="CourseDuration" class="text-danger"></span>
+            </div>
+        </div>
+
+
+
+
+
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">  حفظ</button>
+        <a class="btn btn-light-primary font-weight-bold" asp-action="Index">  إلغاء</a>
+    </div>
+</form>
+
+
+
+@section scripts{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+
+    <script>$.ajax({
+            url: '/AdminPortal/ProductPlan/List',
+            dataType: "json",
+            success: function (Data) {
+                $(Data).each(function (index, value) {
+                    $("#ProductPlanSelect").append($("<option></option>").val(value.id).html(value.name));
+                })
+            }
+        });
+        $.ajax({
+            url: '/AdminPortal/CoursePlan/List',
+            dataType: "json",
+            success: function (Data) {
+                $(Data).each(function (index, value) {
+                    $("#CoursePlanIdSelect").append($("<option></option>").val(value.id).html(value.name));
+                })
+            }
+        });</script>
+    <script>$(document).ready(function () {
+            // Listen to the change event of the ProductPlanId select input
+            $('#ProductPlanSelect').on('change', function () {
+                // If an option is selected, set the CoursePlanId input as required
+                $('#CoursePlanIdSelect').prop('required', true);
+            });
+
+            // Listen to the change event of the CoursePlanId select input
+            $('#CoursePlanIdSelect').on('change', function () {
+                // If an option is selected, set the ProductPlanId input as required
+                $('#ProductPlanSelect').prop('required', true);
+            });
+        });</script>
+    <script>// Get the form element
+        const form = document.getElementById("submit-form");
+
+        // Get the input elements
+        const productPlanIdInput = document.getElementById("CoursePlanIdSelect");
+        const durationInput = document.getElementById("CourseDuration");
+
+        // Add an event listener to the form's submit event
+        form.addEventListener("submit", function (event) {
+            // Check if the "ProductPlanId" input field has a value
+            if (productPlanIdInput.value.trim() === "") {
+                // If the value is empty, prevent the form from submitting and display an error message
+                event.preventDefault();
+                productPlanIdInput.setCustomValidity("الرجاء إختيار الخطة المناسبة ");
+            } else {
+                // If the value is not empty, clear any existing error message
+                productPlanIdInput.setCustomValidity("");
+            }
+
+            // Check if the "Duration" input field has a valid value
+            if (durationInput.value.trim() === "" || durationInput.value < 0) {
+                // If the value is invalid, prevent the form from submitting and display an error message
+                event.preventDefault();
+                durationInput.setCustomValidity("المدة يجب أن تكون أكبر من صفر");
+            } else {
+                // If the value is valid, clear any existing error message
+                durationInput.setCustomValidity("");
+            }
+        });</script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+
+

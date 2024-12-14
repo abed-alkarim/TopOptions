@@ -1,0 +1,25 @@
+﻿
+
+<button id="get-video-list">Get Video List</button>
+
+
+
+
+@section script{
+<script>
+    $(document).ready(function () {
+        $("#get-video-list").click(function () {
+            $.ajax({
+                url: "/Courses/GetVideoList",
+                type: "GET",
+                success: function (data) {
+                    console.log(data); // Do something with the video IDs
+                },
+                error: function () {
+                    console.log("Error getting video list.");
+                }
+            });
+        });
+    });
+</script>
+}

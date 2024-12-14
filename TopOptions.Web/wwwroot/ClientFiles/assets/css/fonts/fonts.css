@@ -1,0 +1,27 @@
+@font-face {
+    font-family: 'STC-Bold';
+    src: url('STC-Bold.eot');
+    src: url('STC-Bold.eot?#iefix') format('embedded-opentype'),
+        url('STC-Bold.woff2') format('woff2'),
+        url('STC-Bold.woff') format('woff'),
+        url('STC-Bold.ttf') format('truetype'),
+        url('STC-Bold.svg#STC-Bold') format('svg');
+   
+}
+
+@font-face {
+    font-family: 'STC Regular';
+    src: url('STC-Regular.eot');
+    src: url('STC-Regular.eot?#iefix') format('embedded-opentype'),
+         url('STC-Regular.woff2') format('woff2'),
+         url('STC-Regular.woff') format('woff'),
+         url('STC-Regular.ttf')  format('truetype'),
+         url('STC-Regular.svg#STC Regular') format('svg');
+   
+    
+}
+
+
+
+
+

@@ -1,0 +1,69 @@
+﻿@model TopOptions.Models.DTOs.Contact.ContactDto
+
+@{
+    ViewData["Title"] = "تواصل معنا   ";
+}
+<link href="~/ClientFiles/css/ContactStyleSheet.css" rel="stylesheet" />
+ 
+
+<div class="container  ">
+    <div class="row "> 
+        <div class="col"></div>
+        <div class="col-md-9 Contact-container">
+            <div class="col-md-12" style=" text-align: right;">
+                <form asp-action="Contact" asp-controller="Setting" class="contact-us-form"  >
+
+                    <div class="row">
+
+                        <div class="col-12">
+
+                            <p style="color: #000; font-weight: 500; width: 100px; float: right; font-size: 19px; padding-bottom: 15px; border-bottom: 2px solid #C30202; ">   تواصل معنا  </p>
+                            <div class="hr-plan"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label> *الاسم  </label>
+                            <input id="input" class="form-control" required asp-for="Name" type="text" placeholder="   اكتب اسمك   " />
+
+                        </div>
+                        <div class="col-md-4">
+
+                            <label> *البريد الالكتروني </label>
+                            <input id="input" class="form-control" required asp-for="Email" type="email" placeholder="   ادخل بريدك الالكتروني   " />
+
+
+                        </div>
+                        <div class="col-md-4">
+                            <label>     رقم الجوال   </label>
+                            <input id="input" class="form-control" asp-for="PhoneNo" type="text" placeholder="ادخل رقم جوالك   " />
+                        </div>
+
+                        <div class="col-12">
+                            <label> عنوان الرسالة  </label>
+                            <input id="input" class="form-control" required type="text" asp-for="Title" placeholder="  اكتب عنوان الرسالة" />
+                        </div>
+
+                        <div class="col-12">
+                            <label>  التفاصيل    </label>
+                            <textarea id="input" class="form-control" required asp-for="MessageText" type="text" placeholder="  تفاصيل الرسالة      " rows="5"></textarea>
+                        </div>
+
+                        <div class="col-12 " style="text-align:left">
+                            <button type="submit" class="btn btn-default submitform-btn">
+                                إرسال
+                            </button>
+
+                        </div>
+
+
+
+                    </div>
+                </form>
+            </div>  
+        </div>
+        <div class="col"></div>
+
+
+    </div>
+</div>
+ 

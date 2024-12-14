@@ -1,0 +1,58 @@
+﻿@model TopOptions.Models.DTOs.User.UpdateUserDto
+@{
+  
+    Layout = null;
+}
+
+
+<form asp-action="Edit" method="post" class="ajaxForm" tname="#kt_datatable" enctype="multipart/form-data">
+    <input asp-for="Id" type="hidden" />
+    <div class="row">
+        <input asp-for="FullName" type="hidden" placeholder="الاسم كامل" class="form-control form-control-solid" />
+
+
+
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label>  الإيميل</label>
+                <input asp-for="Email" placeholder="الإيميل" class="form-control form-control-solid" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+        </div>
+     
+        
+
+
+
+
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">  حفظ</button>
+        <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold">  إلغاء</button>
+    </div>
+</form>
+
+<script>
+    PageLoadActions();
+</script>
+<script>
+    $.ajax({
+        url: '/role/List',
+        dataType: "json",
+        success: function (Data) {
+            $(Data).each(function (index, value) {
+                if (@Model.RolesId == value.id)
+                    $("#RoleSelect").append($("<option selected></option>").val(value.id).html(value.name));
+                    else
+                    $("#RoleSelect").append($("<option></option>").val(value.id).html(value.name));
+
+                $("#RoleSelect").selectpicker('refresh');
+            })
+        }
+    });
+</script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+

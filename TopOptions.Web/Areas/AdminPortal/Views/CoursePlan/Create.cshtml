@@ -1,0 +1,68 @@
+﻿@model TopOptions.Models.DTOs.Plan.CreateCoursePlanDto
+@{ ViewData["Title"] = "إنشاء جديد "; }
+
+
+<style>
+    .project-input {
+        margin: 25px;
+    }
+</style>
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                إنشاء خطة جديدة
+                <span class="d-block text-muted pt-2 font-size-sm"> الرجاء تعبئة كافة الحقول  </span>
+            </h3>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="mb-7">
+            <form asp-action="Create" asp-controller="CoursePlan" method="post">
+
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>اسم الخطة </label>
+                            <input required  asp-for="Name" placeholder="" class="form-control form-control-solid" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>سعر الخطة  </label>
+                            <input required asp-for="Price"   class="form-control form-control-solid" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                    </div>
+                     
+                </div>
+ 
+
+
+
+
+
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary font-weight-bold mr-2"> حفظ</button>
+                    <a class="btn btn-light-primary font-weight-bold" asp-action="Index">  إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts{
+     
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+
+
+

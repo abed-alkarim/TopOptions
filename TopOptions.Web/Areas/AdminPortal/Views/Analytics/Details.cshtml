@@ -1,0 +1,120 @@
+﻿@model TopOptions.Models.ViewModel.Analytics.AnalyticsVm
+@{Layout = null;}
+<style>
+    .content {
+        background-color: #fff;
+    }
+</style>
+
+<div class="rowtext-right">
+    @if (@Model.ImgUrl != null)
+    {
+<div class="col-md-12">
+    <div class="form-group">
+        <label> الصورة  </label>
+        <img src="@Model.ImgUrl" class="form-control form-control-solid" style="width: 120px; height: 120px;" />
+
+        <hr />
+
+        <label> محتوى الصورة  </label>
+        <p> @Model.ImgUrlContent </p>
+    </div>
+</div>}
+    @if (@Model.ImgUrl2 != null)
+    {
+<div class="col-md-12">
+    <div class="form-group">
+        <label> الصورة  </label>
+        <img src="@Model.ImgUrl2" class="form-control form-control-solid" style="width: 120px; height: 120px;" />
+
+        <hr />
+
+        <label> محتوى الصورة  </label>
+        <p> @Model.ImgUrl2Content </p>
+    </div>
+</div>}
+    @if (@Model.ImgUrl3 != null)
+    {
+<div class="col-md-12">
+    <div class="form-group">
+        <label> الصورة  </label>
+        <img src="@Model.ImgUrl3" class="form-control form-control-solid" style="width: 120px; height: 120px;" />
+
+        <hr />
+
+        <label> محتوى الصورة  </label>
+        <p> @Model.ImgUrl3Content </p>
+    </div>
+</div>}
+    <hr />
+    <div class="col-12">
+        <label>  الموضوع   </label>
+        <p> @Model.Subject </p>
+    </div>
+    <div class="col-12">
+        <div class="form-group">
+            <label>  نوع التحليل    </label>
+            <p> @Model.Type </p>
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="form-group">
+            <label>  المحتوى </label>
+            <p> @Model.Content   </p>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-12">
+    <h3>  الإجراءات </h3>
+    <ul class="list-unstyled" id="ul-actions">
+    </ul>
+</div>
+
+
+
+<script src="~/ClientFiles/assets/js/jquery-3.5.1.min.js"></script>
+<script>
+    var res = '';
+    res = res + GetActive(Model.Id, "AdminPortal/Analytics", Model.IsActive);
+    res = res + '<li> <a href ="/AdminPortal/Analytics/Edit/' + data.id + '" tname="#kt_datatable" class="Confirm btn btn-sm btn-clean btn-icon"  >\
+        Edit\
+        </a>'
+
+    res = res + '<li> <a href ="/AdminPortal/Analytics/Delete/' + data.id + '" tname="#kt_datatable" class="Confirm btn btn-sm btn-clean btn-icon"  >\
+        Delete\
+        </a>'
+
+    $('#ul-actions').html(res);
+</script>
+
+
+@section scripts{
+    <script src="~/ClientFiles/assets/js/jquery-3.5.1.min.js"></script>
+    <script>
+        var res = '';
+        res = res + GetActive(Model.Id, "AdminPortal/Analytics", Model.IsActive);
+        res = res + '<li> <a href ="/AdminPortal/Analytics/Edit/' + data.id + '" tname="#kt_datatable" class="Confirm btn btn-sm btn-clean btn-icon"  >\
+            Edit\
+            </a>'
+
+        res = res + '<li> <a href ="/AdminPortal/Analytics/Delete/' + data.id + '" tname="#kt_datatable" class="Confirm btn btn-sm btn-clean btn-icon"  >\
+            Delete\
+            </a>'
+
+        $('#ul-actions').html(res);
+    </script>
+}
+
+
+
+
+
+
+
+
+@*<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>*@
+

@@ -1,0 +1,201 @@
+﻿@model TopOptions.Models.DTOs.Role.CreateRoleDto
+@{ ViewData["Title"] = " الأدوار الوظيفية "; }
+
+
+
+<div class="card card-custom">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h3 class="card-label">
+                <span class="d-block text-muted pt-2 font-size-sm"></span>
+            </h3>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="mb-7">
+            <form asp-action="Create" onsubmit="permestion()" method="post" class="ajaxForm" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Permissions" value="0" id="Permissionunput" />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label> Arabic Role Name </label>
+                            <input asp-for="NameAr" placeholder="" class="form-control form-control-solid" />
+                            <span asp-validation-for="NameAr" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label> English Role  Name  </label>
+                            <input asp-for="NameEn" placeholder="" class="form-control form-control-solid" />
+                            <span asp-validation-for="NameEn" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="Permissions" class="row">
+
+                </div>
+
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary font-weight-bold mr-2">حفظ</button>
+                    <a href="/AdminPortal/Role/Index" class="btn btn-light-primary font-weight-bold">إلغاء</a>
+                </div>
+            </form>
+            <hr />
+            <div class="form-group">
+                <button onclick="checkAll()" class="btn btn-primary"> إختيار الكل  </button>
+                <button onclick="removeAll()" class="btn btn-danger"> إزالة الكل  </button>
+            </div>
+            <hr /> 
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+        $.ajax({
+            url: '/AdminPortal/Role/GetPermissions',
+            success: function (result) {
+                var res = "";
+                $.each(result, function (i, v) {
+                    res = res + '<div class="col-md-4"> '
+                        + '<div class="form-group row" >'
+                        + '<div class="col-form-label" >'
+                        + '<div class="checkbox-inline">'
+                        + '<label class="checkbox checkbox-success">'
+                        + '<input value="' + v.key + '" type="checkbox" />'
+                        + '<span></span>' + v.name + '</label ><hr style="width:80%;text-align:left;margin-left:0">';
+
+                    $.each(v.permissions, function (j, n) {
+                        res = res + '<div class="col-md-12"><label class="checkbox checkbox-success"><input value="' + n.key + '" type="checkbox" /><span></span> ' + n.name + '</label></div>';
+                    })
+
+                    res = res + '</div></div ></div ></div > ';
+                })
+                $("#Permissions").html(res);
+            }
+        });
+        function permestion() {
+            var myCheckboxes = "";
+            $("input:checked").each(function () {
+                myCheckboxes = myCheckboxes + $(this).val() + ","
+            });
+            console.log(myCheckboxes);
+            $("#Permissionunput").val(myCheckboxes);
+        }
+        function checkAll() {
+            $('input[type="checkbox"]').prop('checked', true);
+        }
+
+        function removeAll() {
+            $('input[type="checkbox"]:checked').prop('checked', false);
+        }
+
+
+    </script>
+    <script>
+        $(document).ready(function () {
+            // Check all button click event
+            $(".check-all-btn").click(function () {
+                $("#RoleSelect option").prop("selected", true);
+            });
+
+            // Clear all button click event
+            $(".clear-all-btn").click(function () {
+                $("#RoleSelect option").prop("selected", false);
+            });
+        });
+    </script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+}
+
+
+
+
+
+
+
+
+@*@model TopOptions.Models.DTOs.Role.CreateRoleDto
+
+
+
+
+
+    <div class="card card-custom">
+        <div class="card-header flex-wrap border-0 pt-6 pb-0">
+            <div class="card-title">
+                <h3 class="card-label">
+                       RoleTitle
+                    <span class="d-block text-muted pt-2 font-size-sm">   FillAllData</span>
+                </h3>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="mb-7">
+                <form asp-action="Create"  method="post" class="ajaxForm"  enctype="multipart/form-data">
+
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>   NameAr</label>
+                                <input asp-for="NameEn" placeholder="" class="form-control form-control-solid" />
+                                <span asp-validation-for="NameEn" class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary font-weight-bold mr-2">   إرسال</button>
+                        <a href="/Role/Index" class="btn btn-light-primary font-weight-bold">   إلغاء</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @section Scripts{
+        <script>
+            $.ajax({
+                url: '/Role/GetPermissions',
+                success: function (result) {
+                    var res = "";
+                    $.each(result, function (i, v) {
+                        res = res + '<div class="col-md-2"> '
+                            + '<div class="form-group row" >'
+                            + '<div class="col-form-label" >'
+                            + '<div class="checkbox-inline">'
+                            + '<label class="checkbox checkbox-success">'
+                            + '<input value="'+ v.key +'" type="checkbox" />'
+                            + '<span></span>' + v.name + '</label ><hr style="width:80%;text-align:left;margin-left:0">';
+
+                        $.each(v.permissions, function (j, n) {
+                            res = res + '<div class="col-md-12"><label class="checkbox checkbox-success"><input value="'+ n.key +'" type="checkbox" /><span></span> ' + n.name + '</label></div>';
+                        })
+
+                        res = res + '</div></div ></div ></div > ';
+                    })
+                    $("#Permissions").html(res);
+                }
+            });
+            function permestion() {
+                var myCheckboxes = "";
+                $("input:checked").each(function () {
+                    myCheckboxes = myCheckboxes + $(this).val() + ","
+                });
+                console.log(myCheckboxes);
+                $("#Permissionunput").val(myCheckboxes);
+            }
+
+        </script>
+
+        <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    }*@

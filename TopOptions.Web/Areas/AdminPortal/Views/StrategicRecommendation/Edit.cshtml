@@ -1,0 +1,224 @@
+﻿@model TopOptions.Models.DTOs.NewRecommendationsDto.UpdateCRecommendationsDto
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<style>
+    .content {
+        background-color: #fff;
+        text-align: center !important;
+    }
+
+    .form-group {
+        margin-bottom: 1.75rem;
+        text-align: left;
+    }
+</style>
+<style>
+    .content {
+        background-color: #fff;
+        text-align: center !important;
+    }
+
+
+    .form-group label {
+        font-size: 1rem;
+        font-weight: 400;
+        color: #3f4254;
+        text-align: left !important;
+    }
+
+    .form-group {
+        text-align: left !important;
+    }
+
+    .dropdown-menu {
+        max-height: 300px !important;
+    }
+
+    .inner {
+        max-height: 300px !important;
+    }
+</style>
+<form asp-action="Edit" asp-controller="StrategicRecommendation">
+    <h3>
+        تعديل توصية إستراتيجية
+    </h3>
+
+
+    <div class="col-md-12">
+        <div class="form-group">
+            <label> Symbol </label>
+            <select data-live-search="true" id="SelectSymbol" required asp-for="SymbolId" class="form-control form-control-solid  selectpicker" data-size="1" asp-items="@Model.SymbolDrop">
+              
+
+            </select>
+
+        </div>
+        <div class="form-group">
+            <label> Type </label>
+
+            <select data-live-search="true" id="SelectType" required asp-for="TypeId" class="form-control form-control-solid  selectpicker" data-size="1" asp-items="@Model.TypeDrop">
+               
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label> Side </label>
+
+            <select data-live-search="true" id="SelectSide" required asp-for="SideId" class="form-control form-control-solid  " data-size="1" asp-items="@Model.SideDrop">
+            </select>
+             
+        </div>
+
+
+
+        <div class="form-group">
+            <label> Price </label>
+            <input asp-for="SellingPrice"  value="@Model.SellingPrice" placeholder="enter the Price  " required class="form-control form-control-solid" />
+            <span asp-validation-for="SellingPrice" class="text-danger"></span>
+        </div>
+
+
+        <div class="row">
+            <div class="col-md-6"></div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>  Date       </label>
+                    <input asp-for="Date" value="@Model.Date" required class="form-control" id="myDatepicker" />
+                    <span asp-validation-for="Date" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-12" style="text-align:right">
+            <div class="form-group" style="text-align:right !important">
+                <label>  التفاصيل    </label>
+                <textarea rows="7" asp-for="Details"   id="content" class="form-control form-control-solid"></textarea>
+                <span asp-validation-for="Details" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+
+
+
+   
+
+
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary font-weight-bold mr-2">  حفظ</button>
+        <button type="button" data-dismiss="modal" class="btn btn-light-primary font-weight-bold">  إلغاء</button>
+    </div>
+</form>
+
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+@section scripts{
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
+        $('#Content').summernote({
+            height: 200
+        });
+
+
+    </script>
+    <script>
+        flatpickr("#myDatepicker", {
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            defaultDate: new Date()
+        });
+    </script>
+  
+
+    
+
+
+    <script>
+        $(document).ready(function () {
+            $.ajax({
+                url: '/AdminPortal/type/List',
+                dataType: "json",
+                success: function (Data) {
+                    $(Data).each(function (index, value) {
+                        var id = '@(Model.TypeId != null ? Model.TypeId : "")';
+                        if (value.id == id) {
+                            $("#SelectType").append($("<option selected></option>").val(value.id).html(value.name));
+                        } else {
+                            $("#SelectType").append($("<option></option>").val(value.id).html(value.name));
+                        }
+                        $("#SelectType").selectpicker('refresh');
+
+                    })
+                }
+            });
+            $.ajax({
+           url: '/AdminPortal/Side/List',
+        dataType: "json",
+        success: function (Data) {
+            $(Data).each(function (index, value) {
+                var id = '@(Model.SideId != null ? Model.SideId : "")';
+                if (value.id == id) {
+                    $("#SelectSide").append($("<option selected></option>").val(value.id).html(value.name));
+                } else {
+                    $("#SelectSide").append($("<option></option>").val(value.id).html(value.name));
+                }
+                $("#SelectSide").selectpicker('refresh');
+
+            })
+        }
+            });
+            $.ajax({
+           url: '/AdminPortal/symbol/List',
+        dataType: "json",
+        success: function (Data) {
+            $(Data).each(function (index, value) {
+                var id = '@(Model.SymbolId != null ? Model.SymbolId : "")';
+                if (value.id == id) {
+                    $("#SelectSymbol").append($("<option selected></option>").val(value.id).html(value.name));
+                } else {
+                    $("#SelectSymbol").append($("<option></option>").val(value.id).html(value.name));
+                }
+                $("#SelectSymbol").selectpicker('refresh');
+            })
+        }
+       });
+        });
+    </script>
+    <script>
+
+        jQuery(document).ready(function () {
+            KTCkeditor.init();
+        });
+
+            var KTBootstrapSelect = function () {
+
+                // Private functions
+                var demos = function () {
+                    // minimum setup
+                    $('.kt-selectpicker').selectpicker();
+                }
+
+                return {
+                    // public functions
+                    init: function () {
+                        demos();
+                    }
+                };
+            }();
+    </script>
+}
