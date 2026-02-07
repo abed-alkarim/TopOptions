@@ -53,7 +53,7 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
                 await _homePageService.Create(input, PageType.PrivacyPolicy);
                 return CreatedSuccessfully(null, "/AdminPortal/PrivacyPolicy/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -71,9 +71,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             {
 
                 await _homePageService.Update(input, PageType.PrivacyPolicy);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully(null, "/AdminPortal/PrivacyPolicy/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
         public async Task<IActionResult> Delete(int id)
         {

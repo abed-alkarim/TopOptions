@@ -38,8 +38,9 @@ namespace TopOptions.Data
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            base.OnModelCreating(builder);
+            //base.Database.EnsureCreated();
 
+            base.OnModelCreating(builder);
 
             builder.Entity<Ticket>().HasQueryFilter(d => !d.IsDelete);
             builder.Entity<Message>().HasQueryFilter(d => !d.IsDelete);
@@ -57,6 +58,8 @@ namespace TopOptions.Data
             builder.Entity<SingleRecommendation>().HasQueryFilter(d => !d.IsDelete);
             builder.Entity<PurchaseCoursePlanHistory>().HasQueryFilter(d => !d.IsDelete);
             builder.Entity<PurchaseProductPlanHistory>().HasQueryFilter(d => !d.IsDelete);
+            builder.Entity<SCRecommendations>().HasQueryFilter(d => !d.IsDelete);
+            builder.Entity<Stock>().HasQueryFilter(d => !d.IsDelete);
 
 
 
@@ -66,6 +69,24 @@ namespace TopOptions.Data
             builder.Entity<Side>().HasQueryFilter(d => !d.IsDelete);
             builder.Entity<TopOptions.Models.Entities.SingleRecommendations.SingleType>().HasQueryFilter(d => !d.IsDelete);
 
+            builder.Entity<SCRecommendations>().Property(e => e.ProfitRatio).HasColumnType("decimal(18,2)");
+            builder.Entity<SCRecommendations>().Property(e => e.PurcherPrice).HasColumnType("decimal(18,2)");
+            builder.Entity<SCRecommendations>().Property(e => e.SellingPrice).HasColumnType("decimal(18,2)");
+            
+            // Configure SingleTypeId foreign key relationship
+            builder.Entity<SCRecommendations>()
+                .HasOne(e => e.SingleType)
+                .WithMany()
+                .HasForeignKey(e => e.SingleTypeId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            builder.Entity<SingleRecommendation>().Property(e => e.Price).HasColumnType("decimal(28,2)");
+            builder.Entity<SingleRecommendation>().Property(e => e.ProfitRatio).HasColumnType("decimal(28,2)");
+            builder.Entity<SingleRecommendation>().Property(e => e.PurcherPrice).HasColumnType("decimal(28,2)");
+
+            builder.Entity<Stock>().Property(e => e.ProfitRatio).HasColumnType("decimal(18,2)");
+            builder.Entity<Stock>().Property(e => e.PurcherPrice).HasColumnType("decimal(18,2)");
+            builder.Entity<Stock>().Property(e => e.SellingPrice).HasColumnType("decimal(18,2)");
 
 
 
@@ -91,8 +112,8 @@ namespace TopOptions.Data
             //         },
 
 
-                     //new TopOptionsUser { Id = 1002, Name = "   Privacy Policy", PageType = PageType.PrivacyPolicy, CreatedBy = "moh", UpdatedBy = "moh" },
-                     //new TopOptionsUser { Id = 1003, Name = "  Usage Policy ", PageType = PageType.UsagePolicy, CreatedBy = "moh" });
+            //new TopOptionsUser { Id = 1002, Name = "   Privacy Policy", PageType = PageType.PrivacyPolicy, CreatedBy = "moh", UpdatedBy = "moh" },
+            //new TopOptionsUser { Id = 1003, Name = "  Usage Policy ", PageType = PageType.UsagePolicy, CreatedBy = "moh" });
 
 
         }

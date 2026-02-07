@@ -66,8 +66,12 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateMessage(CreateTicketContentDto dto)
         {
-            await _ticketService.Replay(dto);
-            return Ok();
+            if (ModelState.IsValid)
+            {
+                await _ticketService.Replay(dto);
+                return CreatedSuccessfully();
+            }
+            return ValidationFailedResponse();
         }
         public async Task<IActionResult> GetTicketContent(int Id)
         {
@@ -88,7 +92,7 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
                 await _ticketService.Replay(input);
                 return CreatedSuccessfully(null, "/AdminPortal/Ticket/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -99,9 +103,12 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 
         public async Task<IActionResult> CloseTicket(UpdateTicketDto dto)
         {
-
-            await _ticketService.CloseTicket(dto, UserEmail);
-            return RedirectToAction("Index");
+            if (ModelState.IsValid)
+            {
+                await _ticketService.CloseTicket(dto, UserEmail);
+                return UpdatedSuccessfully(null, "/AdminPortal/Ticket/Index");
+            }
+            return ValidationFailedResponse();
         }
 
 

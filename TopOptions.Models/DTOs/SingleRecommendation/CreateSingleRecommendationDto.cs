@@ -14,9 +14,11 @@ namespace TopOptions.Models.DTOs.SingleRecommendation
     {
           
 
-        public int SymbolId { get; set; }
+        [Required(ErrorMessage = "يرجى اختيار الرمز")]
+        public int? SymbolId { get; set; }
 
-        public int SingleTypeId { get; set; }
+        [Required(ErrorMessage = "يرجى اختيار النوع")]
+        public int? SingleTypeId { get; set; }
 
         public int Strike { get; set; }
 
@@ -25,17 +27,17 @@ namespace TopOptions.Models.DTOs.SingleRecommendation
         [Required]
         public decimal Price { get; set; }
 
-        public string Notes { get; set; } 
-        public string TypeContent { get; set; }
+        public string? Notes { get; set; } 
+        public string? TypeContent { get; set; }
 
         public decimal PurcherPrice { get; set; }
 
-        public string SymbolName { get; set; }
-        public string SingleTypeName { get; set; } 
-        public Symbol Symbol { get; set; }
-        public SingleType SingleType { get; set; } 
+        public string? SymbolName { get; set; }
+        public string? SingleTypeName { get; set; } 
+        public Symbol? Symbol { get; set; }
+        public SingleType? SingleType { get; set; } 
 
-        public List<SelectListItem> TypeDrop { get; set; }
-        public List<SelectListItem> SymbolDrop { get; set; }
+        public List<SelectListItem>? TypeDrop { get; set; }
+        public List<SelectListItem>? SymbolDrop { get; set; }
      }
 }

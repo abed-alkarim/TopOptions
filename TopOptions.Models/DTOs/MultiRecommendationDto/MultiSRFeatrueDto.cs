@@ -12,9 +12,9 @@ namespace TopOptions.Models.DTOs.MultiRecommendationDto
     {
         public StrategicRecommendationDto StrategicRecommendationDto { get; set; }
         public List<OrderDetailsDto> OrderDetailsDto { get; set; }
-        public List<SelectListItem> SideDrop { get; set; }
-        public List<SelectListItem> StrikeDrop { get; set; }
-        public List<SelectListItem> SymbolDrop { get; set; }
-        public List<SelectListItem> TypeDrop { get; set; }
+        public List<SelectListItem>? SideDrop { get; set; }
+        public List<SelectListItem>? StrikeDrop { get; set; }
+        public List<SelectListItem>? SymbolDrop { get; set; }
+        public List<SelectListItem>? TypeDrop { get; set; }
     }
 }

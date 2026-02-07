@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +6,6 @@ using System.Threading.Tasks;
 using  TopOptions.Web.Areas.AdminPortal.Filters;
 using TopOptions.Data;
 using TopOptions.Infrastructure.Moduls.Accessories.Side;
-using TopOptions.Models.Auth;
 using TopOptions.Models.Const;
 using TopOptions.Models.DTOs;
 using TopOptions.Models.DTOs.Accessories;
@@ -17,13 +15,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 {
     public class SideController : BaseController
     {
-
-        private readonly UserManager<TopOptionsUser> _userManager;
         private readonly ISideService _SideService;
-        public SideController(ApplicationDbContext context, ISideService  SideService, UserManager<TopOptionsUser> userManager) : base(context)
+        public SideController(ApplicationDbContext context, ISideService  SideService) : base(context)
         {
             _SideService = SideService;
-            _userManager = userManager;
         }
 
 		[NewAuthorise(AppPermission.Accessories)]
@@ -56,12 +51,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _userManager.GetUserAsync(HttpContext.User);
-                var UserEmail = user.Email;
                 await _SideService.Create(input, UserEmail);
                 return CreatedSuccessfully(null, "/AdminPortal/Side/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -79,20 +72,16 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _userManager.GetUserAsync(HttpContext.User);
-                var UserEmail = user.Email;
                 await _SideService.Update(input, UserEmail);
                 return UpdatedSuccessfully(null, "/AdminPortal/Side/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
         [NewAuthorise(AppPermission.Delete_Accessories)] 
         public async Task<IActionResult> Delete(int id)
         {
-            var user = await _userManager.GetUserAsync(HttpContext.User);
-            var UserEmail = user.Email;
             await _SideService.Delete(id, UserEmail);
             return DeletedSuccessfully(null, "/AdminPortal/Side/Index");
         }
@@ -101,8 +90,6 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         [NewAuthorise(AppPermission.Active_Accessories)] 
         public async Task<IActionResult> Active(int id)
         {
-            var user = await _userManager.GetUserAsync(HttpContext.User);
-            var UserEmail = user.Email;
             var isActive = await _SideService.Active(id, UserEmail);
             return ActivatedSuccessfully(isActive);
         }

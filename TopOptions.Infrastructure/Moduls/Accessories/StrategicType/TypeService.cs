@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,18 +13,16 @@ using TopOptions.Models.Exceptions;
 using TopOptions.Models.ViewModel;
 using TopOptions.Models.ViewModel.Accessories;
 using TopOptions.Infrastructure.Utility;
+using TopOptions.Models.Entities.Accessories;
 
 namespace TopOptions.Infrastructure.Moduls.Accessories.StrategicType
 {
     public class TypeService : ITypeService
     {
-
         private readonly ApplicationDbContext _context;
-        private readonly IMapper _mapper;
-        public TypeService(ApplicationDbContext context, IMapper mapper)
+        public TypeService(ApplicationDbContext context)
         {
             _context = context;
-            _mapper = mapper;
         }
         public async Task<bool> Active(int id, string EmailUser)
         {
@@ -43,11 +40,22 @@ namespace TopOptions.Infrastructure.Moduls.Accessories.StrategicType
         }
         public async Task<TypeVm> Create(CreateAccessoriesDto dto, string EmailUser)
         {
-            var obj = _mapper.Map<CreateAccessoriesDto, TopOptions.Models.Entities.Accessories.Type>(dto);
-            obj.CreatedBy = EmailUser;
+            var obj = new TopOptions.Models.Entities.Accessories.Type
+            {
+                Name = dto.Name,
+                CreatedBy = EmailUser,
+                IsDelete = false,
+                IsActive = true,
+                CreatedAt = DateTime.Now
+            };
             _context.Type.Add(obj);
             await _context.SaveChangesAsync();
-            return _mapper.Map<TopOptions.Models.Entities.Accessories.Type, TypeVm>(obj);
+            
+            return new TypeVm
+            {
+                Id = obj.Id,
+                Name = obj.Name
+            };
         }
         public async Task<bool> Delete(int id, string EmailUser)
         {
@@ -101,8 +109,12 @@ namespace TopOptions.Infrastructure.Moduls.Accessories.StrategicType
                 throw new OFErrorException("ItemNotFound");
             if (obj.IsDelete)
                 throw new OFErrorException("ItemDeleted");
-            var res = _mapper.Map<TopOptions.Models.Entities.Accessories.Type, UpdateAccessoriesDto>(obj);
-            return res;
+            
+            return new UpdateAccessoriesDto
+            {
+                Id = obj.Id,
+                Name = obj.Name
+            };
         }
         public async Task<TypeVm> Update(UpdateAccessoriesDto dto, string UserEmail)
         {
@@ -113,9 +125,16 @@ namespace TopOptions.Infrastructure.Moduls.Accessories.StrategicType
                 throw new OFErrorException("ItemDeleted");
 
             product.Name = dto.Name;
+            product.UpdatedBy = UserEmail;
+            product.UpdatedAt = DateTime.Now;
             _context.Type.Update(product);
             await _context.SaveChangesAsync();
-            return _mapper.Map<TopOptions.Models.Entities.Accessories.Type, TypeVm>(product);
+            
+            return new TypeVm
+            {
+                Id = product.Id,
+                Name = product.Name
+            };
         }
         public async Task<List<BaseVm>> List()
         {

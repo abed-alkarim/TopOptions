@@ -18,7 +18,7 @@
     </div>
     <div class="card-body">
         <div class="mb-7">
-            <form asp-action="Create" asp-controller="CoursePlan" method="post">
+            <form asp-action="Create" asp-controller="CoursePlan" method="post" class="ajaxForm" tname="#kt_datatable">
 
 
                 <div class="row">
@@ -32,14 +32,29 @@
 
                 </div>
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-6">
                         <div class="form-group">
                             <label>سعر الخطة  </label>
                             <input required asp-for="Price"   class="form-control form-control-solid" />
                             <span asp-validation-for="Price" class="text-danger"></span>
                         </div>
                     </div>
-                     
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>المدة (بالأيام) </label>
+                            <input required asp-for="Duration" type="number" class="form-control form-control-solid" />
+                            <span asp-validation-for="Duration" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label>الوصف </label>
+                            <textarea required asp-for="Description" class="form-control form-control-solid" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
                 </div>
  
 

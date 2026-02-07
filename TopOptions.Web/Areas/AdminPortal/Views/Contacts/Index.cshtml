@@ -163,20 +163,14 @@
                 url: 'AdminPortal/Contacts/UpdateStatus',
                 type: 'POST',
                 data: { id: id },
-                success: function () {
-                    console.log('Record status updated');
-                    window.location.reload(); // Reload the page to reflect the updated status
+                success: function (json) {
+                    if (json.msg) ShowMessage(json.msg);
+                    $('#kt_datatable').KTDatatable().reload();
                 },
                 error: function () {
-                    console.log('Failed to update record status');
+                    toastr.error('Failed to update record status');
                 }
             });
         }
- 
-
-
-
     </script>
 }
-
-

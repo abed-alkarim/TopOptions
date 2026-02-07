@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,18 +13,16 @@ using TopOptions.Models.Exceptions;
 using TopOptions.Models.ViewModel;
 using TopOptions.Models.ViewModel.Accessories;
 using TopOptions.Infrastructure.Utility;
+using TopOptions.Models.Entities.Accessories;
 
 namespace TopOptions.Infrastructure.Moduls.Accessories.Symobl
 {
     public class SymoblService : ISymoblService
     {
-
         private readonly ApplicationDbContext _context;
-        private readonly IMapper _mapper;
-        public SymoblService(ApplicationDbContext context, IMapper mapper)
+        public SymoblService(ApplicationDbContext context)
         {
             _context = context;
-            _mapper = mapper;
         }
         public async Task<bool> Active(int id, string EmailUser)
         {
@@ -43,13 +40,22 @@ namespace TopOptions.Infrastructure.Moduls.Accessories.Symobl
         }
         public async Task<SymoblVm> Create(CreateAccessoriesDto dto, string EmailUser)
         {
-            var obj = _mapper.Map<CreateAccessoriesDto, TopOptions.Models.Entities.Accessories.Symbol>(dto);
-            obj.CreatedBy = EmailUser;
-            obj.IsDelete = false;
-            obj.IsActive = true;
+            var obj = new Symbol
+            {
+                Name = dto.Name,
+                CreatedBy = EmailUser,
+                IsDelete = false,
+                IsActive = true,
+                CreatedAt = DateTime.Now
+            };
             _context.Symbol.Add(obj);
             await _context.SaveChangesAsync();
-            return _mapper.Map<TopOptions.Models.Entities.Accessories.Symbol, SymoblVm>(obj);
+            
+            return new SymoblVm
+            {
+                Id = obj.Id,
+                Name = obj.Name
+            };
         }
         public async Task<bool> Delete(int id, string EmailUser)
         {
@@ -102,8 +108,12 @@ namespace TopOptions.Infrastructure.Moduls.Accessories.Symobl
                 throw new OFErrorException("ItemNotFound");
             if (obj.IsDelete)
                 throw new OFErrorException("ItemDeleted");
-            var res = _mapper.Map<TopOptions.Models.Entities.Accessories.Symbol, UpdateAccessoriesDto>(obj);
-            return res;
+            
+            return new UpdateAccessoriesDto
+            {
+                Id = obj.Id,
+                Name = obj.Name
+            };
         }
         public async Task<SymoblVm> Update(UpdateAccessoriesDto dto, string UserEmail)
         {
@@ -114,9 +124,16 @@ namespace TopOptions.Infrastructure.Moduls.Accessories.Symobl
                 throw new OFErrorException("ItemDeleted");
 
             product.Name = dto.Name;
+            product.UpdatedBy = UserEmail;
+            product.UpdatedAt = DateTime.Now;
             _context.Symbol.Update(product);
             await _context.SaveChangesAsync();
-            return _mapper.Map<TopOptions.Models.Entities.Accessories.Symbol, SymoblVm>(product);
+            
+            return new SymoblVm
+            {
+                Id = product.Id,
+                Name = product.Name
+            };
         }
         public async Task<List<BaseVm>> List()
         {

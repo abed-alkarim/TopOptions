@@ -57,13 +57,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 			if (ModelState.IsValid)
 			{
 				await _blogService.Update(dto, UserEmail);
-				return RedirectToAction("Index");
+				return UpdatedSuccessfully();
             }
-            else
-            {
-				return View();
-
-			}
+            return ValidationFailedResponse();
 		}
 
 		[NewAuthorise(AppPermission.Delete_Analysis)] 
@@ -98,10 +94,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 			if (ModelState.IsValid)
 			{ 
 				await _blogService.Create(dto,UserEmail);
-				
-				return RedirectToAction("Index"); 
+				return CreatedSuccessfully(); 
 			}
-			return View(dto);
+			return ValidationFailedResponse();
 		}
 
 

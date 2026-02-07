@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic; 
 using System.Linq;
@@ -20,19 +19,17 @@ namespace TopOptions.Infrastructure.Moduls.Analytics
    public class AnalyticsService : IAnalyticsService
 	{
 		private readonly ApplicationDbContext _context;
-		private readonly IMapper _mapper;
 		private readonly IImageService _ImageService;
 
 		
-		public AnalyticsService(ApplicationDbContext context, IMapper mapper , IImageService IImageService)
+		public AnalyticsService(ApplicationDbContext context, IImageService IImageService)
 		{
 			_context = context;
-			_mapper = mapper;
 			_ImageService = IImageService;
 		}
 		public async Task<bool> Active(int id, string EmailUser)
 		{
-			var coupon =  _context.AnalyticsProduct.FirstOrDefault(x => x.Id == id);
+			var coupon = await _context.AnalyticsProduct.FirstOrDefaultAsync(x => x.Id == id);
 			if (coupon == null)
 				throw new OFErrorException("ItemNotFound");
 			if (coupon.IsDelete)
@@ -46,29 +43,55 @@ namespace TopOptions.Infrastructure.Moduls.Analytics
 		}
 		public async Task<AnalyticsVm> Create(CreateAnalysisDto dto, string EmailUser)
 		{
-			var obj = _mapper.Map<CreateAnalysisDto, Analysis>(dto);
-			obj.CreatedBy = EmailUser;
-			obj.CreatedAt = DateTime.Now;
-			obj.IsActive = true;
-			obj.IsDelete = false;
+			var obj = new Analysis
+			{
+				Subject = dto.Subject,
+				Content = dto.Content,
+				Type = dto.Type,
+				ImgUrlContent = dto.ImgUrlContent ?? "",
+				ImgUrl2Content = dto.ImgUrl2Content ?? "",
+				ImgUrl3Content = dto.ImgUrl3Content ?? "",
+				CreatedBy = EmailUser,
+				CreatedAt = DateTime.Now,
+				IsActive = true,
+				IsDelete = false
+			};
 
 			if (dto.ImgUrl != null)
 				obj.ImgUrl = await _ImageService.Save(dto.ImgUrl, "Images");
+			else
+				obj.ImgUrl = "";
 
 			if (dto.ImgUrl2 != null)
 				obj.ImgUrl2 = await _ImageService.Save(dto.ImgUrl2, "Images");
+			else
+				obj.ImgUrl2 = "";
 
 			if (dto.ImgUrl3 != null)
 				obj.ImgUrl3 = await _ImageService.Save(dto.ImgUrl3, "Images");
-
+			else
+				obj.ImgUrl3 = "";
 
 			_context.AnalyticsProduct.Add(obj);
 			await _context.SaveChangesAsync();
-			return _mapper.Map<Analysis, AnalyticsVm>(obj);
+			
+			return new AnalyticsVm
+			{
+				Id = obj.Id,
+				Subject = obj.Subject,
+				Content = obj.Content,
+				Type = obj.Type,
+				ImgUrl = obj.ImgUrl,
+				ImgUrl2 = obj.ImgUrl2,
+				ImgUrl3 = obj.ImgUrl3,
+				ImgUrlContent = obj.ImgUrlContent,
+				ImgUrl2Content = obj.ImgUrl2Content,
+				ImgUrl3Content = obj.ImgUrl3Content
+			};
 		}
 		public async Task<bool> Delete(int id, string EmailUser)
 		{
-			var coupon =  _context.AnalyticsProduct.FirstOrDefault(x => x.Id == id);
+			var coupon = await _context.AnalyticsProduct.FirstOrDefaultAsync(x => x.Id == id);
 			if (coupon == null)
 				throw new OFErrorException("ItemNotFound");
 			if (coupon.IsDelete)
@@ -163,30 +186,50 @@ namespace TopOptions.Infrastructure.Moduls.Analytics
  
 		public async Task<UpdateAnalysisDto> Get(int id)
 		{
-			var obj =  _context.AnalyticsProduct.FirstOrDefault(d => d.Id == id);
+			var obj = await _context.AnalyticsProduct.FirstOrDefaultAsync(d => d.Id == id);
 			if (obj == null)
 				throw new OFErrorException("ItemNotFound");
 			if (obj.IsDelete)
 				throw new OFErrorException("ItemDeleted");
-			var res = _mapper.Map<Analysis, UpdateAnalysisDto>(obj);
-			return res;
+			
+			return new UpdateAnalysisDto
+			{
+				Id = obj.Id,
+				Subject = obj.Subject,
+				Content = obj.Content,
+				Type = obj.Type,
+				ImgUrlContent = obj.ImgUrlContent,
+				ImgUrl2Content = obj.ImgUrl2Content,
+				ImgUrl3Content = obj.ImgUrl3Content
+			};
 		}
 
 		public async Task<AnalyticsVm> Details(int id)
 		{
-			var obj = _context.AnalyticsProduct.FirstOrDefault(d => d.Id == id);
+			var obj = await _context.AnalyticsProduct.FirstOrDefaultAsync(d => d.Id == id);
 			if (obj == null)
 				throw new OFErrorException("ItemNotFound");
 			if (obj.IsDelete)
 				throw new OFErrorException("ItemDeleted");
 
-			var res = _mapper.Map<Analysis, AnalyticsVm>(obj);
-			return res;
+			return new AnalyticsVm
+			{
+				Id = obj.Id,
+				Subject = obj.Subject,
+				Content = obj.Content,
+				Type = obj.Type,
+				ImgUrl = obj.ImgUrl,
+				ImgUrl2 = obj.ImgUrl2,
+				ImgUrl3 = obj.ImgUrl3,
+				ImgUrlContent = obj.ImgUrlContent,
+				ImgUrl2Content = obj.ImgUrl2Content,
+				ImgUrl3Content = obj.ImgUrl3Content
+			};
 		}
 
 		public async Task<AnalyticsVm> Update(UpdateAnalysisDto dto, string UserEmail)
 		{
-			var product = _context.AnalyticsProduct.FirstOrDefault(x => x.Id == dto.Id);
+			var product = await _context.AnalyticsProduct.FirstOrDefaultAsync(x => x.Id == dto.Id);
 			if (product == null)
 				throw new OFErrorException("ItemNotFound");
 			if (product.IsDelete)
@@ -194,6 +237,10 @@ namespace TopOptions.Infrastructure.Moduls.Analytics
 
 			product.Subject = dto.Subject;
 			product.Content = dto.Content;
+			product.Type = dto.Type;
+			product.ImgUrlContent = dto.ImgUrlContent ?? "";
+			product.ImgUrl2Content = dto.ImgUrl2Content ?? "";
+			product.ImgUrl3Content = dto.ImgUrl3Content ?? "";
 
 			if (dto.ImgUrl != null)
 				product.ImgUrl = await _ImageService.Save(dto.ImgUrl, "Images");
@@ -207,10 +254,22 @@ namespace TopOptions.Infrastructure.Moduls.Analytics
 			product.UpdatedAt = DateTime.Now;
 			product.UpdatedBy = UserEmail;
 
-
 			_context.AnalyticsProduct.Update(product);
 			await _context.SaveChangesAsync();
-			return _mapper.Map<Analysis, AnalyticsVm>(product);
+			
+			return new AnalyticsVm
+			{
+				Id = product.Id,
+				Subject = product.Subject,
+				Content = product.Content,
+				Type = product.Type,
+				ImgUrl = product.ImgUrl,
+				ImgUrl2 = product.ImgUrl2,
+				ImgUrl3 = product.ImgUrl3,
+				ImgUrlContent = product.ImgUrlContent,
+				ImgUrl2Content = product.ImgUrl2Content,
+				ImgUrl3Content = product.ImgUrl3Content
+			};
 		}
 
 

@@ -8,7 +8,7 @@
     </style>
 
 
-    <form asp-action="Details" asp-controller="StrategicRecommendation" method="post">
+    <form asp-action="Details" asp-controller="StrategicRecommendation" method="post" class="ajaxForm" close="1">
         <input type="hidden" asp-for="Id" />
         <input type="hidden" asp-for="Notes" />
         <input type="hidden" asp-for="SellingPrice" />
@@ -45,9 +45,6 @@
 
     </script>
 
-    <script>
-        PageLoadActions();
-    </script>
 
     <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>

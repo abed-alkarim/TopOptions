@@ -39,11 +39,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-              
                 await _AdsService.Create(input, UserEmail);
                 return CreatedSuccessfully(null, "/AdminPortal/MainSetting/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
         public async Task<IActionResult> Edit(int id)
         {
@@ -54,21 +53,18 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-               
                 await _AdsService.Update(input, UserEmail);
                 return UpdatedSuccessfully(null, "/AdminPortal/MainSetting/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
         public async Task<IActionResult> Delete(int id)
         {
-     
             await _AdsService.Delete(id, UserEmail);
             return DeletedSuccessfully(null, "/AdminPortal/MainSetting/Index");
         }
         public async Task<IActionResult> Active(int id)
         {
-           
             var isActive = await _AdsService.Active(id, UserEmail);
             return ActivatedSuccessfully(isActive);
         }

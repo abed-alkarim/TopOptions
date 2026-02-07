@@ -1,0 +1,21 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=.\\MSSQLSERVER22;Database=TaskMangerSystem;Integrated Security=True;Encrypt=False;MultipleActiveResultSets=True;"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "Jwt": {
+    "Key": "ThisIsASuperStrongSecretKeyForJwt1234567890!@#_LONG_KEY_2025",
+    "Issuer": "https://localhost:7102",
+    "Audience": "https://localhost:7102"
+  },
+  "Frontend": {
+    "BaseUrl": "http://127.0.0.1:8080"
+  },
+
+  "AllowedHosts": "*"
+}

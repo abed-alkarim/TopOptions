@@ -12,6 +12,6 @@ namespace TopOptions.Models.DTOs.NewRecommendationsDto
         public ProductStatus ProductStatus;
 
         public int Id { get; set; }
-        public string SideName { get; set; }
+        public string? SideName { get; set; }
     }
 }

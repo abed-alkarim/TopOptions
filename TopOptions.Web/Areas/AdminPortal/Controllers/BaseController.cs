@@ -63,6 +63,24 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
                 : message, link));
         }
 
+        [NonAction]
+        protected IActionResult ErrorResponse(string message = null)
+        {
+            return Ok(ResponseConst.GetErrorResponse(string.IsNullOrEmpty(message) ? "حدث خطأ ما، يرجى المحاولة مرة أخرى" : message));
+        }
+
+        [NonAction]
+        protected IActionResult ValidationFailedResponse(string message = null)
+        {
+            var errors = ModelState.Where(x => x.Value.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
+
+            return Ok(ResponseConst.GetValidationErrorResponse(string.IsNullOrEmpty(message) ? "يرجى التحقق من المدخلات" : message, errors));
+        }
+
         protected UserType GetUserType()
         {
             return UserType;
@@ -111,6 +129,16 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
                     user.LastSeen = DateTime.UtcNow;
                     user.IsOnline = true;
                     _context.SaveChanges();
+
+                    var permissions = context.HttpContext.Request.Cookies["Permissions"];
+                    if (string.IsNullOrEmpty(permissions) && user != null)
+                    {
+                        var role = _context.Role.FirstOrDefault(x => x.Id == user.RolesId);
+                        permissions = role?.Permissions ?? "";
+                        context.HttpContext.Response.Cookies.Append("Permissions", permissions);
+                    }
+
+                    ViewBag.Permissions = permissions?.Split(",").Where(x => !string.IsNullOrEmpty(x)).ToList() ?? new List<string>();
 
                     ViewBag.UserEmail = UserEmail;
                     ViewBag.FullName = user?.FullName ?? "";

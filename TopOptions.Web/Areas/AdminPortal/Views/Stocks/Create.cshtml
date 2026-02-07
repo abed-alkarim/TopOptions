@@ -33,7 +33,7 @@
     }
 </style>
 
-<form asp-action="Create" method="post">
+<form asp-action="Create" method="post" class="ajaxForm">
     <div class="row">
         <div class="col-md-12">
             <div class="form-group">
@@ -150,16 +150,15 @@
                             url: '/AdminPortal/symbol/List',
                             dataType: "json",
                             success: function (Data) {
-                                location.reload();
-                                var $selectType = $("#SelectSymbol");
-                                $selectType.empty(); // Clear previous options
+                                var $select = $("#SelectSymbol");
+                                $select.empty();
+                                $select.append($("<option></option>").val("").html("select the symbol"));
+                                $select.append($("<option></option>").val("Other").html("Other"));
                                 $(Data).each(function (index, value) {
-                                    if (value.id == symbolName) {
-                                        $("#SelectSymbol").append($("<option selected></option>").val(value.id).html(value.name));
-                                    } else {
-                                        $("#SelectSymbol").append($("<option></option>").val(value.id).html(value.name));
-                                    }
-                                })
+                                    var isSelected = value.name === symbolName;
+                                    $select.append($("<option" + (isSelected ? " selected" : "") + "></option>").val(value.id).html(value.name));
+                                });
+                                $select.selectpicker('refresh');
                             }
                         });
 

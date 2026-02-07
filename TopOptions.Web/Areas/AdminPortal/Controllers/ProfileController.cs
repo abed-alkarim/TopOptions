@@ -29,14 +29,22 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         [HttpPost]
         public async Task<IActionResult> Update(UserProfileVm dto)
         {
-            var result = await _UserService.UpdateProfile(UserId, dto);
-           return UpdatedSuccessfully(null, "/profile");
+            if (ModelState.IsValid)
+            {
+                var result = await _UserService.UpdateProfile(UserId, dto);
+                return UpdatedSuccessfully(null, "/profile");
+            }
+            return ValidationFailedResponse();
         }
         [HttpPost]
         public async Task<IActionResult> ChangePassword(UserProfileVm dto)
         {
-            var result = await _UserService.ChangePassword(UserId, dto);
-            return UpdatedSuccessfully(null, "/profile/ChangePassword");
+            if (ModelState.IsValid)
+            {
+                var result = await _UserService.ChangePassword(UserId, dto);
+                return UpdatedSuccessfully(null, "/profile/ChangePassword");
+            }
+            return ValidationFailedResponse();
         }
     }
 }

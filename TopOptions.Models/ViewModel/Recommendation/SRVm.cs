@@ -10,7 +10,7 @@ namespace TopOptions.Models.ViewModel.Recommendation
 {
    public class SRVm:BaseReturnVm
     {
-        public ProductStatus ProductStatus;
+        public ProductStatus ProductStatus { get; set; }
 
         public int Id { get; set; }
         public float Price { get; set; }
@@ -28,6 +28,7 @@ namespace TopOptions.Models.ViewModel.Recommendation
         public string SymbolName { get; set; }
         public string SideName { get; set; }
         public string TypeName { get; set; }
+        public string RecommendationName { get; set; }
         public TopOptions.Models.Entities.Accessories.Type Type { get; set; }
         public Symbol Symbol { get; set; }
     }

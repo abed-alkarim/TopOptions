@@ -83,15 +83,16 @@ namespace TopOptions.Infrastructure.Moduls.Recommendations
             var obj = _mapper.Map<CreateSingleRecommendationDto, SingleRecommendation>(dto);
 
 
-            obj.SingleTypeId = dto.SingleTypeId;
+            obj.SingleTypeId = (int)dto.SingleTypeId;
             obj.Strike = dto.Strike;
-            obj.SymbolId = dto.SymbolId;
+            obj.SymbolId = (int)dto.SymbolId;
             obj.Date = dto.Date;
             obj.Price = dto.Price;
             obj.CreatedAt = DateTime.Now;
             obj.CreatedBy = UserEmail;
             obj.ProductStatus = ProductStatus.Open;
             obj.IsActive = true;
+            obj.ClosedBy = "";
             _context.SingleRecommendation.Add(obj);
             await _context.SaveChangesAsync();
             return _mapper.Map<SingleRecommendation, SingleRecommendationVm>(obj);
@@ -240,9 +241,9 @@ namespace TopOptions.Infrastructure.Moduls.Recommendations
                 throw new OFErrorException("ItemDeleted");
 
             product.Id = dto.Id;
-            product.SingleTypeId = dto.SingleTypeId;
+            product.SingleTypeId = (int)dto.SingleTypeId;
             product.Strike = dto.Strike;
-            product.SymbolId = dto.SymbolId;
+            product.SymbolId = (int)dto.SymbolId;
             product.Date = dto.Date;
             product.Price = dto.Price;
             product.ProductStatus = dto.ProductStatus;

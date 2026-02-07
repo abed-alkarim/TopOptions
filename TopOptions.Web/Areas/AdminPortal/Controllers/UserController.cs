@@ -60,7 +60,7 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
                 await _UserService.Create(input, type, UserEmail); 
                 return CreatedSuccessfully(null, "/AdminPortal/User");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -80,10 +80,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             {
                 await _tapPaymentService.UpgradeProduct(input, UserEmail);
-                return RedirectToAction("Index");
-
+                return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         public async Task<IActionResult> UpgradeCoursePlanUser(string id)
@@ -97,9 +96,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             {
 
                 await _tapPaymentService.UpgradeCourse(input, UserEmail);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         public async Task<IActionResult> UpdateUserPlan(string id)
@@ -112,9 +111,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             {
                 await _tapPaymentService.UpdateProduct(input, UserEmail);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         public async Task<IActionResult> UpdateUserCoursePlan(string id)
@@ -127,9 +126,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             {
                 await _tapPaymentService.UpdateCourse(input, UserEmail);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -156,9 +155,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             {
                 await _UserService.Update(input, type, UserEmail);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         [NewAuthorise(AppPermission.Active_Users)] 

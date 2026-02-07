@@ -35,10 +35,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         public   IActionResult UpdateStatus(int id)
         {
             var res =  _contactService.UpdateStatus(id);
-            return RedirectToAction("Index");
+            return UpdatedSuccessfully();
         }
 
         
     }
 }
-

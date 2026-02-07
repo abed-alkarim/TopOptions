@@ -48,7 +48,7 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
                 await _FAQService.Create(input, UserEmail);
                 return CreatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         [NewAuthorise(AppPermission.Update_FAQ)]
@@ -65,7 +65,7 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
                 await _FAQService.Update(input, UserEmail);
                 return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 

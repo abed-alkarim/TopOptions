@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,18 +13,16 @@ using TopOptions.Models.Exceptions;
 using TopOptions.Models.ViewModel;
 using TopOptions.Models.ViewModel.Accessories;
 using TopOptions.Infrastructure.Utility;
+using TopOptions.Models.Entities.SingleRecommendations;
 
 namespace TopOptions.Infrastructure.Moduls.Accessories.SingleType
 {
     public class SingleTypeService : ISingleTypeService
-
     {
         private readonly ApplicationDbContext _context;
-        private readonly IMapper _mapper;
-        public SingleTypeService(ApplicationDbContext context, IMapper mapper)
+        public SingleTypeService(ApplicationDbContext context)
         {
             _context = context;
-            _mapper = mapper;
         }
 
 
@@ -47,13 +44,22 @@ namespace TopOptions.Infrastructure.Moduls.Accessories.SingleType
         }
         public async Task<SingleTypeVm> Create(CreateAccessoriesDto dto, string EmailUser)
         {
-            var obj = _mapper.Map<CreateAccessoriesDto, TopOptions.Models.Entities.SingleRecommendations.SingleType>(dto);
-            obj.CreatedBy = EmailUser;
-            obj.IsDelete = false;
-            obj.IsActive = true;
+            var obj = new TopOptions.Models.Entities.SingleRecommendations.SingleType
+            {
+                Name = dto.Name,
+                CreatedBy = EmailUser,
+                IsDelete = false,
+                IsActive = true,
+                CreatedAt = DateTime.Now
+            };
             _context.SingleType.Add(obj);
             await _context.SaveChangesAsync();
-            return _mapper.Map<TopOptions.Models.Entities.SingleRecommendations.SingleType, SingleTypeVm>(obj);
+            
+            return new SingleTypeVm
+            {
+                Id = obj.Id,
+                Name = obj.Name
+            };
         }
         public async Task<bool> Delete(int id, string EmailUser)
         {
@@ -107,8 +113,12 @@ namespace TopOptions.Infrastructure.Moduls.Accessories.SingleType
                 throw new OFErrorException("ItemNotFound");
             if (obj.IsDelete)
                 throw new OFErrorException("ItemDeleted");
-            var res = _mapper.Map<TopOptions.Models.Entities.SingleRecommendations.SingleType, UpdateAccessoriesDto>(obj);
-            return res;
+            
+            return new UpdateAccessoriesDto
+            {
+                Id = obj.Id,
+                Name = obj.Name
+            };
         }
         public async Task<SingleTypeVm> Update(UpdateAccessoriesDto dto, string UserEmail)
         {
@@ -119,9 +129,16 @@ namespace TopOptions.Infrastructure.Moduls.Accessories.SingleType
                 throw new OFErrorException("ItemDeleted");
 
             product.Name = dto.Name;
+            product.UpdatedBy = UserEmail;
+            product.UpdatedAt = DateTime.Now;
             _context.SingleType.Update(product);
             await _context.SaveChangesAsync();
-            return _mapper.Map<TopOptions.Models.Entities.SingleRecommendations.SingleType, SingleTypeVm>(product);
+            
+            return new SingleTypeVm
+            {
+                Id = product.Id,
+                Name = product.Name
+            };
         }
         public async Task<List<BaseVm>> List()
         {

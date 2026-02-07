@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace TopOptions.Data.Migrations
 {
-    public partial class initDB : Migration
+    public partial class InitDB : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -465,7 +465,7 @@ namespace TopOptions.Data.Migrations
                         column: x => x.RoleId,
                         principalTable: "AspNetRoles",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -495,7 +495,7 @@ namespace TopOptions.Data.Migrations
                         column: x => x.CoursePlanId,
                         principalTable: "CoursePlan",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -523,7 +523,7 @@ namespace TopOptions.Data.Migrations
                         column: x => x.PlanId,
                         principalTable: "Plan",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -554,7 +554,7 @@ namespace TopOptions.Data.Migrations
                         column: x => x.ProductPlanId,
                         principalTable: "ProductPlan",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -564,7 +564,7 @@ namespace TopOptions.Data.Migrations
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     UserPassword = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ImagePath = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     UserType = table.Column<int>(type: "int", nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     CreatedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -573,8 +573,8 @@ namespace TopOptions.Data.Migrations
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                     DateOfBirdth = table.Column<DateTime>(type: "datetime2", nullable: true),
                     IsDelete = table.Column<bool>(type: "bit", nullable: false),
-                    ProductPlanId = table.Column<int>(type: "int", nullable: false),
-                    CoursePlanId = table.Column<int>(type: "int", nullable: false),
+                    ProductPlanId = table.Column<int>(type: "int", nullable: true),
+                    CoursePlanId = table.Column<int>(type: "int", nullable: true),
                     RolesId = table.Column<int>(type: "int", nullable: false),
                     IsLocked = table.Column<bool>(type: "bit", nullable: false),
                     LastSeen = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -602,20 +602,18 @@ namespace TopOptions.Data.Migrations
                         name: "FK_AspNetUsers_CoursePlan_CoursePlanId",
                         column: x => x.CoursePlanId,
                         principalTable: "CoursePlan",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_AspNetUsers_ProductPlan_ProductPlanId",
                         column: x => x.ProductPlanId,
                         principalTable: "ProductPlan",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_AspNetUsers_Role_RolesId",
                         column: x => x.RolesId,
                         principalTable: "Role",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -645,7 +643,7 @@ namespace TopOptions.Data.Migrations
                         column: x => x.TicketId,
                         principalTable: "Ticket",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -666,7 +664,7 @@ namespace TopOptions.Data.Migrations
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -686,7 +684,7 @@ namespace TopOptions.Data.Migrations
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -704,13 +702,13 @@ namespace TopOptions.Data.Migrations
                         column: x => x.RoleId,
                         principalTable: "AspNetRoles",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_AspNetUserRoles_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -730,7 +728,7 @@ namespace TopOptions.Data.Migrations
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -766,7 +764,7 @@ namespace TopOptions.Data.Migrations
                         column: x => x.SideId,
                         principalTable: "Side",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -1047,7 +1045,7 @@ namespace TopOptions.Data.Migrations
                 column: "SymbolId",
                 principalTable: "Symbol",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.NoAction);
+                onDelete: ReferentialAction.Cascade);
 
             migrationBuilder.AddForeignKey(
                 name: "FK_SCRecommendations_Type_TypeId",
@@ -1055,7 +1053,7 @@ namespace TopOptions.Data.Migrations
                 column: "TypeId",
                 principalTable: "Type",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.NoAction);
+                onDelete: ReferentialAction.Cascade);
 
             migrationBuilder.AddForeignKey(
                 name: "FK_SingleRecommendation_SingleType_SingleTypeId",
@@ -1063,7 +1061,7 @@ namespace TopOptions.Data.Migrations
                 column: "SingleTypeId",
                 principalTable: "SingleType",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.NoAction);
+                onDelete: ReferentialAction.Cascade);
 
             migrationBuilder.AddForeignKey(
                 name: "FK_SingleRecommendation_Symbol_SymbolId",
@@ -1071,7 +1069,7 @@ namespace TopOptions.Data.Migrations
                 column: "SymbolId",
                 principalTable: "Symbol",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.NoAction);
+                onDelete: ReferentialAction.Cascade);
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Stock_Symbol_SymbolId",
@@ -1079,7 +1077,7 @@ namespace TopOptions.Data.Migrations
                 column: "SymbolId",
                 principalTable: "Symbol",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.NoAction);
+                onDelete: ReferentialAction.Cascade);
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)

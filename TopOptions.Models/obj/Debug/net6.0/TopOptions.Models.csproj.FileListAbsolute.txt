@@ -12,3 +12,4 @@ D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\refint\TopOptions.Models.d
 D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.pdb
 D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.genruntimeconfig.cache
 D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\ref\TopOptions.Models.dll
+D:\Repo\TopOptions\TopOptions.Models\obj\Debug\net6.0\TopOptions.Models.sourcelink.json

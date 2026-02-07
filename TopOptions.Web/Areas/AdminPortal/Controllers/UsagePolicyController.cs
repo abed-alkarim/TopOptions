@@ -49,9 +49,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             {
 
                 await _homePageService.Create(input, PageType.UsagePolicy);
-                return CreatedSuccessfully(null, "/AdminPortal/UsagePolicy/index");
+                return CreatedSuccessfully(null, "/AdminPortal/UsagePolicy/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -69,15 +69,15 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             {
 
                 await _homePageService.Update(input, PageType.UsagePolicy);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully(null, "/AdminPortal/UsagePolicy/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
         public async Task<IActionResult> Delete(int id)
         {
 
             await _homePageService.Delete(id);
-            return DeletedSuccessfully(null, "/AdminPortal/UsagePolicy/index");
+            return DeletedSuccessfully(null, "/AdminPortal/UsagePolicy/Index");
         }
         public async Task<IActionResult> Active(int id)
         {

@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +6,6 @@ using System.Threading.Tasks;
 using  TopOptions.Web.Areas.AdminPortal.Filters;
 using TopOptions.Data;
 using TopOptions.Infrastructure.Moduls.Accessories.SingleType;
-using TopOptions.Models.Auth;
 using TopOptions.Models.Const;
 using TopOptions.Models.DTOs;
 using TopOptions.Models.DTOs.Accessories; 
@@ -17,12 +15,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 {
     public class SingleTypeController : BaseController
     {
-        private readonly UserManager<TopOptionsUser> _userManager;
         private readonly ISingleTypeService _singleTypeService;
-        public SingleTypeController(ApplicationDbContext context, ISingleTypeService singleTypeService, UserManager<TopOptionsUser> userManager) : base(context)
+        public SingleTypeController(ApplicationDbContext context, ISingleTypeService singleTypeService) : base(context)
         {
             _singleTypeService = singleTypeService;
-            _userManager = userManager;
         }
 
 		[NewAuthorise(AppPermission.Accessories)]
@@ -52,12 +48,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _userManager.GetUserAsync(HttpContext.User);
-                var UserEmail = user.Email;
                 await _singleTypeService.Create(input, UserEmail);
-                return CreatedSuccessfully(null, "/AdminPortal/SingleType/index");
+                return CreatedSuccessfully(null, "/AdminPortal/SingleType/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -74,20 +68,16 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _userManager.GetUserAsync(HttpContext.User);
-                var UserEmail = user.Email;
                 await _singleTypeService.Update(input, UserEmail);
-                return UpdatedSuccessfully(null, "/AdminPortal/SingleType/index");
+                return UpdatedSuccessfully(null, "/AdminPortal/SingleType/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
         [NewAuthorise(AppPermission.Delete_Accessories)] 
         public async Task<IActionResult> Delete(int id)
         {
-            var user = await _userManager.GetUserAsync(HttpContext.User);
-            var UserEmail = user.Email;
             await _singleTypeService.Delete(id, UserEmail);
             return DeletedSuccessfully(null, "/AdminPortal/SingleType/index");
         }
@@ -95,8 +85,6 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         [NewAuthorise(AppPermission.Active_Accessories)] 
         public async Task<IActionResult> Active(int id)
         {
-            var user = await _userManager.GetUserAsync(HttpContext.User);
-            var UserEmail = user.Email;
             var isActive = await _singleTypeService.Active(id, UserEmail);
             return ActivatedSuccessfully(isActive);
         }

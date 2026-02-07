@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
@@ -19,19 +18,17 @@ namespace TopOptions.Infrastructure.Moduls.Stock
 {
   public  class StockService : IStockService
     {
-
 		private readonly ApplicationDbContext _context;
-		private readonly IMapper _mapper; 
-		public StockService(ApplicationDbContext context, IMapper mapper)
+		
+		public StockService(ApplicationDbContext context)
 		{
 			_context = context;
-			_mapper = mapper; 
 		}
 
 
 		public async Task<StockVm> Close(UpdateStockDto dto, string UserEmail)
 		{
-			var product = _context.Stock.FirstOrDefault(x => x.Id == dto.Id);
+			var product = await _context.Stock.FirstOrDefaultAsync(x => x.Id == dto.Id);
 			if (product == null)
 				throw new OFErrorException("ItemNotFound");
 			if (product.IsDelete)
@@ -40,20 +37,50 @@ namespace TopOptions.Infrastructure.Moduls.Stock
 			product.ProductStatus = ProductStatus.closed;
 			product.PurcherPrice = dto.PurcherPrice;
 
-
 			decimal profit = dto.PurcherPrice - product.SellingPrice;
-			decimal profitRatio = (profit / product.SellingPrice) * 100;
-			product.ProfitRatio = profitRatio;
+			decimal totalCost;
+
+			if (product.SellingPrice < 0)
+			{
+				totalCost = product.SellingPrice * -1;
+			}
+			else
+			{
+				totalCost = product.SellingPrice;
+			}
+
+			if (totalCost == 0)
+			{
+				product.ProfitRatio = 0;
+			}
+			else
+			{
+				product.ProfitRatio = (profit / totalCost) * 100;
+			}
 
 			product.ClosedAt = DateTime.Now;
 			product.ClosedBy = UserEmail;
+			product.UpdatedBy = UserEmail;
+			product.UpdatedAt = DateTime.Now;
 			_context.Stock.Update(product);
 			await _context.SaveChangesAsync();
-			return _mapper.Map<TopOptions.Models.Entities.Stock.Stock, StockVm>(product);
+			
+			return new StockVm
+			{
+				Id = product.Id,
+				SymbolId = product.SymbolId,
+				Content = product.Content,
+				SellingPrice = product.SellingPrice,
+				PurcherPrice = product.PurcherPrice,
+				ProfitRatio = product.ProfitRatio,
+				ProductStatus = product.ProductStatus,
+				ClosedBy = product.ClosedBy ?? "",
+				ClosedAt = product.ClosedAt
+			};
 		}
 		public async Task<bool> Active(int id, string EmailUser)
 		{
-			var coupon =  _context.Stock.FirstOrDefault(x => x.Id == id);
+			var coupon = await _context.Stock.FirstOrDefaultAsync(x => x.Id == id);
 			if (coupon == null)
 				throw new OFErrorException("ItemNotFound");
 			if (coupon.IsDelete)
@@ -67,21 +94,38 @@ namespace TopOptions.Infrastructure.Moduls.Stock
 		}
 		public async Task<StockVm> Create(CreateStockDto dto, string EmailUser)
 		{
-			var obj = _mapper.Map<CreateStockDto, TopOptions.Models.Entities.Stock.Stock>(dto);
-			obj.CreatedBy = EmailUser;
-			obj.IsActive = true;
-			obj.IsDelete = false;
-			obj.ProductStatus = ProductStatus.Open;
-
-			
+			var obj = new Models.Entities.Stock.Stock
+            {
+				SymbolId = dto.SymbolId ?? 0,
+				Content = dto.Content,
+				SellingPrice = dto.SellingPrice,
+				PurcherPrice = dto.PurcherPrice,
+				ProfitRatio = dto.ProfitRatio,
+				CreatedBy = EmailUser,
+				CreatedAt = DateTime.Now,
+				IsActive = true,
+				IsDelete = false,
+				ProductStatus = ProductStatus.Open,
+				ClosedBy = ""
+			};
 
 			_context.Stock.Add(obj);
 			await _context.SaveChangesAsync();
-			return _mapper.Map<TopOptions.Models.Entities.Stock.Stock, StockVm>(obj);
+			
+			return new StockVm
+			{
+				Id = obj.Id,
+				SymbolId = obj.SymbolId,
+				Content = obj.Content,
+				SellingPrice = obj.SellingPrice,
+				PurcherPrice = obj.PurcherPrice,
+				ProfitRatio = obj.ProfitRatio,
+				ProductStatus = obj.ProductStatus
+			};
 		}
 		public async  Task<bool> Delete(int id, string EmailUser)
 		{
-			var coupon =  _context.Stock.FirstOrDefault(x => x.Id == id);
+			var coupon = await _context.Stock.FirstOrDefaultAsync(x => x.Id == id);
 			if (coupon == null)
 				throw new OFErrorException("ItemNotFound");
 			if (coupon.IsDelete)
@@ -141,13 +185,22 @@ namespace TopOptions.Infrastructure.Moduls.Stock
 		}
 		public async Task<UpdateStockDto> Get(int id)
 		{
-			var obj =  _context.Stock.FirstOrDefault(d => d.Id == id);
+			var obj = await _context.Stock.FirstOrDefaultAsync(d => d.Id == id);
 			if (obj == null)
 				throw new OFErrorException("ItemNotFound");
 			if (obj.IsDelete)
 				throw new OFErrorException("ItemDeleted");
-			var res = _mapper.Map<TopOptions.Models.Entities.Stock.Stock, UpdateStockDto>(obj);
-			return res;
+			
+			return new UpdateStockDto
+			{
+				Id = obj.Id,
+				SymbolId = obj.SymbolId,
+				Content = obj.Content,
+				SellingPrice = obj.SellingPrice,
+				PurcherPrice = obj.PurcherPrice,
+				ProfitRatio = obj.ProfitRatio,
+				ProductStatus = obj.ProductStatus
+			};
 		}
 		public async Task<ResponseDto> GetAllclosed(Pagination pagination, Query query)
 		{
@@ -197,26 +250,36 @@ namespace TopOptions.Infrastructure.Moduls.Stock
 			};
 		}
 
-		public async Task<StockVm> Update(UpdateStockDto x, string UserEmail)
+		public async Task<StockVm> Update(UpdateStockDto dto, string UserEmail)
 		{
-			var product =  _context.Stock.FirstOrDefault(x => x.Id == x.Id);
+			var product = await _context.Stock.FirstOrDefaultAsync(x => x.Id == dto.Id);
 			if (product == null)
 				throw new OFErrorException("ItemNotFound");
 			if (product.IsDelete)
 				throw new OFErrorException("ItemDeleted"); 
-			product.Id = x.Id;
-			product.SellingPrice = x.SellingPrice;
-			product.Symbol = x.Symbol;
-			product.Content = x.Content;
-			product.SymbolId = x.SymbolId;
-			product.ProfitRatio = x.ProfitRatio;
-			product.PurcherPrice = x.PurcherPrice;
-			product.ProductStatus = x.ProductStatus;
 			
-			product.UpdatedBy = UserEmail; 
+			product.SellingPrice = dto.SellingPrice;
+			product.Content = dto.Content;
+			product.SymbolId = dto.SymbolId ?? 0;
+			product.ProfitRatio = dto.ProfitRatio;
+			product.PurcherPrice = dto.PurcherPrice;
+			product.ProductStatus = dto.ProductStatus;
+			product.UpdatedBy = UserEmail;
+			product.UpdatedAt = DateTime.Now;
+			
 			_context.Stock.Update(product);
 			await _context.SaveChangesAsync();
-			return _mapper.Map<TopOptions.Models.Entities.Stock.Stock, StockVm>(product);
+			
+			return new StockVm
+			{
+				Id = product.Id,
+				SymbolId = product.SymbolId,
+				Content = product.Content,
+				SellingPrice = product.SellingPrice,
+				PurcherPrice = product.PurcherPrice,
+				ProfitRatio = product.ProfitRatio,
+				ProductStatus = product.ProductStatus
+			};
 		}
 
 

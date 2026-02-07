@@ -45,7 +45,6 @@
 		<Content Remove="Views\Home\TicketDetailes.cshtml" />
 		<Content Remove="Views\Home\Tickets.cshtml" />
 		<Content Remove="Views\Home\_LatestPrice.cshtml" />
-		<Content Remove="Views\Recommendations\Index.cshtml" />
 	</ItemGroup>
 
   <ItemGroup>

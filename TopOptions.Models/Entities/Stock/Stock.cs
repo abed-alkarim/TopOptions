@@ -20,7 +20,7 @@ namespace TopOptions.Models.Entities.Stock
         public decimal SellingPrice { get; set; }
         public decimal PurcherPrice { get; set; }
         public decimal ProfitRatio { get; set; }
-        public string ClosedBy { get; set; }
+        public string? ClosedBy { get; set; }
         public DateTime? ClosedAt { get; set; }
         public ProductStatus ProductStatus { get; set; }
 

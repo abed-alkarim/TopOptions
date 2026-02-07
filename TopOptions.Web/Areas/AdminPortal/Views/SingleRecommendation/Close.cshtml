@@ -8,7 +8,7 @@
 </style>
 
 
-<form asp-action="Details" asp-controller="SingleRecommendation" method="post">
+<form asp-action="Details" asp-controller="SingleRecommendation" method="post" class="ajaxForm" close="1">
     <input type="hidden" asp-for="Id" />
     <input type="hidden" asp-for="SymbolId" />
     <input type="hidden" asp-for="SingleTypeId" />
@@ -53,9 +53,6 @@
         height: 200
     });
 
-</script>
-<script>
-    PageLoadActions();
 </script>
 
 <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>

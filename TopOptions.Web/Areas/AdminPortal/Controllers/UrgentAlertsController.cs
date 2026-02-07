@@ -53,11 +53,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-               
                 await _urgentAlertService.Create(input, UserEmail);
                 return CreatedSuccessfully(null, "/AdminPortal/UrgentAlerts/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -72,25 +71,22 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-          
                 await _urgentAlertService.Update(input, UserEmail);
                 return UpdatedSuccessfully(null, "/AdminPortal/UrgentAlerts/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
         [NewAuthorise(AppPermission.Delete_Ads)]
         public async Task<IActionResult> Delete(int id)
         {
-            
             await _urgentAlertService.Delete(id, UserEmail);
             return DeletedSuccessfully(null, "/AdminPortal/UrgentAlerts/Index");
         }
         [NewAuthorise(AppPermission.Active_Ads)] 
         public async Task<IActionResult> Active(int id)
         {
-    
             var isActive = await _urgentAlertService.Active(id, UserEmail);
             return ActivatedSuccessfully(isActive);
         }

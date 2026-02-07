@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using System.Linq;
@@ -18,20 +17,15 @@ namespace TopOptions.Infrastructure.Moduls.Plans
 {
    public class CoursePlanService : ICoursePlanService
     {
-
 		private readonly ApplicationDbContext _context;
-		private readonly IMapper _mapper;
 
-
-
-		public CoursePlanService(ApplicationDbContext context, IMapper mapper)
+		public CoursePlanService(ApplicationDbContext context)
 		{
 			_context = context;
-			_mapper = mapper;
 		}
 		public async Task<bool> Active(int id, string EmailUser)
 		{
-			var coupon = _context.CoursePlan.FirstOrDefault(x => x.Id == id);
+			var coupon = await _context.CoursePlan.FirstOrDefaultAsync(x => x.Id == id);
 			if (coupon == null)
 				throw new OFErrorException("ItemNotFound");
 			if (coupon.IsDelete)
@@ -45,19 +39,32 @@ namespace TopOptions.Infrastructure.Moduls.Plans
 		}
 		public async Task<CoursePlanVm> Create(CreateCoursePlanDto dto, string EmailUser)
 		{
-			var obj = _mapper.Map<CreateCoursePlanDto, CoursePlan>(dto);
-			obj.CreatedBy = EmailUser;
-			obj.IsActive = true;
-			obj.IsDelete = false;
-
+			var obj = new CoursePlan
+			{
+				Name = dto.Name,
+				Price = dto.Price,
+				Duration = dto.Duration,
+				Description = dto.Description ?? "",
+				CreatedBy = EmailUser,
+				CreatedAt = DateTime.Now,
+				IsActive = true,
+				IsDelete = false
+			};
 
 			_context.CoursePlan.Add(obj);
 			await _context.SaveChangesAsync();
-			return _mapper.Map<CoursePlan, CoursePlanVm>(obj);
+			
+			return new CoursePlanVm
+			{
+				Id = obj.Id,
+				Name = obj.Name,
+				Price = obj.Price,
+				Duration = obj.Duration
+			};
 		}
 		public async Task<bool> Delete(int id, string EmailUser)
 		{
-			var coupon = _context.CoursePlan.FirstOrDefault(x => x.Id == id);
+			var coupon = await _context.CoursePlan.FirstOrDefaultAsync(x => x.Id == id);
 			if (coupon == null)
 				throw new OFErrorException("ItemNotFound");
 			if (coupon.IsDelete)
@@ -114,18 +121,25 @@ namespace TopOptions.Infrastructure.Moduls.Plans
 
 		public async Task<UpdateCoursePlanDto> Get(int id)
 		{
-			var obj = _context.CoursePlan.FirstOrDefault(d => d.Id == id);
+			var obj = await _context.CoursePlan.FirstOrDefaultAsync(d => d.Id == id);
 			if (obj == null)
 				throw new OFErrorException("ItemNotFound");
 			if (obj.IsDelete)
 				throw new OFErrorException("ItemDeleted");
-			var res = _mapper.Map<CoursePlan, UpdateCoursePlanDto>(obj);
-			return res;
+			
+			return new UpdateCoursePlanDto
+			{
+				Id = obj.Id,
+				Name = obj.Name,
+				Price = obj.Price,
+				Duration = obj.Duration,
+				Description = obj.Description
+			};
 		}
 
 		public async Task<CoursePlanVm> Update(UpdateCoursePlanDto dto, string UserEmail)
 		{
-			var product = _context.CoursePlan.FirstOrDefault(x => x.Id == dto.Id);
+			var product = await _context.CoursePlan.FirstOrDefaultAsync(x => x.Id == dto.Id);
 			if (product == null)
 				throw new OFErrorException("ItemNotFound");
 			if (product.IsDelete)
@@ -134,9 +148,19 @@ namespace TopOptions.Infrastructure.Moduls.Plans
 			product.Name = dto.Name;
 			product.Price = dto.Price;
 			product.Duration = dto.Duration;
+			product.Description = dto.Description ?? "";
+			product.UpdatedBy = UserEmail;
+			product.UpdatedAt = DateTime.Now;
 			_context.CoursePlan.Update(product);
 			await _context.SaveChangesAsync();
-			return _mapper.Map<CoursePlan, CoursePlanVm>(product);
+			
+			return new CoursePlanVm
+			{
+				Id = product.Id,
+				Name = product.Name,
+				Price = product.Price,
+				Duration = product.Duration
+			};
 		}
 
 
@@ -144,12 +168,12 @@ namespace TopOptions.Infrastructure.Moduls.Plans
 		{
 			var list = _context.CoursePlan;
 
-			return  list.AsNoTracking().Select(x => new BaseVm
+			return await list.AsNoTracking().Select(x => new BaseVm
 			{
 				Id = x.Id,
 				Name = x.Name,
 
-			}).ToList();
+			}).ToListAsync();
 		}
 
 	}

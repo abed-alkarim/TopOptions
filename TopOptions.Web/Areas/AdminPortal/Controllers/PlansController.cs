@@ -52,8 +52,12 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 		[HttpPost]
 		public async Task<IActionResult> Edit( PlanViewModel dto)
 		{ 
-			await _planService.Update(dto);
-			return UpdatedSuccessfully(null, "Index");  
+            if (ModelState.IsValid)
+            {
+                await _planService.Update(dto);
+                return UpdatedSuccessfully(null, "/AdminPortal/Plans/Index");
+            }
+            return ValidationFailedResponse();
 		}
  
 
@@ -97,9 +101,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 			if (ModelState.IsValid)
 			{ 
 				await _planService.Create(dto);
-				return RedirectToAction("Index");
+				return CreatedSuccessfully(null, "/AdminPortal/Plans/Index");
 			}
-			return View(dto);
+			return ValidationFailedResponse();
 		}
 
 

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TopOptions.Models")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+837199f228c5e01a8287e0b9c93b6ec9b6fd64da")]
 [assembly: System.Reflection.AssemblyProductAttribute("TopOptions.Models")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TopOptions.Models")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

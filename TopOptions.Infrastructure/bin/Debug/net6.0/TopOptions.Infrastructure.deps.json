@@ -623,7 +623,10 @@
           "TopOptions.Models": "1.0.0"
         },
         "runtime": {
-          "TopOptions.Data.dll": {}
+          "TopOptions.Data.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       },
       "TopOptions.Models/1.0.0": {
@@ -636,7 +639,10 @@
           "Microsoft.EntityFrameworkCore.Tools": "6.0.6"
         },
         "runtime": {
-          "TopOptions.Models.dll": {}
+          "TopOptions.Models.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       }
     }

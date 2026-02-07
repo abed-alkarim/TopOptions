@@ -62,7 +62,7 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
                 await _UserService.Create(input, type, UserEmail); 
                 return CreatedSuccessfully(null, "/AdminPortal/AdministrationUsers/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         [NewAuthorise(AppPermission.Update_Users)] 
@@ -77,9 +77,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             {
                 await _UserService.Update(input, type, UserEmail);
-                return UpdatedSuccessfully(null, "/AdministrationUsers/Index");
+                return UpdatedSuccessfully(null, "/AdminPortal/AdministrationUsers/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -95,9 +95,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             {
                 await _UserService.Update(input, type, UserEmail);
-                return UpdatedSuccessfully(null, "/AdministrationUsers/Index");
+                return UpdatedSuccessfully(null, "/AdminPortal/AdministrationUsers/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         [NewAuthorise(AppPermission.Active_Users)] 
@@ -122,11 +122,11 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             {
                 await _tapPaymentService.UpgradeProduct(input, UserEmail);
-                return RedirectToAction("Index");
-
+                return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
+
 
         public async Task<IActionResult> UpgradeCoursePlanUser(string id)
         {
@@ -139,9 +139,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             {
 
                 await _tapPaymentService.UpgradeCourse(input, UserEmail);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
          
         public async Task<IActionResult> UpdateUserPlan(string id)
@@ -154,9 +154,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             {
                 await _tapPaymentService.UpdateProduct(input, UserEmail);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
          
         public async Task<IActionResult> UpdateUserCoursePlan(string id)
@@ -169,9 +169,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             {
                 await _tapPaymentService.UpdateCourse(input, UserEmail);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully();
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -193,8 +193,7 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         public async Task<IActionResult> DeleteRole(string id)
         {
             await _UserService.DeleteRole(id, UserEmail);
-             DeletedRoleSuccessfully();
-            return RedirectToAction("Index"); 
+            return DeletedRoleSuccessfully();
         }
 
         [NewAuthorise(AppPermission.Delete_Users)] 

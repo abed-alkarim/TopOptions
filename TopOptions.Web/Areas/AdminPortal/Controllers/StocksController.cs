@@ -59,8 +59,12 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         [HttpPost]
         public async Task<IActionResult> Details(UpdateStockDto dto)
         {
-            await _stocksService.Close(dto, UserEmail);
-            return RedirectToAction("Index");
+            if (ModelState.IsValid)
+            {
+                await _stocksService.Close(dto, UserEmail);
+                return UpdatedSuccessfully(null, "/AdminPortal/Stocks/Index");
+            }
+            return ValidationFailedResponse();
         }
 
         [NewAuthorise(AppPermission.Stock)] 
@@ -87,9 +91,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             if (ModelState.IsValid)
             { 
                 await _stocksService.Create(input, UserEmail);
-                return RedirectToAction("Index");
+                return CreatedSuccessfully(null, "/AdminPortal/Stocks/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         [NewAuthorise(AppPermission.Update_Stock)]
@@ -106,9 +110,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             {
 
                 await _stocksService.Update(input, UserEmail);
-                return UpdatedSuccessfully(null, "/AdminPortal/Stocks/index");
+                return UpdatedSuccessfully(null, "/AdminPortal/Stocks/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         [NewAuthorise(AppPermission.Delete_Stock)]  

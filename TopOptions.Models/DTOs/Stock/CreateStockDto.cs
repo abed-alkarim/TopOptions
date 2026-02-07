@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,8 +12,8 @@ namespace TopOptions.Models.DTOs.Stock
 {
    public class CreateStockDto
     {
-        public Symbol Symbol { get; set; }
-        public int SymbolId { get; set; }
+        [Required(ErrorMessage = "يرجى اختيار الرمز")]
+        public int? SymbolId { get; set; }
 
 
         [Required]
@@ -23,7 +24,7 @@ namespace TopOptions.Models.DTOs.Stock
         public decimal PurcherPrice { get; set; }
         public decimal ProfitRatio { get; set; }
 
-
-        public List<SelectListItem> SymbolDrop { get; set; }
+        [NotMapped]
+        public List<SelectListItem>? SymbolDrop { get; set; }
     }
 }

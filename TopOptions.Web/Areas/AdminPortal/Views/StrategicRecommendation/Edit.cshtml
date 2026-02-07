@@ -40,7 +40,7 @@
         max-height: 300px !important;
     }
 </style>
-<form asp-action="Edit" asp-controller="StrategicRecommendation">
+<form asp-action="Edit" asp-controller="StrategicRecommendation" class="ajaxForm">
     <h3>
         تعديل توصية إستراتيجية
     </h3>
@@ -50,16 +50,22 @@
         <div class="form-group">
             <label> Symbol </label>
             <select data-live-search="true" id="SelectSymbol" required asp-for="SymbolId" class="form-control form-control-solid  selectpicker" data-size="1" asp-items="@Model.SymbolDrop">
-              
-
+               <option value="Other">Other</option>
             </select>
-
         </div>
         <div class="form-group">
             <label> Type </label>
 
             <select data-live-search="true" id="SelectType" required asp-for="TypeId" class="form-control form-control-solid  selectpicker" data-size="1" asp-items="@Model.TypeDrop">
-               
+               <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label> Recommendation </label>
+
+            <select data-live-search="true" id="SelectSingleType" required asp-for="SingleTypeId" class="form-control form-control-solid  selectpicker" data-size="1" asp-items="@Model.SingleTypeDrop">
+                <option value="Other">Other</option>
             </select>
         </div>
 
@@ -67,7 +73,8 @@
         <div class="form-group">
             <label> Side </label>
 
-            <select data-live-search="true" id="SelectSide" required asp-for="SideId" class="form-control form-control-solid  " data-size="1" asp-items="@Model.SideDrop">
+            <select data-live-search="true" id="SelectSide" required asp-for="SideId" class="form-control form-control-solid selectpicker" data-size="1" asp-items="@Model.SideDrop">
+                <option value="Other">Other</option>
             </select>
              
         </div>
@@ -118,6 +125,113 @@
     </div>
 </form>
 
+<div id="createSymbolModal" class=" modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create a new symbol</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createSymbolForm">
+                    <div class="form-group">
+                        <label for="symbolName">Symbol Name:</label>
+                        <input type="text" class="form-control" id="symbolName" name="symbolName" required>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="createSymbolButton">Create Symbol</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="createTypeModal" class=" modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create a new type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createtypeForm">
+                    <div class="form-group">
+                        <label for="TypeName">type Name:</label>
+                        <input type="text" class="form-control" id="TypeNameinput" name="TypeNameinput" required>
+
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="createTypeButton">Create</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="createSingleTypeModal" class=" modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create a new Recommendation Type</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createSingleTypeForm">
+                    <div class="form-group">
+                        <label for="SingleTypeNameinput">type Name:</label>
+                        <input type="text" class="form-control" id="SingleTypeNameinput" name="SingleTypeNameinput" required>
+
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="createSingleTypeButton">Create</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="createsideModal" class=" modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create a new Side</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createsideForm">
+                    <div class="form-group">
+                        <label for="TypeName"> Side Name : </label>
+                        <input type="text" class="form-control" id="sideNameinput" name="sideNameinput" required>
+
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="createsideButton">Create </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
@@ -150,53 +264,205 @@
 
     <script>
         $(document).ready(function () {
+
+            $('#SelectSymbol').on('change', function () {
+                if ($(this).val() == 'Other') {
+                    $('#createSymbolModal').modal('show');
+                }
+            });
+            $('#SelectSide').on('change', function () {
+                if ($(this).val() == 'Other') {
+                    $('#createsideModal').modal('show');
+                }
+            });
+            $('#SelectType').on('change', function () {
+                if ($(this).val() == 'Other') {
+                    $('#createTypeModal').modal('show');
+                }
+            });
+            $('#SelectSingleType').on('change', function () {
+                if ($(this).val() == 'Other') {
+                    $('#createSingleTypeModal').modal('show');
+                }
+            });
+
+
+            $('#createSymbolButton').on('click', function () {
+                var symbolName = $('#symbolName').val();
+                $.ajax({
+                    url: '/AdminPortal/Symbol/Create',
+                    method: 'POST',
+                    data: { name: symbolName, createdAt: "3/21/2023", isActive: true, isDelete: false },
+                    success: function () {
+                        $('#createSymbolModal').modal('hide');
+                        $.ajax({
+                            url: '/AdminPortal/symbol/List',
+                            dataType: "json",
+                            success: function (Data) {
+                                var $select = $("#SelectSymbol");
+                                $select.empty();
+                                $select.append($("<option></option>").val("Other").html("Other"));
+                                $(Data).each(function (index, value) {
+                                    var isSelected = value.name === symbolName;
+                                    $select.append($("<option" + (isSelected ? " selected" : "") + "></option>").val(value.id).html(value.name));
+                                });
+                                $select.selectpicker('refresh');
+                            }
+                        });
+                    }
+                });
+            });
+
+            $('#createTypeButton').on('click', function () {
+                var TypeName = $('#TypeNameinput').val();
+                $.ajax({
+                    url: '/AdminPortal/Type/Create',
+                    method: 'POST',
+                    data: { name: TypeName, createdAt: "3/21/2023", isActive: true, isDelete: false },
+                    success: function () {
+                        $('#createTypeModal').modal('hide');
+                        $.ajax({
+                            url: '/AdminPortal/Type/List',
+                            dataType: "json",
+                            success: function (Data) {
+                                var $select = $("#SelectType");
+                                $select.empty();
+                                $select.append($("<option></option>").val("Other").html("Other"));
+                                $(Data).each(function (index, value) {
+                                    var isSelected = value.name === TypeName;
+                                    $select.append($("<option" + (isSelected ? " selected" : "") + "></option>").val(value.id).html(value.name));
+                                });
+                                $select.selectpicker('refresh');
+                            }
+                        });
+                    }
+                });
+            });
+
+            $('#createSingleTypeButton').on('click', function () {
+                var TypeName = $('#SingleTypeNameinput').val();
+                $.ajax({
+                    url: '/AdminPortal/SingleType/Create',
+                    method: 'POST',
+                    data: { name: TypeName, createdAt: "3/21/2023", isActive: true, isDelete: false },
+                    success: function () {
+                        $('#createSingleTypeModal').modal('hide');
+                        $.ajax({
+                            url: '/AdminPortal/SingleType/List',
+                            dataType: "json",
+                            success: function (Data) {
+                                var $select = $("#SelectSingleType");
+                                $select.empty();
+                                $select.append($("<option></option>").val("Other").html("Other"));
+                                $(Data).each(function (index, value) {
+                                    var isSelected = value.name === TypeName;
+                                    $select.append($("<option" + (isSelected ? " selected" : "") + "></option>").val(value.id).html(value.name));
+                                });
+                                $select.selectpicker('refresh');
+                            }
+                        });
+                    }
+                });
+            });
+
+            $('#createsideButton').on('click', function () {
+                var TypeName = $('#sideNameinput').val();
+                $.ajax({
+                    url: '/AdminPortal/Side/Create',
+                    method: 'POST',
+                    data: { name: TypeName, createdAt: "3/21/2023", isActive: true, isDelete: false },
+                    success: function () {
+                        $('#createsideModal').modal('hide');
+                        $.ajax({
+                            url: '/AdminPortal/Side/List',
+                            dataType: "json",
+                            success: function (Data) {
+                                var $select = $("#SelectSide");
+                                $select.empty();
+                                $select.append($("<option></option>").val("Other").html("Other"));
+                                $(Data).each(function (index, value) {
+                                    var isSelected = value.name === TypeName;
+                                    $select.append($("<option" + (isSelected ? " selected" : "") + "></option>").val(value.id).html(value.name));
+                                });
+                                $select.selectpicker('refresh');
+                            }
+                        });
+                    }
+                });
+            });
+
             $.ajax({
                 url: '/AdminPortal/type/List',
                 dataType: "json",
                 success: function (Data) {
+                    var $select = $("#SelectType");
+                    $select.empty();
+                    $select.append($("<option></option>").val("Other").html("Other"));
                     $(Data).each(function (index, value) {
                         var id = '@(Model.TypeId != null ? Model.TypeId : "")';
                         if (value.id == id) {
-                            $("#SelectType").append($("<option selected></option>").val(value.id).html(value.name));
+                            $select.append($("<option selected></option>").val(value.id).html(value.name));
                         } else {
-                            $("#SelectType").append($("<option></option>").val(value.id).html(value.name));
+                            $select.append($("<option></option>").val(value.id).html(value.name));
                         }
-                        $("#SelectType").selectpicker('refresh');
-
-                    })
+                    });
+                    $select.selectpicker('refresh');
                 }
             });
             $.ajax({
-           url: '/AdminPortal/Side/List',
-        dataType: "json",
-        success: function (Data) {
-            $(Data).each(function (index, value) {
-                var id = '@(Model.SideId != null ? Model.SideId : "")';
-                if (value.id == id) {
-                    $("#SelectSide").append($("<option selected></option>").val(value.id).html(value.name));
-                } else {
-                    $("#SelectSide").append($("<option></option>").val(value.id).html(value.name));
+                url: '/AdminPortal/SingleType/List',
+                dataType: "json",
+                success: function (Data) {
+                    var $select = $("#SelectSingleType");
+                    $select.empty();
+                    $select.append($("<option></option>").val("Other").html("Other"));
+                    $(Data).each(function (index, value) {
+                        var id = '@(Model.SingleTypeId != null ? Model.SingleTypeId : "")';
+                        if (value.id == id) {
+                            $select.append($("<option selected></option>").val(value.id).html(value.name));
+                        } else {
+                            $select.append($("<option></option>").val(value.id).html(value.name));
+                        }
+                    });
+                    $select.selectpicker('refresh');
                 }
-                $("#SelectSide").selectpicker('refresh');
-
-            })
-        }
             });
             $.ajax({
-           url: '/AdminPortal/symbol/List',
-        dataType: "json",
-        success: function (Data) {
-            $(Data).each(function (index, value) {
-                var id = '@(Model.SymbolId != null ? Model.SymbolId : "")';
-                if (value.id == id) {
-                    $("#SelectSymbol").append($("<option selected></option>").val(value.id).html(value.name));
-                } else {
-                    $("#SelectSymbol").append($("<option></option>").val(value.id).html(value.name));
+                url: '/AdminPortal/Side/List',
+                dataType: "json",
+                success: function (Data) {
+                    var $select = $("#SelectSide");
+                    $select.empty();
+                    $select.append($("<option></option>").val("Other").html("Other"));
+                    $(Data).each(function (index, value) {
+                        var id = '@(Model.SideId != null ? Model.SideId : "")';
+                        if (value.id == id) {
+                            $select.append($("<option selected></option>").val(value.id).html(value.name));
+                        } else {
+                            $select.append($("<option></option>").val(value.id).html(value.name));
+                        }
+                    });
+                    $select.selectpicker('refresh');
                 }
-                $("#SelectSymbol").selectpicker('refresh');
-            })
-        }
-       });
+            });
+            $.ajax({
+                url: '/AdminPortal/symbol/List',
+                dataType: "json",
+                success: function (Data) {
+                    var $select = $("#SelectSymbol");
+                    $select.empty();
+                    $select.append($("<option></option>").val("Other").html("Other"));
+                    $(Data).each(function (index, value) {
+                        var id = '@(Model.SymbolId != null ? Model.SymbolId : "")';
+                        if (value.id == id) {
+                            $select.append($("<option selected></option>").val(value.id).html(value.name));
+                        } else {
+                            $select.append($("<option></option>").val(value.id).html(value.name));
+                        }
+                    });
+                    $select.selectpicker('refresh');
+                }
+            });
         });
     </script>
     <script>

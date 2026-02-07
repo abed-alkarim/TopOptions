@@ -8,7 +8,7 @@
 </style>
 
 
-<form asp-action="CloseTicket" asp-controller="Ticket" method="post">
+<form asp-action="CloseTicket" asp-controller="Ticket" method="post" class="ajaxForm" close="1">
     <input type="hidden" asp-for="Id" />
     <input type="hidden" asp-for="Subject" />
     <input type="hidden" asp-for="Importance" />
@@ -41,9 +41,6 @@
         height: 200
     });
 
-</script>
-<script>
-    PageLoadActions();
 </script>
 
 <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>

@@ -8,41 +8,46 @@
 
     return [year, month, day].join('-');
 }
-$(".ajaxForm").ajaxForm({
-    success: function (json) {
-        if (json.status == 1) {
-            var tname = $('.ajaxForm').attr("tname");
-            var fname = $('.ajaxForm').attr("fname");
-            debugger;
-            if (tname != null) {
-                debugger;
-                RefreshData(tname);
-            }
-            if (fname != null) {
-                eval(fname);
-            }
-            if (!$("#tblItems").hasClass("autohide")) {
+$(document).on("submit", ".ajaxForm", function (e) {
+    e.preventDefault();
+    var form = $(this);
+    var tname = form.attr("tname") || "#kt_datatable";
+
+    form.ajaxSubmit({
+        success: function (json) {
+            form.find(":submit").prop("disabled", false);
+            if (json != null) {
+                if (json.status == 1) {
+                    if (typeof RefreshData === "function") {
+                        RefreshData(tname);
+                    }
+                    if (!$("#tblItems").hasClass("autohide")) {
+                        if (json.close == 1)
+                            form.resetForm();
+                        $("#tblItems tbody tr").remove();
+                        $("#tblItems").addClass("hidden").next().show();
+                    }
+                    else {
+                        $(".select2").val('').change();
+                    }
+                }
+
+                if (json.msg != null)
+                    ShowMessage(json.msg, json.errors);
+
+                if (json.redirect != null) {
+                    setTimeout(() => { window.location = json.redirect; }, 2000);
+                }
+
                 if (json.close == 1)
-                    $(".ajaxForm").resetForm();
-                $("#tblItems tbody tr").remove();
-                $("#tblItems").addClass("hidden").next().show();
+                    $("#PopUp").modal("hide");
             }
-            else {
-                $(".select2").val('').change();
-            }
+        },
+        beforeSubmit: function () {
+            form.find(":submit").prop("disabled", true);
         }
-        console.log(json.close);
-        if (json.msg != null)
-            ShowMessage(json.msg);
-        if (json.redirect != null)
-            window.location = json.redirect;
-        if (json.close == 1)
-            $("#PopUp").modal("hide");
-        $(".ajaxForm :submit").prop("disabled", false);
-    },
-    beforeSubmit: function () {
-        $(".ajaxForm :submit").prop("disabled", true);
-    }
+    });
+    return false;
 });
 
 $(document).on("click", ".PopUp", function () {
@@ -76,15 +81,11 @@ $("#Confirm .btn-danger").click(function () {
             if (json.status == 1) {
                 debugger;
                 if (tname != null) {
-                    debugger;
-                    $('#kt_datatable').KTDatatable().reload();
-                }
-                if (fname != null) {
-                    eval(fname);
+                    RefreshData(tname);
                 }
             }
             if (!$("#tblItems").hasClass("autohide")) {
-                
+
                 $("#tblItems tbody tr").remove();
                 $("#tblItems").addClass("hidden").next().show();
             }
@@ -113,57 +114,27 @@ toastr.options = {
     "hideMethod": "fadeOut"
 };
 
-function ShowMessage(msg) {
-
+function ShowMessage(msg, errors) {
     console.log(msg);
     var cls = "info";
     if (msg.indexOf("s:") == 0) { cls = "success"; msg = msg.substring(2); }
     if (msg.indexOf("w:") == 0) { cls = "warning"; msg = msg.substring(2); }
     if (msg.indexOf("e:") == 0) { cls = "error"; msg = msg.substring(2); }
     if (msg.indexOf("i:") == 0) { cls = "info"; msg = msg.substring(2); }
+
     toastr[cls](msg);
+
+    if (errors) {
+        for (var key in errors) {
+            if (errors.hasOwnProperty(key)) {
+                errors[key].forEach(function (error) {
+                    toastr.error(error);
+                });
+            }
+        }
+    }
 }
 
 function PageLoadActions() {
-    $(".ajaxForm").ajaxForm({
-        success: function (json) {
-            $(".ajaxForm :submit").prop("disabled", false);
-            if (json != null) {
-                console.log(json);
-                if (json.status == 1) {
-                    var tname = $('.ajaxForm').attr("tname");
-                    var fname = $('.ajaxForm').attr("fname");
-                    if (fname != null) {
-                        eval(fname);
-                    }
-                    $('#kt_datatable').KTDatatable().reload();
-                    if (!$("#tblItems").hasClass("autohide")) {
-                        if (json.close == 1)
-                            $(".ajaxForm").resetForm();
-                        $("#tblItems tbody tr").remove();
-                        $("#tblItems").addClass("hidden").next().show();
-                    }
-                    else {
-                        $(".select2").val('').change();
-                    }
-                }
-
-                if (json.msg != null)
-                    ShowMessage(json.msg);
-                if (json.redirect != null) {
-                    debugger;
-                    setTimeout(() => { window.location = json.redirect; }, 5000)
-                    // sleep(5000).then(() => { window.location = json.redirect; });
-                    debugger;
-                }
-                if (json.close == 1)
-                    $("#PopUp").modal("hide");
-            }
-            $(".ajaxForm :submit").prop("disabled", false);
-
-        },
-        beforeSubmit: function () {
-            $(".ajaxForm :submit").prop("disabled", true);
-        }
-    });
+    // Note: ajaxForm handling is now handled via delegation on $(document).on("submit", ".ajaxForm", ...)
 }

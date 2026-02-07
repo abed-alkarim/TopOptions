@@ -37,53 +37,11 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             return View();
         }
-
-        [NewAuthorise(AppPermission.Create_Slider)]
-
-        public IActionResult Create()
-        {
-            return View();
-        }
-        [NewAuthorise(AppPermission.Create_Slider)]
-        [HttpPost]
-        public async Task<IActionResult> Create(CreateSliderDto input)
-        {
-            if (ModelState.IsValid)
-            {
-              
-                await _SliderService.Create(input, UserEmail);
-                return CreatedSuccessfully(null, "/AdminPortal/Slider/index");
-            }
-            return View(input);
-        }
-
-        [NewAuthorise(AppPermission.Update_Slider)] 
-        public async Task<IActionResult> Edit(int id)
-        {
-            return View(await _SliderService.Get(id));
-        }
-
-
-        [NewAuthorise(AppPermission.Update_Slider)] 
-        [HttpPost]
-        public async Task<IActionResult> Edit(UpdateSliderDto input)
-        {
-            if (ModelState.IsValid)
-            {
-                
-                await _SliderService.Update(input, UserEmail);
-                return UpdatedSuccessfully(null, "/AdminPortal/Slider/index");
-            }
-            return View(input);
-        }
-
-
-        [NewAuthorise(AppPermission.Delete_Slider)] 
+        [NewAuthorise(AppPermission.Delete_Slider)]
         public async Task<IActionResult> Delete(int id)
         {
-            
             await _SliderService.Delete(id, UserEmail);
-            return DeletedSuccessfully(null, "/AdminPortal/Slider/index");
+            return DeletedSuccessfully(null, "/AdminPortal/Slider/Index");
         }
 
 

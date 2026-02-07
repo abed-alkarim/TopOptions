@@ -172,7 +172,6 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("CoursePlanId")
-                        .IsRequired()
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("CreatedAt")
@@ -196,7 +195,6 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImagePath")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
@@ -241,7 +239,6 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("bit");
 
                     b.Property<int?>("ProductPlanId")
-                        .IsRequired()
                         .HasColumnType("int");
 
                     b.Property<int?>("RolesId")
@@ -732,7 +729,6 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ClosedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("CreatedAt")
@@ -745,7 +741,6 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Details")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsActive")
@@ -755,7 +750,6 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Notes")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("ProductStatus")
@@ -773,6 +767,9 @@ namespace TopOptions.Data.Migrations
                     b.Property<int>("SideId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("SingleTypeId")
+                        .HasColumnType("int");
+
                     b.Property<int>("SymbolId")
                         .HasColumnType("int");
 
@@ -788,6 +785,8 @@ namespace TopOptions.Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("SideId");
+
+                    b.HasIndex("SingleTypeId");
 
                     b.HasIndex("SymbolId");
 
@@ -1092,7 +1091,6 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ClosedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("CreatedAt")
@@ -1114,16 +1112,16 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(28,2)");
 
                     b.Property<int>("ProductStatus")
                         .HasColumnType("int");
 
                     b.Property<decimal>("ProfitRatio")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(28,2)");
 
                     b.Property<decimal>("PurcherPrice")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(28,2)");
 
                     b.Property<int>("SingleTypeId")
                         .HasColumnType("int");
@@ -1135,7 +1133,6 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("TypeContent")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -1205,7 +1202,6 @@ namespace TopOptions.Data.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("ClosedBy")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Content")
@@ -1789,15 +1785,11 @@ namespace TopOptions.Data.Migrations
                 {
                     b.HasOne("TopOptions.Models.Entities.Plan.CoursePlan", "CoursePlan")
                         .WithMany()
-                        .HasForeignKey("CoursePlanId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CoursePlanId");
 
                     b.HasOne("TopOptions.Models.Entities.Plan.ProductPlan", "ProductPlan")
                         .WithMany()
-                        .HasForeignKey("ProductPlanId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ProductPlanId");
 
                     b.HasOne("TopOptions.Models.Moduls.Auth.Roles", "Roles")
                         .WithMany("Users")
@@ -1842,6 +1834,11 @@ namespace TopOptions.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("TopOptions.Models.Entities.SingleRecommendations.SingleType", "SingleType")
+                        .WithMany()
+                        .HasForeignKey("SingleTypeId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("TopOptions.Models.Entities.Accessories.Symbol", "Symbol")
                         .WithMany()
                         .HasForeignKey("SymbolId")
@@ -1855,6 +1852,8 @@ namespace TopOptions.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Side");
+
+                    b.Navigation("SingleType");
 
                     b.Navigation("Symbol");
 

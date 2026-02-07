@@ -44,7 +44,9 @@ namespace TopOptions.Data
                IsActive = true,
                IsDelete =false,
                CreatedAt =DateTime.Now,
+
                CreatedBy = "System",
+
                Permissions = "Slider,Create_Slider,Update_Slider,Delete_Slider,Active_Slider,Ads,Create_Ads,Update_Ads,Delete_Ads,Active_Ads,Stock,Create_Stock,Update_Stock,Delete_Stock,Active_Stock,Ticket,Create_Ticket,Update_Ticket,Delete_Ticket,Active_Ticket,Users,Create_Users,Update_Users,Delete_Users,Active_Users,FAQ,Create_FAQ,Update_FAQ,Delete_FAQ,Active_FAQ,Accessories,Create_Accessories,Update_Accessories,Delete_Accessories,Active_Accessories,Show_Accessories,Archives,SingleRecommendations_Archives,MultiRecommendations_Archives,Stocks_Archives,Analysis,Create_Analysis,Update_Analysis,Delete_Analysis,Active_Analysis,Contact,Delete_Contact,Show_Contact,SingleRecommendations,Create_SingleRecommendations,Update_SingleRecommendations,Delete_SingleRecommendations,Active_SingleRecommendations,StrategicRecommendations,Create_StrategicRecommendations,Update_StrategicRecommendations,Delete_StrategicRecommendations,Country_StrategicRecommendations,Active_StrategicRecommendations,Role,Create_Role,Update_Role,Delete_Role,Active_Role,IsDefult_Role,GeneralSettings,Update_GeneralSettings,Plan,Create_Plan,Update_Plan,Delete_Plan,Active_Plan,HomePage,Courses,Blogs,Create_Blogs,Update_Blogs,Delete_Blogs,Active_Blogs,SocialLinks,Create_SocialLinks,Update_SocialLinks,Delete_SocialLinks,Active_SocialLinks"
             };
              context.Role.Add(role);
@@ -62,6 +64,7 @@ namespace TopOptions.Data
                 FullName = "Admin",
                 IsDelete = false,
                 IsLocked = false ,
+                ProductPlanId = null,   
 
                 IsFromManagement = true,
                 PhoneNumberConfirmed = true,
@@ -69,6 +72,7 @@ namespace TopOptions.Data
                 IsActive = true,
                 UserPassword = "admin@top-options.com",
                 RolesId = 1,
+                ImagePath = ""
             };
             await _userManager.CreateAsync(user , "admin@top-options.com");
             await userManager.SaveChangesAsync();

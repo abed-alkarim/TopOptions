@@ -9,9 +9,10 @@ D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptions.Data.GeneratedMSB
 D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptions.Data.AssemblyInfoInputs.cache
 D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptions.Data.AssemblyInfo.cs
 D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptions.Data.csproj.CoreCompileInputs.cache
-D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptions.Data.csproj.CopyComplete
 D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptions.Data.dll
 D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\refint\TopOptions.Data.dll
 D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptions.Data.pdb
 D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptions.Data.genruntimeconfig.cache
 D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\ref\TopOptions.Data.dll
+D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptions.Data.sourcelink.json
+D:\Repo\TopOptions\TopOptions.Data\obj\Debug\net6.0\TopOptio.68F40CDB.Up2Date

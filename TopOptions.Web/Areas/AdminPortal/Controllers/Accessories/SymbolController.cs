@@ -1,14 +1,11 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using  TopOptions.Web.Areas.AdminPortal.Filters;
 using TopOptions.Data;
-using TopOptions.Infrastructure.Moduls.Accessories.Al_Strike;
 using TopOptions.Infrastructure.Moduls.Accessories.Symobl;
-using TopOptions.Models.Auth;
 using TopOptions.Models.Const;
 using TopOptions.Models.DTOs;
 using TopOptions.Models.DTOs.Accessories;
@@ -18,13 +15,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 {
     public class SymbolController : BaseController
     {
-
-        private readonly UserManager<TopOptionsUser> _userManager;
         private readonly ISymoblService _symbolService;
-        public SymbolController(ApplicationDbContext context, ISymoblService SymbolService, UserManager<TopOptionsUser> userManager) : base(context)
+        public SymbolController(ApplicationDbContext context, ISymoblService SymbolService) : base(context)
         {
             _symbolService = SymbolService;
-            _userManager = userManager;
         }
 
         [NewAuthorise(AppPermission.Accessories)]
@@ -54,12 +48,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _userManager.GetUserAsync(HttpContext.User);
-                var UserEmail = user.Email;
                 await _symbolService.Create(input, UserEmail);
-                return CreatedSuccessfully(null, "/AdminPortal/Symbol/index");
+                return CreatedSuccessfully(null, "/AdminPortal/Symbol/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
         [NewAuthorise(AppPermission.Update_Accessories)] 
@@ -75,19 +67,15 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _userManager.GetUserAsync(HttpContext.User);
-                var UserEmail = user.Email;
                 await _symbolService.Update(input, UserEmail);
-                return UpdatedSuccessfully(null, "/AdminPortal/Symbol/index");
+                return UpdatedSuccessfully(null, "/AdminPortal/Symbol/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
        
         [NewAuthorise(AppPermission.Delete_Accessories)] 
         public async Task<IActionResult> Delete(int id)
         {
-            var user = await _userManager.GetUserAsync(HttpContext.User);
-            var UserEmail = user.Email;
             await _symbolService.Delete(id, UserEmail);
             return DeletedSuccessfully(null, "/AdminPortal/Symbol/index");
         }
@@ -97,8 +85,6 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         [NewAuthorise(AppPermission.Active_Accessories)] 
         public async Task<IActionResult> Active(int id)
         {
-            var user = await _userManager.GetUserAsync(HttpContext.User);
-            var UserEmail = user.Email;
             var isActive = await _symbolService.Active(id, UserEmail);
             return ActivatedSuccessfully(isActive);
         }

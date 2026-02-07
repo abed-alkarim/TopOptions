@@ -62,11 +62,14 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 
 		[HttpPost]
 		[NewAuthorise(AppPermission.Update_SingleRecommendations)]
-
 		public async Task<IActionResult> Details(UpdateSingleRecommendationDto dto)
 		{
-			await _SingleRecommendations.Close(dto, UserEmail);
-			return RedirectToAction("Index");
+            if (ModelState.IsValid)
+            {
+                await _SingleRecommendations.Close(dto, UserEmail);
+                return UpdatedSuccessfully(null, "/AdminPortal/SingleRecommendation/Index");
+            }
+            return ValidationFailedResponse();
 		}
 
 		  
@@ -84,11 +87,14 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 		 
 		[HttpPost]
 		[NewAuthorise(AppPermission.Update_SingleRecommendations)]
-
 		public async Task<IActionResult> Edit(UpdateSingleRecommendationDto dto)
 		{ 
-			await _SingleRecommendations.Update(dto, UserEmail);
-			return RedirectToAction ("Index");  
+            if (ModelState.IsValid)
+            {
+                await _SingleRecommendations.Update(dto, UserEmail);
+                return UpdatedSuccessfully(null, "/AdminPortal/SingleRecommendation/Index");
+            }
+            return ValidationFailedResponse();
 		}
   
 		[NewAuthorise(AppPermission.Delete_SingleRecommendations)]
@@ -133,9 +139,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 			{ 
 				await _SingleRecommendations.Create(dto,UserEmail);
 				
-				return RedirectToAction("Index");
+				return CreatedSuccessfully(null, "/AdminPortal/SingleRecommendation/Index");
 			}
-			return View(dto);
+			return ValidationFailedResponse();
 		} 
 	}
 }

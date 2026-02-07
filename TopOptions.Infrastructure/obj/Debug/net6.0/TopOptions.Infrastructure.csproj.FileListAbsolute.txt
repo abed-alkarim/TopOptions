@@ -11,9 +11,10 @@ D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptions.Infrast
 D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptions.Infrastructure.AssemblyInfoInputs.cache
 D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptions.Infrastructure.AssemblyInfo.cs
 D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptions.Infrastructure.csproj.CoreCompileInputs.cache
-D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptions.Infrastructure.csproj.CopyComplete
 D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptions.Infrastructure.dll
 D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\refint\TopOptions.Infrastructure.dll
 D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptions.Infrastructure.pdb
 D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptions.Infrastructure.genruntimeconfig.cache
 D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\ref\TopOptions.Infrastructure.dll
+D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptions.Infrastructure.sourcelink.json
+D:\Repo\TopOptions\TopOptions.Infrastructure\obj\Debug\net6.0\TopOptio.A551BF27.Up2Date

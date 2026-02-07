@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +6,6 @@ using System.Threading.Tasks;
 using  TopOptions.Web.Areas.AdminPortal.Filters;
 using TopOptions.Data;
 using TopOptions.Infrastructure.Moduls.Accessories.StrategicType;
-using TopOptions.Models.Auth;
 using TopOptions.Models.Const;
 using TopOptions.Models.DTOs;
 using TopOptions.Models.DTOs.Accessories;
@@ -17,12 +15,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 {
     public class TypeController : BaseController
     {
-        private readonly UserManager<TopOptionsUser> _userManager;
         private readonly ITypeService _typeService;
-        public TypeController(ApplicationDbContext context, ITypeService typeService, UserManager<TopOptionsUser> userManager) : base(context)
+        public TypeController(ApplicationDbContext context, ITypeService typeService) : base(context)
         {
             _typeService = typeService;
-            _userManager = userManager;
         }
 
         [HttpPost]
@@ -51,12 +47,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _userManager.GetUserAsync(HttpContext.User);
-                var UserEmail = user.Email;
                 await _typeService.Create(input, UserEmail);
-                return CreatedSuccessfully(null, "/AdminPortal/Type/index");
+                return CreatedSuccessfully(null, "/AdminPortal/Type/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -72,12 +66,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = await _userManager.GetUserAsync(HttpContext.User);
-                var UserEmail = user.Email;
                 await _typeService.Update(input, UserEmail);
-                return UpdatedSuccessfully(null, "/AdminPortal/Type/index");
+                return UpdatedSuccessfully(null, "/AdminPortal/Type/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
 
 
@@ -85,8 +77,6 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         [NewAuthorise(AppPermission.Delete_Accessories)]
         public async Task<IActionResult> Delete(int id)
         {
-            var user = await _userManager.GetUserAsync(HttpContext.User);
-            var UserEmail = user.Email;
             await _typeService.Delete(id, UserEmail);
             return DeletedSuccessfully(null, "/AdminPortal/Type/index");
         }
@@ -96,8 +86,6 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         [NewAuthorise(AppPermission.Active_Accessories)] 
         public async Task<IActionResult> Active(int id)
         {
-            var user = await _userManager.GetUserAsync(HttpContext.User);
-            var UserEmail = user.Email;
             var isActive = await _typeService.Active(id, UserEmail);
             return ActivatedSuccessfully(isActive);
         }

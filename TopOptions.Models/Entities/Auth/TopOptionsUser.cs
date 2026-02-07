@@ -16,7 +16,7 @@ namespace TopOptions.Models.Auth
     {
         public string FullName { get; set; }
         public string UserPassword { get; set; }
-        public string ImagePath { get; set; }
+        public string? ImagePath { get; set; }
         public UserType UserType { get; set; }
         public bool IsActive { get; set; }
 
@@ -30,11 +30,11 @@ namespace TopOptions.Models.Auth
 
         public int? ProductPlanId { get; set; }
         [ForeignKey(nameof(ProductPlanId))]
-        public ProductPlan ProductPlan { get; set; }
+        public ProductPlan? ProductPlan { get; set; }
 
         public int? CoursePlanId { get; set; }
         [ForeignKey(nameof(CoursePlanId))]
-        public CoursePlan CoursePlan { get; set; }
+        public CoursePlan? CoursePlan { get; set; }
 
 
 

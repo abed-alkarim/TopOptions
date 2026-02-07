@@ -1,7 +1,9 @@
 ﻿@model TopOptions.Models.ViewModels.User.UserProfileVm
 
 @{
-    var permissions = Context.Request.Cookies["Permissions"]?.Split(",").Where(x => !string.IsNullOrEmpty(x)).ToList();
+    var permissions = (ViewBag.Permissions as List<string>) ?? 
+                      (Context.Request.Cookies["Permissions"]?.Split(",") ?? Array.Empty<string>())
+                      .Where(x => !string.IsNullOrEmpty(x)).ToList();
 
     ViewData["Title"] = "الصفحة الرئيسية  "; }
 

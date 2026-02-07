@@ -50,6 +50,11 @@ using Microsoft.AspNetCore.Localization;
 using NodaTime;
 
 
+using TopOptions.Web.Utility;
+using TopOptions.Web.Areas.ClientPortal.Utility;
+using Microsoft.AspNetCore.Identity.UI.Services;
+
+
 namespace TopOptions.Web
 {
     public class Program
@@ -73,7 +78,7 @@ namespace TopOptions.Web
 
 
                         // Add your services here
-                        services.AddAutoMapper(typeof(Program));
+                        services.AddAutoMapper(typeof(Program).Assembly, typeof(SliderService).Assembly);
                         services.AddDbContext<ApplicationDbContext>(options =>
                             options.UseSqlServer(configuration.GetConnectionString("DbConnection")));
                         services.AddDatabaseDeveloperPageExceptionFilter();
@@ -137,6 +142,9 @@ namespace TopOptions.Web
                         services.AddTransient<ICourseService, CourseService>();
                         services.AddHttpContextAccessor();
                         services.AddLocalization(options => options.ResourcesPath = "Resources");
+                        services.AddTransient<ISmsSender, TwilioSmsSender>();
+                        services.AddTransient<IEmailSender, EmailSender>();
+                        services.Configure<AuthMessageSenderOptions>(configuration);
                         services.Configure<RequestLocalizationOptions>(options =>
                         {
                             options.DefaultRequestCulture = new RequestCulture("en-US");
@@ -174,7 +182,16 @@ namespace TopOptions.Web
 
 
                         services.AddAuthentication();
-                        services.AddAuthorization();
+                        services.AddAuthorization(options =>
+                        {
+                            options.AddPolicy("RequireAdminAccess", policy =>
+                            {
+                                policy.RequireAuthenticatedUser();
+                                // Add additional requirements here as needed, such as:
+                                // policy.RequireRole("Admin");
+                                // policy.RequireClaim("AdminAccess", "true");
+                            });
+                        });
 
                     })
                     .Configure(app =>
@@ -182,12 +199,12 @@ namespace TopOptions.Web
 
 
                         // Add your middleware and endpoints here
-                        app.UseSession();
-                        app.UseAuthentication();
-                        app.UseAuthorization();
                         app.UseHttpsRedirection();
                         app.UseStaticFiles();
                         app.UseRouting();
+                        app.UseSession();
+                        app.UseAuthentication();
+                        app.UseAuthorization();
                         app.UseEndpoints(endpoints =>
                         {
                              

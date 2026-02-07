@@ -59,13 +59,10 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         //    }
         //    return View(input);
         //}
-
-
-
-        [NewAuthorise(AppPermission.Update_GeneralSettings)] 
+        [NewAuthorise(AppPermission.Update_GeneralSettings)]
         public async Task<IActionResult> Edit()
         {
-            return View(await _homePageService.Get( PageType.About));
+            return View(await _homePageService.Get(PageType.About));
         }
         [HttpPost]
         [NewAuthorise(AppPermission.Update_GeneralSettings)]
@@ -74,23 +71,21 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
         {
             if (ModelState.IsValid)
             {
-                
                 await _homePageService.Update(input, PageType.About);
-                return RedirectToAction("Index");
+                return UpdatedSuccessfully(null, "/AdminPortal/About/Index");
             }
-            return View(input);
+            return ValidationFailedResponse();
         }
-     
-        
+
+
         public async Task<IActionResult> Delete(int id)
         {
-           
             await _homePageService.Delete(id);
             return DeletedSuccessfully(null, "/AdminPortal/About/Index");
         }
         public async Task<IActionResult> Active(int id)
         {
-          
+
             var isActive = await _homePageService.Active(id);
             return ActivatedSuccessfully(isActive);
         }

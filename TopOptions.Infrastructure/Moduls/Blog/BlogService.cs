@@ -151,6 +151,7 @@ namespace TopOptions.Infrastructure.Moduls.Blog
 			product.Title = dto.Title;
 			product.Content = dto.Content;
 			product.CategoryName = dto.CategoryName;
+			product.Url = dto.Url;
 
 			if (dto.ImgUrl != null)
 				product.ImgUrl = await _ImageService.Save(dto.ImgUrl, "Images");

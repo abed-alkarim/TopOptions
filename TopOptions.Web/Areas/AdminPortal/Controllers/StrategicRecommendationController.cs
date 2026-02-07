@@ -66,8 +66,12 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 		[HttpPost]
 		public async Task<IActionResult> Details(UpdateCRecommendationsDto dto)
 		{
-			await _StrategicRecommendationService.Close(dto, UserEmail);
-			return RedirectToAction("Index");
+            if (ModelState.IsValid)
+            {
+                await _StrategicRecommendationService.Close(dto, UserEmail);
+                return UpdatedSuccessfully(null, "/AdminPortal/StrategicRecommendation/Index");
+            }
+            return ValidationFailedResponse();
 		}
 
 
@@ -83,8 +87,12 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 		[HttpPost]
 		public async Task<IActionResult> Edit(UpdateCRecommendationsDto dto)
 		{
-			await _StrategicRecommendationService.Update(dto, UserEmail);
-			return RedirectToAction(null, "Index");
+            if (ModelState.IsValid)
+            {
+                await _StrategicRecommendationService.Update(dto, UserEmail);
+                return UpdatedSuccessfully(null, "/AdminPortal/StrategicRecommendation/Index");
+            }
+            return ValidationFailedResponse();
 		}
 
 		[NewAuthorise(AppPermission.Delete_StrategicRecommendations)]
@@ -114,6 +122,7 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
             CreateCRecommendationsDto model = new CreateCRecommendationsDto()
             {
                 SymbolDrop = _context.Symbol.Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.Name }).ToList(),
+                SingleTypeDrop = _context.SingleType.Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.Name }).ToList(),
                 TypeDrop = _context.Type.Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.Name }).ToList(),
                 SideDrop = _context.Side.Select(x => new SelectListItem { Value = x.Id.ToString(), Text = x.Name }).ToList(),
 				 
@@ -130,9 +139,9 @@ namespace TopOptions.Web.Areas.AdminPortal.Controllers
 			{
 				await _StrategicRecommendationService.Create(dto, UserEmail);
 
-				return RedirectToAction("Index");
+				return CreatedSuccessfully(null, "/AdminPortal/StrategicRecommendation/Index");
 			}
-			return View(dto);
+			return ValidationFailedResponse();
 		}
 	}
 }

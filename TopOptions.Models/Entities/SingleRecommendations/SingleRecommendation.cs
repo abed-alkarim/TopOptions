@@ -20,13 +20,13 @@ namespace TopOptions.Models.Entities.SingleRecommendations
         public DateTime? Date { get; set; } 
         public decimal Price { get; set; }  
         public string? Notes { get; set; } 
-        public string TypeContent { get; set; }
+        public string? TypeContent { get; set; }
 
         public Symbol Symbol { get; set; }
         public SingleType SingleType  { get; set; }
 
         public ProductStatus ProductStatus { get; set; }
-        public string ClosedBy { get; set; }
+        public string? ClosedBy { get; set; }
         public DateTime? ClosedAt { get; set; }
 
         public List<SingleType> SingleTypes { get; set; } 
